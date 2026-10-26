@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="실제로 열리는 PDF·PNG·JPG·MP4·TXT 더미파일을 원하는 용량으로 무료 생성하세요. 파일을 서버로 보내지 않고 브라우저에서 만듭니다.">
+  <meta name="theme-color" content="#2157d5">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>빈파일 — 무료 더미파일 생성기</title>
+  <link rel="canonical" href="https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <a class="skip-link" href="#generator">파일 만들기로 이동</a>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="빈파일 홈"><svg viewBox="0 0 32 36" width="27" height="31" aria-hidden="true"><path d="M5 1h14l9 9v24H5z" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M18 1v10h10M11 19h11M11 25h7" fill="none" stroke="currentColor" stroke-width="2.5"/></svg><span>빈파일<span class="brand-dot">.</span></span></a>
+    <span class="header-note">파일이 필요한 순간, 가볍게.</span>
+    <a class="help-link" href="#guide">사용 안내 <span aria-hidden="true">↗</span></a>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div><h1 id="page-title">테스트 파일,<br class="mobile-break"> 필요한 크기로.</h1><p>업로드 용량 제한부터 전송 테스트까지.<br class="mobile-break"> 크기를 고르고 바로 만들어 보세요.</p></div>
+      <span class="privacy-tag"><svg width="16" height="18" viewBox="0 0 18 20" fill="none" aria-hidden="true"><path d="m9 1 7 3v5c0 5-7 9-7 9S2 14 2 9V4z" stroke="currentColor" stroke-width="1.6"/><path d="m5.5 9 2.2 2.2L12.5 6" stroke="currentColor" stroke-width="1.6"/></svg>내 브라우저에서만 생성</span>
+    </section>
+    <section class="workspace" id="generator" aria-label="더미파일 생성기">
+      <form id="settings" class="settings" novalidate>
+        <fieldset><legend>파일 크기</legend><div class="size-input"><label class="sr-only" for="size">파일 크기 숫자</label><input id="size" type="text" inputmode="decimal" value="10" maxlength="32" autocomplete="off" aria-describedby="size-help size-error"><label class="sr-only" for="unit">크기 단위</label><select id="unit"><option value="B">B</option><option value="KB">KB</option><option value="MB" selected>MB</option><option value="GB">GB</option></select></div>
+          <div class="presets" aria-label="자주 쓰는 파일 크기"><button type="button" data-size="1" data-unit="MB" aria-pressed="false">1 MB</button><button type="button" data-size="5" data-unit="MB" aria-pressed="false">5 MB</button><button type="button" data-size="10" data-unit="MB" aria-pressed="true">10 MB</button><button type="button" data-size="50" data-unit="MB" aria-pressed="false">50 MB</button><button type="button" data-size="100" data-unit="MB" aria-pressed="false">100 MB</button><button type="button" data-size="1" data-unit="GB" aria-pressed="false">1 GB</button></div>
+          <p class="field-help" id="size-help">1 MB = 1,000,000바이트 · 소수점도 입력할 수 있어요.</p><p class="field-error" id="size-error" role="status" hidden></p>
+        </fieldset>
+        <fieldset><legend>파일 형식</legend><div class="format-options"><label class="option"><input type="radio" name="format" value="pdf" checked><span class="option-body"><strong>PDF</strong><span>테스트 문서</span></span><span class="radio-mark" aria-hidden="true"></span></label><label class="option"><input type="radio" name="format" value="png"><span class="option-body"><strong>PNG</strong><span>테스트 이미지</span></span><span class="radio-mark" aria-hidden="true"></span></label><label class="option"><input type="radio" name="format" value="jpg"><span class="option-body"><strong>JPG</strong><span>테스트 이미지</span></span><span class="radio-mark" aria-hidden="true"></span></label><label class="option"><input type="radio" name="format" value="mp4"><span class="option-body"><strong>MP4</strong><span>짧은 테스트 영상</span></span><span class="radio-mark" aria-hidden="true"></span></label><label class="option"><input type="radio" name="format" value="txt"><span class="option-body"><strong>TXT</strong><span>텍스트 파일</span></span><span class="radio-mark" aria-hidden="true"></span></label></div><p class="field-help" id="format-note">한 페이지짜리 테스트 문서가 들어 있어요.</p></fieldset>
+        <fieldset><legend>용량을 채울 데이터</legend><div class="content-options"><label><input type="radio" name="mode" value="repeat" checked><span>반복 데이터</span></label><label><input type="radio" name="mode" value="random"><span>무작위 데이터</span></label></div><p class="field-help" id="content-help">본문·그림은 유지하고, 반복 데이터로 지정한 용량을 맞춰요.</p></fieldset>
+        <div class="filename-field"><label for="filename">파일 이름 <span>선택</span></label><div class="filename-input"><input id="filename" type="text" placeholder="dummy-10mb" maxlength="100" autocomplete="off" aria-describedby="filename-help"><span id="extension">.pdf</span></div><p class="field-help" id="filename-help">비워두면 용량에 맞춰 이름을 붙여요.</p></div>
+      </form>
+      <aside class="preview" aria-label="생성할 파일 미리보기">
+        <div class="preview-label"><span class="status-dot" aria-hidden="true"></span><span id="preview-heading">생성 준비 완료</span></div>
+        <div class="paper-wrap" id="paper-wrap" aria-hidden="true"><div class="paper"><div class="paper-fold"></div><span class="paper-format" id="paper-format">PDF</span><div class="paper-size"><strong id="preview-size">10</strong><span id="preview-unit">MB</span></div><img class="paper-image" id="paper-image" alt="" hidden><div class="paper-lines" id="paper-lines"><i></i><i></i><i></i></div></div><div class="paper-shadow"></div></div>
+        <video class="video-preview" id="sample-video" controls muted playsinline preload="metadata" src="assets/sample.mp4" aria-label="MP4 테스트 영상 미리보기" hidden></video>
+        <div class="file-details"><strong id="preview-name">dummy-10mb.pdf</strong><span id="preview-bytes">10,000,000바이트</span></div>
+        <div class="action-area"><button class="download-button" id="download" type="submit" form="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="download-label">파일 만들어 다운로드</span></button><button class="cancel-button" id="cancel" type="button" hidden>생성 취소</button><p class="save-hint" id="save-hint">무료 · 회원가입 없이 · 서버 업로드 없이</p></div>
+        <div class="progress-area" id="progress-area" hidden><label for="progress" id="progress-label">파일 생성 중</label><progress id="progress" max="100" value="0"></progress><span id="progress-value">0%</span></div>
+        <p class="result" id="result" role="status" aria-live="polite" hidden></p>
+        <a class="retry-link" id="retry" hidden>다운로드 다시 시작</a>
+      </aside>
+    </section>
+    <section class="guide" id="guide" aria-labelledby="guide-heading"><div class="guide-title"><h2 id="guide-heading">알아두면 좋아요</h2><p>실제 파일을 쓰기 전,<br>테스트는 가볍게.</p></div><div class="guide-items"><details open><summary>용량은 정확한가요?</summary><p>표시한 바이트 수와 정확히 맞춰 만들어요. 이 도구는 십진 단위(1 KB = 1,000 B)를 사용해요. 운영체제가 1,024 기준으로 표시하면 숫자가 다르게 보일 수 있어요. 형식마다 필요한 최소 크기는 입력할 때 안내해 드려요.</p></details><details><summary>큰 파일도 만들 수 있나요?</summary><p>일반 다운로드는 최대 128 MB예요. 그보다 큰 파일은 대용량 저장 기능을 지원하는 브라우저에서 저장 위치를 선택해 최대 5 GB까지 만들 수 있어요. 기기의 여유 저장 공간을 먼저 확인해 주세요.</p><p id="support-note"></p></details><details><summary>실제로 열리는 파일인가요? AI가 필요한가요?</summary><p>AI 없이 코드로 만들어요. PDF에는 한 페이지 테스트 문서, PNG·JPG에는 640 × 400 픽셀 테스트 그림, MP4에는 640 × 360 픽셀의 약 2초짜리 무음 영상이 들어 있어요. 형식에 맞는 부가 데이터를 추가해 지정한 용량을 맞춥니다. TXT도 일반 텍스트로 열 수 있어요.</p><p>업로드 크기 제한·형식 허용·전송 테스트에 적합해요. 이미지·문서·영상을 다시 저장하거나 최적화하면 부가 데이터가 제거되어 용량이 줄 수 있어요. 문서 페이지 수, 큰 이미지의 처리 부하, 긴 영상의 인코딩 부하를 재현하는 용도와는 달라요.</p></details><details><summary>무작위 데이터는 언제 쓰나요?</summary><p>반복 데이터는 압축하기 쉬워요. 압축을 사용하는 전송이나 저장 테스트에는 무작위 데이터를 골라 보세요. 문서 본문·그림·영상은 동일하고, 용량을 채우는 부분만 달라져요. TXT의 무작위 모드는 영문·숫자·기호를 섞습니다.</p></details></div></section>
+  </main>
+  <footer><span>빈파일<span class="brand-dot">.</span> <span class="footer-description">파일 크기만큼은 확실하게.</span></span><span>파일 내용과 이름을 서버로 보내지 않아요.</span></footer>
+  <noscript><p class="noscript">파일을 만들려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+</body>
+</html>
