@@ -43,7 +43,7 @@ export function makeChunk(length, format, mode, offset = 0) {
 }
 
 function pdfLayout(bytes) {
-  const contents = 'q\n0.93 0.95 0.99 rg\n0 0 595 842 re f\n0.13 0.34 0.84 rg\n44 654 507 6 re f\nBT /F1 38 Tf 44 710 Td (DUMMY FILE) Tj ET\n0.09 0.17 0.27 rg\nBT /F1 16 Tf 44 610 Td (File upload test document) Tj ET\nBT /F1 12 Tf 44 578 Td (' + bytes.toLocaleString('en-US') + ' bytes) Tj ET\nBT /F1 11 Tf 44 520 Td (Generated locally in your browser.) Tj ET\nBT /F1 11 Tf 44 498 Td (One page. No personal data. No AI generation.) Tj ET\nQ\n';
+  const contents = 'q\n0.93 0.95 0.99 rg\n0 0 595 842 re f\n0.13 0.34 0.84 rg\n44 654 507 6 re f\nBT /F1 38 Tf 44 710 Td (DUMMY FILE) Tj ET\n0.09 0.17 0.27 rg\nBT /F1 16 Tf 44 610 Td (File upload test document) Tj ET\nBT /F1 12 Tf 44 578 Td (' + bytes.toLocaleString('en-US').padStart(17, ' ') + ' bytes) Tj ET\nBT /F1 11 Tf 44 520 Td (Generated locally in your browser.) Tj ET\nBT /F1 11 Tf 44 498 Td (One page. No personal data. No AI generation.) Tj ET\nQ\n';
   let text = '%PDF-1.7\n%âãÏÓ\n';
   const offsets = [0];
   for (const body of ['<< /Type /Catalog /Pages 2 0 R /DummyData 6 0 R >>', '<< /Type /Pages /Kids [3 0 R] /Count 1 >>', '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>', '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>', `<< /Length ${encode(contents).length} >>\nstream\n${contents}endstream`]) {

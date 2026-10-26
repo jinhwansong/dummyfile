@@ -63,6 +63,8 @@ test('generator validates its boundary before writing', async () => {
 });
 
 test('PDF xref and uncompressed stream lengths are correct up to 5 GB', async () => {
+  const minimum = fileLayout(2000, 'pdf').minimum;
+  assert.equal(fileLayout(minimum, 'pdf').remaining, 0);
   for (const bytes of [2000, 1_000_000, MAX_BYTES]) {
     const layout = fileLayout(bytes, 'pdf');
     assert.equal(layout.prefix.length + layout.remaining + layout.suffix.length, bytes);
