@@ -1,4 +1,5 @@
 import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT } from './core.mjs';
+import { SAMPLES } from './samples.mjs';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');
@@ -7,15 +8,80 @@ const canStream = typeof window.showSaveFilePicker === 'function' && window.isSe
 let active = null;
 let downloadUrl = null;
 const samples = {};
-let sampleLoadFailed = false;
+const sampleLoads = {};
+const sampleErrors = new Set();
+const sampleThemes = [...SAMPLES, { id: 'basic', label: '기본', category: '테스트 패턴' }];
+const themes = Object.fromEntries(sampleThemes.map(sample => [sample.id, sample.label]));
+const mediaFormats = ['png', 'jpg', 'mp4'];
+const mediaUrl = (theme, format) => `./assets/${theme === 'basic' ? 'sample' : theme}.${format}`;
+const currentTheme = () => form.elements.theme.value;
+
+function filterSamples() {
+  const query = $('sample-search').value.trim().toLocaleLowerCase('ko-KR');
+  const category = $('sample-category').value;
+  let count = 0;
+  for (const option of $('sample-gallery').children) {
+    const visible = (!category || option.dataset.category === category) && option.dataset.search.includes(query);
+    option.hidden = !visible;
+    if (visible) count++;
+  }
+  $('sample-count').textContent = `사진 ${SAMPLES.length}종 · 영상 ${SAMPLES.length}종 + 기본 패턴 · 현재 목록 ${count}/${sampleThemes.length}개`;
+  $('sample-empty').hidden = count !== 0;
+}
+
+function renderSamples() {
+  const gallery = $('sample-gallery');
+  const categories = new Map();
+  for (const sample of sampleThemes) categories.set(sample.category, (categories.get(sample.category) || 0) + 1);
+  for (const [category, count] of categories) {
+    const option = document.createElement('option');
+    option.value = category;
+    option.textContent = `${category} (${count})`;
+    $('sample-category').append(option);
+  }
+  $('sample-category').options[0].textContent = `전체 (${sampleThemes.length})`;
+  for (const sample of sampleThemes) {
+    const option = document.createElement('label');
+    option.className = 'theme-option';
+    option.dataset.category = sample.category;
+    option.dataset.search = `${sample.id} ${sample.label} ${sample.category}`.toLocaleLowerCase('ko-KR');
+    const radio = document.createElement('input');
+    radio.type = 'radio'; radio.name = 'theme'; radio.value = sample.id;
+    radio.checked = sample.id === 'coast';
+    const image = document.createElement('img');
+    image.src = sample.id === 'basic' ? mediaUrl('basic', 'jpg') : mediaUrl(sample.id, 'thumb.jpg');
+    image.alt = ''; image.width = 160; image.height = 100; image.loading = 'lazy'; image.decoding = 'async';
+    const label = document.createElement('span'); label.textContent = sample.label;
+    option.append(radio, image, label);
+    gallery.append(option);
+  }
+  $('sample-search').addEventListener('input', filterSamples);
+  $('sample-category').addEventListener('change', filterSamples);
+  filterSamples();
+}
+
+function loadSample(theme, format) {
+  const key = `${theme}.${format}`;
+  if (samples[key] || sampleLoads[key] || sampleErrors.has(key)) return;
+  sampleLoads[key] = fetch(mediaUrl(theme, format)).then(async response => {
+    if (!response.ok) throw new Error('Sample unavailable');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    fileLayout(5_000_000_000, format, bytes);
+    samples[key] = bytes;
+  }).catch(() => { sampleErrors.add(key); }).finally(update);
+}
 
 function options() {
   const format = form.elements.format.value;
+  const theme = currentTheme();
+  if (!Object.hasOwn(themes, theme)) throw new Error('샘플을 다시 선택해 주세요.');
   const bytes = parseSize($('size').value, $('unit').value);
-  if (['png', 'jpg', 'mp4'].includes(format) && sampleLoadFailed) throw new Error('테스트 자료를 불러오지 못했어요. 새로고침하거나 PDF·TXT를 선택해 주세요.');
-  fileLayout(bytes, format, samples[format]);
+  if (mediaFormats.includes(format) && sampleErrors.has(`${theme}.${format}`)) throw new Error('샘플을 불러오지 못했어요. 다른 샘플을 고르거나 새로고침해 주세요.');
+  const templateBytes = samples[`${theme}.${format}`];
+  fileLayout(bytes, format, templateBytes);
   const label = `${Number($('size').value)}${$('unit').value.toLowerCase()}`;
-  return { bytes, format, mode: form.elements.mode.value, templateBytes: samples[format], filename: makeFilename($('filename').value || `dummy-${label}`, format) };
+  const autoName = mediaFormats.includes(format) ? `dummy-${theme}-${label}` : `dummy-${label}`;
+  return { bytes, format, mode: form.elements.mode.value, templateBytes, filename: makeFilename($('filename').value || autoName, format), autoName };
 }
 
 function showResult(message, kind = '') {
@@ -27,32 +93,64 @@ function showResult(message, kind = '') {
 function update() {
   if (active) return;
   const format = form.elements.format.value;
+  const theme = currentTheme();
+  const isMedia = mediaFormats.includes(format);
+  if (isMedia) loadSample(theme, format);
+  $('sample-fieldset').hidden = !isMedia;
+  $('selected-sample').textContent = `현재 선택: ${themes[theme]}`;
+  $('sample-help').textContent = theme === 'basic' ? '기본 도형과 움직임이 들어간 테스트 자료예요.' : 'AI로 미리 제작한 사진이에요. 영상은 사진이 천천히 확대되는 무음 클립이에요.';
   const random = form.elements.mode.value === 'random';
   $('paper-format').textContent = format.toUpperCase();
   $('extension').textContent = '.' + format;
   $('content-help').textContent = format === 'txt'
     ? (random ? '영문·숫자·기호를 섞어요. 압축을 사용하는 테스트에 적합해요.' : '짧은 영문 문장을 반복해요. 압축하면 크기가 크게 줄어들 수 있어요.')
     : (random ? '본문·그림·영상은 유지하고, 용량을 채우는 부분을 무작위로 만들어요.' : '본문·그림·영상은 유지하고, 반복 데이터로 지정한 용량을 맞춰요.');
-  $('format-note').textContent = format === 'pdf' ? '한 페이지짜리 테스트 문서가 들어 있어요.' : format === 'txt' ? '영문 텍스트로 채워진 테스트 파일이에요.' : format === 'mp4' ? '640 × 360 픽셀의 약 2초짜리 무음 테스트 영상이에요.' : '640 × 400 픽셀의 테스트 그림이 들어 있어요.';
-  $('paper-wrap').hidden = format === 'mp4';
+  $('format-note').textContent = format === 'pdf' ? '한 페이지짜리 테스트 문서가 들어 있어요.' : format === 'txt' ? '영문 텍스트로 채워진 테스트 파일이에요.' : format === 'mp4' ? (theme === 'basic' ? '640 × 360 픽셀의 약 2초짜리 무음 영상이에요.' : '640 × 400 픽셀의 약 3초짜리 사진 이동 클립이에요.') : `640 × 400 픽셀의 ${themes[theme]} 샘플이에요.`;
+  $('paper-wrap').hidden = isMedia;
+  $('sample-image').hidden = !['png', 'jpg'].includes(format);
   $('sample-video').hidden = format !== 'mp4';
   if (format !== 'mp4') $('sample-video').pause();
-  $('paper-image').hidden = !['png', 'jpg'].includes(format);
-  $('paper-lines').hidden = ['png', 'jpg'].includes(format);
-  if (['png', 'jpg'].includes(format)) $('paper-image').src = './assets/sample.' + format;
+  if (['png', 'jpg'].includes(format)) {
+    const imageUrl = mediaUrl(theme, 'jpg');
+    if ($('sample-image').getAttribute('src') !== imageUrl) $('sample-image').src = imageUrl;
+    $('sample-image').alt = theme === 'basic' ? '기본 테스트 패턴' : `AI로 제작한 ${themes[theme]} 사진 샘플`;
+  }
+  const videoUrl = mediaUrl(theme, 'mp4');
+  const videoSource = $('sample-video').getAttribute('src');
+  if (format === 'mp4' && videoSource !== videoUrl && (!downloadUrl || videoSource !== downloadUrl)) $('sample-video').src = videoUrl;
   $('size-error').hidden = true;
   $('size').removeAttribute('aria-invalid');
   document.querySelectorAll('[data-size]').forEach(button => {
     button.setAttribute('aria-pressed', String(button.dataset.unit === $('unit').value && Number(button.dataset.size) === Number($('size').value)));
   });
   try {
+    const bytes = parseSize($('size').value, $('unit').value);
+    const key = `${theme}.${format}`;
+    if (isMedia && !samples[key] && !sampleErrors.has(key)) {
+      $('preview-name').textContent = `${themes[theme]} 샘플 준비 중`;
+      $('preview-bytes').textContent = `${number.format(bytes)}바이트로 만들 예정이에요.`;
+      $('download').disabled = true;
+      $('download-label').textContent = '샘플 불러오는 중…';
+      $('preview-heading').textContent = '샘플을 준비하고 있어요';
+      $('save-hint').textContent = '처음 고른 샘플만 불러와요. 준비되면 다운로드할 수 있어요.';
+      return;
+    }
+    if (isMedia && sampleErrors.has(key)) {
+      $('preview-name').textContent = `${themes[theme]} 샘플을 불러오지 못했어요`;
+      $('preview-bytes').textContent = '다른 샘플을 고르거나 새로고침해 주세요.';
+      $('download').disabled = true;
+      $('download-label').textContent = '다른 샘플을 선택해 주세요';
+      $('preview-heading').textContent = '샘플을 확인해 주세요';
+      $('save-hint').textContent = '파일 크기 입력은 그대로 유지했어요.';
+      return;
+    }
     const selected = options();
     if (selected.bytes > DOWNLOAD_LIMIT && !canStream) throw new Error('이 브라우저에서는 최대 128 MB까지 다운로드할 수 있어요. 더 큰 파일은 대용량 저장을 지원하는 데스크톱 Chrome·Edge에서 열어 주세요.');
     $('preview-size').textContent = Number($('size').value).toLocaleString('ko-KR', { maximumFractionDigits: 12 });
     $('preview-size').parentElement.classList.toggle('compact', $('preview-size').textContent.length > 4);
     $('preview-unit').textContent = $('unit').value;
     $('preview-name').textContent = selected.filename;
-    $('filename').placeholder = `dummy-${Number($('size').value)}${$('unit').value.toLowerCase()}`;
+    $('filename').placeholder = selected.autoName;
     $('preview-bytes').textContent = `${number.format(selected.bytes)}바이트`;
     $('download').disabled = false;
     $('download-label').textContent = selected.bytes > DOWNLOAD_LIMIT ? '저장 위치 선택하고 만들기' : '파일 만들어 다운로드';
@@ -82,15 +180,18 @@ function setBusy(busy) {
 }
 
 function clearDownload() {
-  if ($('sample-video').src.startsWith('blob:')) $('sample-video').src = 'assets/sample.mp4';
+  if ($('sample-video').src.startsWith('blob:')) $('sample-video').src = mediaUrl(currentTheme(), 'mp4');
   $('retry').hidden = true;
   $('retry').removeAttribute('href');
   if (downloadUrl) URL.revokeObjectURL(downloadUrl);
   downloadUrl = null;
 }
 
-form.addEventListener('input', () => { clearDownload(); $('result').hidden = true; $('progress-area').hidden = true; update(); });
-form.addEventListener('change', update);
+form.addEventListener('input', event => {
+  if (['sample-search', 'sample-category'].includes(event.target.id)) return;
+  clearDownload(); $('result').hidden = true; $('progress-area').hidden = true; update();
+});
+form.addEventListener('change', event => { if (!['sample-search', 'sample-category'].includes(event.target.id)) update(); });
 document.querySelectorAll('[data-size]').forEach(button => button.addEventListener('click', () => {
   $('size').value = button.dataset.size;
   $('unit').value = button.dataset.unit;
@@ -187,9 +288,5 @@ window.addEventListener('beforeunload', event => {
 });
 window.addEventListener('pagehide', clearDownload);
 $('support-note').textContent = canStream ? '현재 브라우저에서 대용량 저장 기능이 감지됐어요. 저장 권한과 실행 환경에 따라 사용이 제한될 수 있어요.' : '현재 브라우저에서는 일반 다운로드(최대 128 MB)를 사용할 수 있어요.';
+renderSamples();
 update();
-Promise.all(['png', 'jpg', 'mp4'].map(async format => {
-  const response = await fetch('./assets/sample.' + format);
-  if (!response.ok) throw new Error('Image unavailable');
-  samples[format] = new Uint8Array(await response.arrayBuffer());
-})).then(update).catch(() => { sampleLoadFailed = true; update(); });

@@ -1,0 +1,400 @@
+{
+  "generator": "built-in image_gen",
+  "note": "Pre-generated synthetic photographs. MP4s are silent zoom clips of those photographs. The original prompts for the initial coast/forest/desk assets were not retained; their descriptions are recorded instead. No per-visitor AI calls.",
+  "count": 30,
+  "assets": [
+    {
+      "id": "coast",
+      "label": "바다",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": null,
+      "description": "Photorealistic rocky coast and sea.",
+      "files": [
+        "dist/assets/coast.png",
+        "dist/assets/coast.jpg",
+        "dist/assets/coast.mp4",
+        "dist/assets/coast.thumb.jpg"
+      ]
+    },
+    {
+      "id": "forest",
+      "label": "숲",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": null,
+      "description": "Photorealistic green woodland trail.",
+      "files": [
+        "dist/assets/forest.png",
+        "dist/assets/forest.jpg",
+        "dist/assets/forest.mp4",
+        "dist/assets/forest.thumb.jpg"
+      ]
+    },
+    {
+      "id": "desk",
+      "label": "책상",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": null,
+      "description": "Photorealistic still life of an ordinary work desk.",
+      "files": [
+        "dist/assets/desk.png",
+        "dist/assets/desk.jpg",
+        "dist/assets/desk.mp4",
+        "dist/assets/desk.thumb.jpg"
+      ]
+    },
+    {
+      "id": "river",
+      "label": "강",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. A calm winding river viewed from its grassy bank, rounded smooth stones at the water edge, willow-like greenery and a low wooded hill beyond. Mild overcast late-afternoon light, silver-green reflections, gentle ripples, peaceful realistic riverside scene.",
+      "files": [
+        "dist/assets/river.png",
+        "dist/assets/river.jpg",
+        "dist/assets/river.mp4",
+        "dist/assets/river.thumb.jpg"
+      ]
+    },
+    {
+      "id": "mountains",
+      "label": "산맥",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. A broad layered mountain range seen from an accessible high grassy ridge, distant blue-gray peaks and a few low clouds, textured rock and sparse alpine grass in the foreground. Clear early morning side light, natural atmospheric haze, impressive but believable scale.",
+      "files": [
+        "dist/assets/mountains.png",
+        "dist/assets/mountains.jpg",
+        "dist/assets/mountains.mp4",
+        "dist/assets/mountains.thumb.jpg"
+      ]
+    },
+    {
+      "id": "lake",
+      "label": "호수",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. A quiet mountain lake with mirror-like reflections of evergreen trees and low mountains, a few weathered stones in the near shore, pale clear sky. Cool soft sunrise light and subtle mist over the far end of the lake, calm natural color.",
+      "files": [
+        "dist/assets/lake.png",
+        "dist/assets/lake.jpg",
+        "dist/assets/lake.mp4",
+        "dist/assets/lake.thumb.jpg"
+      ]
+    },
+    {
+      "id": "waterfall",
+      "label": "폭포",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. A small natural waterfall flowing over dark layered rocks into a clear woodland pool, wet moss and ferns along the edges, realistic flowing water with a mild long-exposure softness but detailed rocks. Diffuse light under a leafy canopy, natural deep greens and cool gray stone.",
+      "files": [
+        "dist/assets/waterfall.png",
+        "dist/assets/waterfall.jpg",
+        "dist/assets/waterfall.mp4",
+        "dist/assets/waterfall.thumb.jpg"
+      ]
+    },
+    {
+      "id": "meadow",
+      "label": "초원",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. A wide gentle wildflower meadow with small white and yellow flowers among tall grasses, low rolling hills in the distance, soft cloud-filled sky. Comfortable late spring daylight, light breeze suggested in grass, natural texture and believable botanical detail, no dramatic alpine peaks.",
+      "files": [
+        "dist/assets/meadow.png",
+        "dist/assets/meadow.jpg",
+        "dist/assets/meadow.mp4",
+        "dist/assets/meadow.thumb.jpg"
+      ]
+    },
+    {
+      "id": "dunes",
+      "label": "모래 언덕",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. A quiet expanse of smooth pale-gold sand dunes, delicate wind-ripple patterns in the foreground, layered curved dune ridges receding into the distance beneath a clean pale sky. Low warm evening side light, nuanced shadows and natural sand texture, no footprints or vegetation.",
+      "files": [
+        "dist/assets/dunes.png",
+        "dist/assets/dunes.jpg",
+        "dist/assets/dunes.mp4",
+        "dist/assets/dunes.thumb.jpg"
+      ]
+    },
+    {
+      "id": "island",
+      "label": "작은 섬",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. A small green coastal island surrounded by clear blue water, low rocky edges and dense wind-shaped shrubs, seen from a nearby rocky shoreline with a broad calm horizon. Fresh bright morning daylight and a few soft clouds, natural sea color and realistic distant vegetation. No boats or structures.",
+      "files": [
+        "dist/assets/island.png",
+        "dist/assets/island.jpg",
+        "dist/assets/island.mp4",
+        "dist/assets/island.thumb.jpg"
+      ]
+    },
+    {
+      "id": "snowyforest",
+      "label": "겨울 숲",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. A quiet snowy evergreen forest after fresh snowfall, a narrow unmarked open space winding between fir trees, soft snow clinging to branches and subtle blue-gray shadows. Diffuse winter morning light under a pale sky, fine natural snow texture, peaceful believable cold atmosphere, no tracks or buildings.",
+      "files": [
+        "dist/assets/snowyforest.png",
+        "dist/assets/snowyforest.jpg",
+        "dist/assets/snowyforest.mp4",
+        "dist/assets/snowyforest.thumb.jpg"
+      ]
+    },
+    {
+      "id": "terracedfields",
+      "label": "계단식 논",
+      "category": "자연",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. Create one believable ordinary high-quality camera photograph, wide landscape 16:10 composition, requested output 1280 by 800 pixels. The finished photograph fills the frame. Natural restrained color, realistic fine texture, no overprocessed HDR, no fantasy. No humans, buildings, readable text, logos, trademarks, watermark, borders, recognizable landmarks or named location claims. Gently curving green terraced rice fields stepping down a rural hillside, narrow earthen boundaries, soft rolling wooded hills in the distance. Humid soft late-afternoon light after a light shower, natural lush green variations and subtle reflections in some water-filled terraces. Ordinary realistic agricultural landscape without people or structures.",
+      "files": [
+        "dist/assets/terracedfields.png",
+        "dist/assets/terracedfields.jpg",
+        "dist/assets/terracedfields.mp4",
+        "dist/assets/terracedfields.thumb.jpg"
+      ]
+    },
+    {
+      "id": "coffee",
+      "label": "커피",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. A simple unbranded white ceramic coffee cup holding dark espresso on a small weathered cafe table, a tiny plain saucer and a linen napkin. Side window lighting with soft morning shadows, a softly blurred warm neutral cafe interior behind it. Eye-level close composition, quietly inviting, realistic ceramic and wood.",
+      "files": [
+        "dist/assets/coffee.png",
+        "dist/assets/coffee.jpg",
+        "dist/assets/coffee.mp4",
+        "dist/assets/coffee.thumb.jpg"
+      ]
+    },
+    {
+      "id": "berries",
+      "label": "베리",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. Fresh blueberries, raspberries, blackberries and strawberries together in a plain shallow pale blue bowl on a cool gray stone surface. A few berries scattered beside the bowl, crisp natural fruit details and subtle moisture, soft diffuse daylight. Slightly elevated three-quarter composition, lively red and blue colors without oversaturation.",
+      "files": [
+        "dist/assets/berries.png",
+        "dist/assets/berries.jpg",
+        "dist/assets/berries.mp4",
+        "dist/assets/berries.thumb.jpg"
+      ]
+    },
+    {
+      "id": "bread",
+      "label": "빵",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. An unbranded rustic artisan sourdough loaf with two cut slices on a worn wooden cutting board on a lightly dusted kitchen surface. Warm late afternoon side light, realistic crust and bread crumb details, muted linen background. Close still-life composition from a gently elevated angle, no food packaging.",
+      "files": [
+        "dist/assets/bread.png",
+        "dist/assets/bread.jpg",
+        "dist/assets/bread.mp4",
+        "dist/assets/bread.thumb.jpg"
+      ]
+    },
+    {
+      "id": "citrus",
+      "label": "감귤",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. A natural still-life photograph of fresh oranges, tangerines and two cut citrus halves on a pale ivory linen cloth, one small leafy twig, a muted cream background. Bright soft daylight, realistic pores and juicy flesh, fresh orange and green palette. Slightly overhead framing, gently imperfect everyday arrangement without packaging.",
+      "files": [
+        "dist/assets/citrus.png",
+        "dist/assets/citrus.jpg",
+        "dist/assets/citrus.mp4",
+        "dist/assets/citrus.thumb.jpg"
+      ]
+    },
+    {
+      "id": "vase",
+      "label": "꽃병",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. A modest matte ivory ceramic vase containing a few fresh white and pale pink flowers on a quiet muted sage tabletop near a window. Soft overcast light and delicate shadows, believable petals and pottery glaze, airy uncluttered composition, gentle side view, a plain wall in the softly blurred background.",
+      "files": [
+        "dist/assets/vase.png",
+        "dist/assets/vase.jpg",
+        "dist/assets/vase.mp4",
+        "dist/assets/vase.thumb.jpg"
+      ]
+    },
+    {
+      "id": "books",
+      "label": "책 더미",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. A casually stacked group of five closed unbranded hardcover books with blank linen spines in blue gray, rust and cream on a wooden side table. Soft side daylight, realistic fabric covers and page edges, a dark softly blurred background. Editorial close still life at a three-quarter angle, absolutely no readable titles or writing.",
+      "files": [
+        "dist/assets/books.png",
+        "dist/assets/books.jpg",
+        "dist/assets/books.mp4",
+        "dist/assets/books.thumb.jpg"
+      ]
+    },
+    {
+      "id": "camera",
+      "label": "카메라",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. An unbranded compact silver and black camera resting on a dark navy fabric surface, viewed from a rear-side three-quarter angle with the small display off and blank. A plain woven wrist strap lies next to it. Cool gentle window light, realistic brushed metal and rubber textures, a quiet dark background. No markings, model numbers, lens lettering or readable symbols.",
+      "files": [
+        "dist/assets/camera.png",
+        "dist/assets/camera.jpg",
+        "dist/assets/camera.mp4",
+        "dist/assets/camera.thumb.jpg"
+      ]
+    },
+    {
+      "id": "headphones",
+      "label": "헤드폰",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. A pair of unbranded matte charcoal over-ear headphones placed naturally on a cool slate-gray tabletop, the ear cushions facing slightly toward the viewer. A simple soft shadow, subtle side lighting and realistic leather and matte plastic textures, muted blue-gray background, clean editorial still life with no cables or packaging and no logos.",
+      "files": [
+        "dist/assets/headphones.png",
+        "dist/assets/headphones.jpg",
+        "dist/assets/headphones.mp4",
+        "dist/assets/headphones.thumb.jpg"
+      ]
+    },
+    {
+      "id": "ceramicbowl",
+      "label": "도자기",
+      "category": "사물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original realistic sample photograph for a public test-file generator. Create one finished camera photograph, landscape 16:10, requested output 1280 by 800 pixels. Realistic ordinary editorial still life, natural surface textures and believable lighting, no exaggerated HDR. No people, hands, logos, labels, readable text, watermarks, borders, brand identifiers or trademarks. The photograph fills the entire frame. Three handmade ceramic bowls in pale seafoam, warm ivory and dusty blue arranged on a light stone tabletop, one bowl gently nested within another. Soft diffuse window light, visible subtle glaze variations and realistic pottery texture, an off-white plain wall background. Calm slightly overhead editorial composition with generous space, no contents or lettering.",
+      "files": [
+        "dist/assets/ceramicbowl.png",
+        "dist/assets/ceramicbowl.jpg",
+        "dist/assets/ceramicbowl.mp4",
+        "dist/assets/ceramicbowl.thumb.jpg"
+      ]
+    },
+    {
+      "id": "rainycity",
+      "label": "비 오는 거리",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of a quiet city street just after rain, soft overcast daylight, reflections in wet pavement, understated modern low-rise buildings, no traffic. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/rainycity.png",
+        "dist/assets/rainycity.jpg",
+        "dist/assets/rainycity.mp4",
+        "dist/assets/rainycity.thumb.jpg"
+      ]
+    },
+    {
+      "id": "bridge",
+      "label": "다리",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of a small stone arch bridge over a calm river in a green park, clear soft afternoon light, no visible people or vehicles. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/bridge.png",
+        "dist/assets/bridge.jpg",
+        "dist/assets/bridge.mp4",
+        "dist/assets/bridge.thumb.jpg"
+      ]
+    },
+    {
+      "id": "trainstation",
+      "label": "기차역",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of a quiet small rural train station platform with empty tracks and simple shelter at sunrise, no trains, no signs with readable writing. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/trainstation.png",
+        "dist/assets/trainstation.jpg",
+        "dist/assets/trainstation.mp4",
+        "dist/assets/trainstation.thumb.jpg"
+      ]
+    },
+    {
+      "id": "brickalley",
+      "label": "벽돌 골목",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of a quiet narrow brick alley with potted green plants and old wooden doors in soft warm afternoon light, no storefront signs. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/brickalley.png",
+        "dist/assets/brickalley.jpg",
+        "dist/assets/brickalley.mp4",
+        "dist/assets/brickalley.thumb.jpg"
+      ]
+    },
+    {
+      "id": "greenhouse",
+      "label": "온실",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of the interior of a peaceful glass greenhouse filled with lush plants and simple timber benches, dappled morning light. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/greenhouse.png",
+        "dist/assets/greenhouse.jpg",
+        "dist/assets/greenhouse.mp4",
+        "dist/assets/greenhouse.thumb.jpg"
+      ]
+    },
+    {
+      "id": "library",
+      "label": "서가",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of a quiet cozy reading room with shelves of unbranded books and a wooden reading table, soft daylight, no legible book titles. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/library.png",
+        "dist/assets/library.jpg",
+        "dist/assets/library.mp4",
+        "dist/assets/library.thumb.jpg"
+      ]
+    },
+    {
+      "id": "kitchen",
+      "label": "주방",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of a clean unoccupied home kitchen with simple wooden cabinets, pale stone countertop, a few vegetables in an unbranded bowl, soft morning window light. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/kitchen.png",
+        "dist/assets/kitchen.jpg",
+        "dist/assets/kitchen.mp4",
+        "dist/assets/kitchen.thumb.jpg"
+      ]
+    },
+    {
+      "id": "cabin",
+      "label": "숲속 오두막",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of a small plain timber cabin beside a green forest clearing in gentle early morning mist, peaceful ordinary rural setting. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/cabin.png",
+        "dist/assets/cabin.jpg",
+        "dist/assets/cabin.mp4",
+        "dist/assets/cabin.thumb.jpg"
+      ]
+    },
+    {
+      "id": "nightmarket",
+      "label": "야시장",
+      "category": "공간",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public file testing website. Create one realistic ordinary high quality camera photograph of an empty small outdoor night market lane at blue hour, warm hanging lamps and neat stalls with baskets of produce, no signs with readable writing and no people. Believable natural textures and lighting, restrained colors, varied interesting composition. Wide landscape 16:10 framing, requested1280x800pixels. Finished photo fills the frame. No people, faces, hands, animals, brands, logos, labels, legible text, watermarks, borders or recognizable landmarks. Fictional generic location, no real location claim.",
+      "files": [
+        "dist/assets/nightmarket.png",
+        "dist/assets/nightmarket.jpg",
+        "dist/assets/nightmarket.mp4",
+        "dist/assets/nightmarket.thumb.jpg"
+      ]
+    }
+  ]
+}
