@@ -1,5 +1,6 @@
 import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT } from './core.mjs';
 import { SAMPLES } from './samples.mjs';
+import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');
@@ -7,14 +8,22 @@ const number = new Intl.NumberFormat('ko-KR');
 const canStream = typeof window.showSaveFilePicker === 'function' && window.isSecureContext;
 let active = null;
 let downloadUrl = null;
+let previewUrl = null;
+let previewKey = null;
+let pageHidden = false;
 const samples = {};
 const sampleLoads = {};
 const sampleErrors = new Set();
+const largeSources = {};
+const largeSourceLoads = {};
+const resizedKeys = new Set();
 const sampleThemes = [...SAMPLES, { id: 'basic', label: '기본', category: '테스트 패턴' }];
 const themes = Object.fromEntries(sampleThemes.map(sample => [sample.id, sample.label]));
 const mediaFormats = ['png', 'jpg', 'mp4'];
 const mediaUrl = (theme, format) => `./assets/${theme === 'basic' ? 'sample' : theme}.${format}`;
 const currentTheme = () => form.elements.theme.value;
+const currentResolution = (format, theme) => ['png', 'jpg'].includes(format) && theme !== 'basic' ? $('image-size').value : '640x400';
+const sampleKey = (theme, format, resolution) => `${theme}.${format}.${resolution}`;
 
 function filterSamples() {
   const query = $('sample-search').value.trim().toLocaleLowerCase('ko-KR');
@@ -31,8 +40,10 @@ function filterSamples() {
 
 function renderSamples() {
   const gallery = $('sample-gallery');
+  $('sample-total').textContent = `사진 ${SAMPLES.length}종 · 영상 ${SAMPLES.length}종`;
   const categories = new Map();
   for (const sample of sampleThemes) categories.set(sample.category, (categories.get(sample.category) || 0) + 1);
+  $('sample-category-summary').textContent = [...categories].map(([category, count]) => `${category} ${count}종`).join(' · ');
   for (const [category, count] of categories) {
     const option = document.createElement('option');
     option.value = category;
@@ -60,27 +71,69 @@ function renderSamples() {
   filterSamples();
 }
 
-function loadSample(theme, format) {
-  const key = `${theme}.${format}`;
+async function loadLargeSource(theme) {
+  if (largeSources[theme]) return largeSources[theme];
+  if (!largeSourceLoads[theme]) {
+    largeSourceLoads[theme] = fetch(mediaUrl(theme, 'large.jpg')).then(async response => {
+      if (!response.ok) throw new Error('Source unavailable');
+      const bytes = new Uint8Array(await response.arrayBuffer());
+      fileLayout(5_000_000_000, 'jpg', bytes);
+      largeSources[theme] = bytes;
+      return bytes;
+    }).finally(() => { delete largeSourceLoads[theme]; });
+  }
+  return largeSourceLoads[theme];
+}
+
+function loadSample(theme, format, resolution = '640x400') {
+  const key = sampleKey(theme, format, resolution);
   if (samples[key] || sampleLoads[key] || sampleErrors.has(key)) return;
-  sampleLoads[key] = fetch(mediaUrl(theme, format)).then(async response => {
-    if (!response.ok) throw new Error('Sample unavailable');
-    const bytes = new Uint8Array(await response.arrayBuffer());
+  sampleLoads[key] = (async () => {
+    const resized = ['png', 'jpg'].includes(format) && resolution !== '640x400';
+    let bytes;
+    if (resized) {
+      bytes = await renderImageSample(await loadLargeSource(theme), format, resolution);
+    } else {
+      const response = await fetch(mediaUrl(theme, format));
+      if (!response.ok) throw new Error('Sample unavailable');
+      bytes = new Uint8Array(await response.arrayBuffer());
+    }
     fileLayout(5_000_000_000, format, bytes);
     samples[key] = bytes;
-  }).catch(() => { sampleErrors.add(key); }).finally(update);
+    if (resized) {
+      resizedKeys.add(key);
+      if (resizedKeys.size > 6) {
+        const oldest = resizedKeys.values().next().value;
+        resizedKeys.delete(oldest);
+        delete samples[oldest];
+      }
+    }
+  })().catch(() => { sampleErrors.add(key); }).finally(() => {
+    delete sampleLoads[key];
+    update();
+  });
+}
+
+function clearImagePreview() {
+  $('sample-image').removeAttribute('src');
+  if (previewUrl) URL.revokeObjectURL(previewUrl);
+  previewUrl = null;
+  previewKey = null;
 }
 
 function options() {
   const format = form.elements.format.value;
   const theme = currentTheme();
   if (!Object.hasOwn(themes, theme)) throw new Error('샘플을 다시 선택해 주세요.');
+  const resolution = currentResolution(format, theme);
+  const key = sampleKey(theme, format, resolution);
   const bytes = parseSize($('size').value, $('unit').value);
-  if (mediaFormats.includes(format) && sampleErrors.has(`${theme}.${format}`)) throw new Error('샘플을 불러오지 못했어요. 다른 샘플을 고르거나 새로고침해 주세요.');
-  const templateBytes = samples[`${theme}.${format}`];
+  if (mediaFormats.includes(format) && sampleErrors.has(key)) throw new Error('샘플을 준비하지 못했어요. 기본 이미지 크기나 다른 샘플을 고르거나 새로고침해 주세요.');
+  const templateBytes = samples[key];
   fileLayout(bytes, format, templateBytes);
   const label = `${Number($('size').value)}${$('unit').value.toLowerCase()}`;
-  const autoName = mediaFormats.includes(format) ? `dummy-${theme}-${label}` : `dummy-${label}`;
+  const dimensions = resolution === '640x400' ? '' : `-${resolution}`;
+  const autoName = mediaFormats.includes(format) ? `dummy-${theme}${dimensions}-${label}` : `dummy-${label}`;
   return { bytes, format, mode: form.elements.mode.value, templateBytes, filename: makeFilename($('filename').value || autoName, format), autoName };
 }
 
@@ -91,30 +144,45 @@ function showResult(message, kind = '') {
 }
 
 function update() {
-  if (active) return;
+  if (active || pageHidden) return;
   const format = form.elements.format.value;
   const theme = currentTheme();
   const isMedia = mediaFormats.includes(format);
-  if (isMedia) loadSample(theme, format);
+  const isImage = ['png', 'jpg'].includes(format);
+  if (theme === 'basic') $('image-size').value = '640x400';
+  const resolution = currentResolution(format, theme);
+  const dimensions = IMAGE_SIZES.find(size => size.value === resolution) || IMAGE_SIZES[0];
+  const key = sampleKey(theme, format, resolution);
+  if (isMedia) loadSample(theme, format, resolution);
+  $('image-size-field').hidden = !isImage;
+  $('image-size').disabled = theme === 'basic';
+  $('image-size-help').textContent = theme === 'basic' ? '기본 패턴은 640 × 400 픽셀만 제공해요.' : '정사각형·세로형은 사진 중앙을 기준으로 잘라요.';
   $('sample-fieldset').hidden = !isMedia;
   $('selected-sample').textContent = `현재 선택: ${themes[theme]}`;
-  $('sample-help').textContent = theme === 'basic' ? '기본 도형과 움직임이 들어간 테스트 자료예요.' : 'AI로 미리 제작한 사진이에요. 영상은 사진이 천천히 확대되는 무음 클립이에요.';
+  $('sample-help').textContent = theme === 'basic' ? '기본 도형과 움직임이 들어간 테스트 자료예요.' : 'AI로 미리 제작한 합성 사진이에요. 영상은 사진이 천천히 확대되는 무음 클립으로, 실제 장면이 움직이지는 않아요.';
   const random = form.elements.mode.value === 'random';
   $('paper-format').textContent = format.toUpperCase();
   $('extension').textContent = '.' + format;
   $('content-help').textContent = format === 'txt'
     ? (random ? '영문·숫자·기호를 섞어요. 압축을 사용하는 테스트에 적합해요.' : '짧은 영문 문장을 반복해요. 압축하면 크기가 크게 줄어들 수 있어요.')
     : (random ? '본문·그림·영상은 유지하고, 용량을 채우는 부분을 무작위로 만들어요.' : '본문·그림·영상은 유지하고, 반복 데이터로 지정한 용량을 맞춰요.');
-  $('format-note').textContent = format === 'pdf' ? '한 페이지짜리 테스트 문서가 들어 있어요.' : format === 'txt' ? '영문 텍스트로 채워진 테스트 파일이에요.' : format === 'mp4' ? (theme === 'basic' ? '640 × 360 픽셀의 약 2초짜리 무음 영상이에요.' : '640 × 400 픽셀의 약 3초짜리 사진 이동 클립이에요.') : `640 × 400 픽셀의 ${themes[theme]} 샘플이에요.`;
+  $('format-note').textContent = format === 'pdf' ? '한 페이지짜리 테스트 문서가 들어 있어요.' : format === 'txt' ? '영문 텍스트로 채워진 테스트 파일이에요.' : format === 'mp4' ? (theme === 'basic' ? '640 × 360 픽셀의 약 2초짜리 무음 영상이에요.' : '640 × 400 픽셀의 약 3초짜리 사진 이동 클립이에요.') : `${dimensions.width} × ${dimensions.height} 픽셀의 ${themes[theme]} 샘플이에요.`;
   $('paper-wrap').hidden = isMedia;
-  $('sample-image').hidden = !['png', 'jpg'].includes(format);
+  $('sample-image').hidden = !isImage || !samples[key];
+  $('image-loading').hidden = !isImage || !!samples[key] || sampleErrors.has(key);
   $('sample-video').hidden = format !== 'mp4';
   if (format !== 'mp4') $('sample-video').pause();
-  if (['png', 'jpg'].includes(format)) {
-    const imageUrl = mediaUrl(theme, 'jpg');
-    if ($('sample-image').getAttribute('src') !== imageUrl) $('sample-image').src = imageUrl;
-    $('sample-image').alt = theme === 'basic' ? '기본 테스트 패턴' : `AI로 제작한 ${themes[theme]} 사진 샘플`;
-  }
+  if (isImage && samples[key]) {
+    if (previewKey !== key) {
+      clearImagePreview();
+      previewUrl = URL.createObjectURL(new Blob([samples[key]], { type: format === 'png' ? 'image/png' : 'image/jpeg' }));
+      previewKey = key;
+      $('sample-image').src = previewUrl;
+    }
+    $('sample-image').width = dimensions.width;
+    $('sample-image').height = dimensions.height;
+    $('sample-image').alt = theme === 'basic' ? '기본 테스트 패턴' : `AI로 제작한 ${themes[theme]} 사진 샘플, ${dimensions.width} × ${dimensions.height} 픽셀`;
+  } else clearImagePreview();
   const videoUrl = mediaUrl(theme, 'mp4');
   const videoSource = $('sample-video').getAttribute('src');
   if (format === 'mp4' && videoSource !== videoUrl && (!downloadUrl || videoSource !== downloadUrl)) $('sample-video').src = videoUrl;
@@ -125,19 +193,18 @@ function update() {
   });
   try {
     const bytes = parseSize($('size').value, $('unit').value);
-    const key = `${theme}.${format}`;
     if (isMedia && !samples[key] && !sampleErrors.has(key)) {
       $('preview-name').textContent = `${themes[theme]} 샘플 준비 중`;
       $('preview-bytes').textContent = `${number.format(bytes)}바이트로 만들 예정이에요.`;
       $('download').disabled = true;
-      $('download-label').textContent = '샘플 불러오는 중…';
+      $('download-label').textContent = resolution === '640x400' ? '샘플 불러오는 중…' : '이미지 크기를 맞추는 중…';
       $('preview-heading').textContent = '샘플을 준비하고 있어요';
-      $('save-hint').textContent = '처음 고른 샘플만 불러와요. 준비되면 다운로드할 수 있어요.';
+      $('save-hint').textContent = resolution === '640x400' ? '처음 고른 샘플만 불러와요. 준비되면 다운로드할 수 있어요.' : '선택한 사진을 브라우저에서 변환해요. 준비되면 다운로드할 수 있어요.';
       return;
     }
     if (isMedia && sampleErrors.has(key)) {
-      $('preview-name').textContent = `${themes[theme]} 샘플을 불러오지 못했어요`;
-      $('preview-bytes').textContent = '다른 샘플을 고르거나 새로고침해 주세요.';
+      $('preview-name').textContent = `${themes[theme]} 샘플을 준비하지 못했어요`;
+      $('preview-bytes').textContent = resolution === '640x400' ? '다른 샘플을 고르거나 새로고침해 주세요.' : '기본 이미지 크기나 다른 샘플을 선택해 주세요.';
       $('download').disabled = true;
       $('download-label').textContent = '다른 샘플을 선택해 주세요';
       $('preview-heading').textContent = '샘플을 확인해 주세요';
@@ -286,7 +353,18 @@ form.addEventListener('submit', async event => {
 window.addEventListener('beforeunload', event => {
   if (active) { event.preventDefault(); event.returnValue = ''; }
 });
-window.addEventListener('pagehide', clearDownload);
+window.addEventListener('pagehide', () => {
+  pageHidden = true;
+  clearDownload();
+  clearImagePreview();
+});
+window.addEventListener('pageshow', () => { pageHidden = false; update(); });
 $('support-note').textContent = canStream ? '현재 브라우저에서 대용량 저장 기능이 감지됐어요. 저장 권한과 실행 환경에 따라 사용이 제한될 수 있어요.' : '현재 브라우저에서는 일반 다운로드(최대 128 MB)를 사용할 수 있어요.';
+for (const size of IMAGE_SIZES) {
+  const option = document.createElement('option');
+  option.value = size.value;
+  option.textContent = size.label;
+  $('image-size').append(option);
+}
 renderSamples();
 update();

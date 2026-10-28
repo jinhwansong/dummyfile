@@ -1,7 +1,7 @@
 {
   "generator": "built-in image_gen",
   "note": "Pre-generated synthetic photographs. MP4s are silent zoom clips of those photographs. The original prompts for the initial coast/forest/desk assets were not retained; their descriptions are recorded instead. No per-visitor AI calls.",
-  "count": 90,
+  "count": 120,
   "assets": [
     {
       "id": "coast",
@@ -14,7 +14,8 @@
         "dist/assets/coast.png",
         "dist/assets/coast.jpg",
         "dist/assets/coast.mp4",
-        "dist/assets/coast.thumb.jpg"
+        "dist/assets/coast.thumb.jpg",
+        "dist/assets/coast.large.jpg"
       ]
     },
     {
@@ -28,7 +29,8 @@
         "dist/assets/forest.png",
         "dist/assets/forest.jpg",
         "dist/assets/forest.mp4",
-        "dist/assets/forest.thumb.jpg"
+        "dist/assets/forest.thumb.jpg",
+        "dist/assets/forest.large.jpg"
       ]
     },
     {
@@ -42,7 +44,8 @@
         "dist/assets/desk.png",
         "dist/assets/desk.jpg",
         "dist/assets/desk.mp4",
-        "dist/assets/desk.thumb.jpg"
+        "dist/assets/desk.thumb.jpg",
+        "dist/assets/desk.large.jpg"
       ]
     },
     {
@@ -55,7 +58,8 @@
         "dist/assets/river.png",
         "dist/assets/river.jpg",
         "dist/assets/river.mp4",
-        "dist/assets/river.thumb.jpg"
+        "dist/assets/river.thumb.jpg",
+        "dist/assets/river.large.jpg"
       ]
     },
     {
@@ -68,7 +72,8 @@
         "dist/assets/mountains.png",
         "dist/assets/mountains.jpg",
         "dist/assets/mountains.mp4",
-        "dist/assets/mountains.thumb.jpg"
+        "dist/assets/mountains.thumb.jpg",
+        "dist/assets/mountains.large.jpg"
       ]
     },
     {
@@ -81,7 +86,8 @@
         "dist/assets/lake.png",
         "dist/assets/lake.jpg",
         "dist/assets/lake.mp4",
-        "dist/assets/lake.thumb.jpg"
+        "dist/assets/lake.thumb.jpg",
+        "dist/assets/lake.large.jpg"
       ]
     },
     {
@@ -94,7 +100,8 @@
         "dist/assets/waterfall.png",
         "dist/assets/waterfall.jpg",
         "dist/assets/waterfall.mp4",
-        "dist/assets/waterfall.thumb.jpg"
+        "dist/assets/waterfall.thumb.jpg",
+        "dist/assets/waterfall.large.jpg"
       ]
     },
     {
@@ -107,7 +114,8 @@
         "dist/assets/meadow.png",
         "dist/assets/meadow.jpg",
         "dist/assets/meadow.mp4",
-        "dist/assets/meadow.thumb.jpg"
+        "dist/assets/meadow.thumb.jpg",
+        "dist/assets/meadow.large.jpg"
       ]
     },
     {
@@ -120,7 +128,8 @@
         "dist/assets/dunes.png",
         "dist/assets/dunes.jpg",
         "dist/assets/dunes.mp4",
-        "dist/assets/dunes.thumb.jpg"
+        "dist/assets/dunes.thumb.jpg",
+        "dist/assets/dunes.large.jpg"
       ]
     },
     {
@@ -133,7 +142,8 @@
         "dist/assets/island.png",
         "dist/assets/island.jpg",
         "dist/assets/island.mp4",
-        "dist/assets/island.thumb.jpg"
+        "dist/assets/island.thumb.jpg",
+        "dist/assets/island.large.jpg"
       ]
     },
     {
@@ -146,7 +156,8 @@
         "dist/assets/snowyforest.png",
         "dist/assets/snowyforest.jpg",
         "dist/assets/snowyforest.mp4",
-        "dist/assets/snowyforest.thumb.jpg"
+        "dist/assets/snowyforest.thumb.jpg",
+        "dist/assets/snowyforest.large.jpg"
       ]
     },
     {
@@ -159,7 +170,8 @@
         "dist/assets/terracedfields.png",
         "dist/assets/terracedfields.jpg",
         "dist/assets/terracedfields.mp4",
-        "dist/assets/terracedfields.thumb.jpg"
+        "dist/assets/terracedfields.thumb.jpg",
+        "dist/assets/terracedfields.large.jpg"
       ]
     },
     {
@@ -172,7 +184,8 @@
         "dist/assets/coffee.png",
         "dist/assets/coffee.jpg",
         "dist/assets/coffee.mp4",
-        "dist/assets/coffee.thumb.jpg"
+        "dist/assets/coffee.thumb.jpg",
+        "dist/assets/coffee.large.jpg"
       ]
     },
     {
@@ -185,7 +198,8 @@
         "dist/assets/berries.png",
         "dist/assets/berries.jpg",
         "dist/assets/berries.mp4",
-        "dist/assets/berries.thumb.jpg"
+        "dist/assets/berries.thumb.jpg",
+        "dist/assets/berries.large.jpg"
       ]
     },
     {
@@ -198,7 +212,8 @@
         "dist/assets/bread.png",
         "dist/assets/bread.jpg",
         "dist/assets/bread.mp4",
-        "dist/assets/bread.thumb.jpg"
+        "dist/assets/bread.thumb.jpg",
+        "dist/assets/bread.large.jpg"
       ]
     },
     {
@@ -211,7 +226,8 @@
         "dist/assets/citrus.png",
         "dist/assets/citrus.jpg",
         "dist/assets/citrus.mp4",
-        "dist/assets/citrus.thumb.jpg"
+        "dist/assets/citrus.thumb.jpg",
+        "dist/assets/citrus.large.jpg"
       ]
     },
     {
@@ -224,7 +240,8 @@
         "dist/assets/vase.png",
         "dist/assets/vase.jpg",
         "dist/assets/vase.mp4",
-        "dist/assets/vase.thumb.jpg"
+        "dist/assets/vase.thumb.jpg",
+        "dist/assets/vase.large.jpg"
       ]
     },
     {
@@ -237,7 +254,8 @@
         "dist/assets/books.png",
         "dist/assets/books.jpg",
         "dist/assets/books.mp4",
-        "dist/assets/books.thumb.jpg"
+        "dist/assets/books.thumb.jpg",
+        "dist/assets/books.large.jpg"
       ]
     },
     {
@@ -250,7 +268,8 @@
         "dist/assets/camera.png",
         "dist/assets/camera.jpg",
         "dist/assets/camera.mp4",
-        "dist/assets/camera.thumb.jpg"
+        "dist/assets/camera.thumb.jpg",
+        "dist/assets/camera.large.jpg"
       ]
     },
     {
@@ -263,7 +282,8 @@
         "dist/assets/headphones.png",
         "dist/assets/headphones.jpg",
         "dist/assets/headphones.mp4",
-        "dist/assets/headphones.thumb.jpg"
+        "dist/assets/headphones.thumb.jpg",
+        "dist/assets/headphones.large.jpg"
       ]
     },
     {
@@ -276,7 +296,8 @@
         "dist/assets/ceramicbowl.png",
         "dist/assets/ceramicbowl.jpg",
         "dist/assets/ceramicbowl.mp4",
-        "dist/assets/ceramicbowl.thumb.jpg"
+        "dist/assets/ceramicbowl.thumb.jpg",
+        "dist/assets/ceramicbowl.large.jpg"
       ]
     },
     {
@@ -289,7 +310,8 @@
         "dist/assets/rainycity.png",
         "dist/assets/rainycity.jpg",
         "dist/assets/rainycity.mp4",
-        "dist/assets/rainycity.thumb.jpg"
+        "dist/assets/rainycity.thumb.jpg",
+        "dist/assets/rainycity.large.jpg"
       ]
     },
     {
@@ -302,7 +324,8 @@
         "dist/assets/bridge.png",
         "dist/assets/bridge.jpg",
         "dist/assets/bridge.mp4",
-        "dist/assets/bridge.thumb.jpg"
+        "dist/assets/bridge.thumb.jpg",
+        "dist/assets/bridge.large.jpg"
       ]
     },
     {
@@ -315,7 +338,8 @@
         "dist/assets/trainstation.png",
         "dist/assets/trainstation.jpg",
         "dist/assets/trainstation.mp4",
-        "dist/assets/trainstation.thumb.jpg"
+        "dist/assets/trainstation.thumb.jpg",
+        "dist/assets/trainstation.large.jpg"
       ]
     },
     {
@@ -328,7 +352,8 @@
         "dist/assets/brickalley.png",
         "dist/assets/brickalley.jpg",
         "dist/assets/brickalley.mp4",
-        "dist/assets/brickalley.thumb.jpg"
+        "dist/assets/brickalley.thumb.jpg",
+        "dist/assets/brickalley.large.jpg"
       ]
     },
     {
@@ -341,7 +366,8 @@
         "dist/assets/greenhouse.png",
         "dist/assets/greenhouse.jpg",
         "dist/assets/greenhouse.mp4",
-        "dist/assets/greenhouse.thumb.jpg"
+        "dist/assets/greenhouse.thumb.jpg",
+        "dist/assets/greenhouse.large.jpg"
       ]
     },
     {
@@ -354,7 +380,8 @@
         "dist/assets/library.png",
         "dist/assets/library.jpg",
         "dist/assets/library.mp4",
-        "dist/assets/library.thumb.jpg"
+        "dist/assets/library.thumb.jpg",
+        "dist/assets/library.large.jpg"
       ]
     },
     {
@@ -367,7 +394,8 @@
         "dist/assets/kitchen.png",
         "dist/assets/kitchen.jpg",
         "dist/assets/kitchen.mp4",
-        "dist/assets/kitchen.thumb.jpg"
+        "dist/assets/kitchen.thumb.jpg",
+        "dist/assets/kitchen.large.jpg"
       ]
     },
     {
@@ -380,7 +408,8 @@
         "dist/assets/cabin.png",
         "dist/assets/cabin.jpg",
         "dist/assets/cabin.mp4",
-        "dist/assets/cabin.thumb.jpg"
+        "dist/assets/cabin.thumb.jpg",
+        "dist/assets/cabin.large.jpg"
       ]
     },
     {
@@ -393,7 +422,8 @@
         "dist/assets/nightmarket.png",
         "dist/assets/nightmarket.jpg",
         "dist/assets/nightmarket.mp4",
-        "dist/assets/nightmarket.thumb.jpg"
+        "dist/assets/nightmarket.thumb.jpg",
+        "dist/assets/nightmarket.large.jpg"
       ]
     },
     {
@@ -406,7 +436,8 @@
         "dist/assets/person01.png",
         "dist/assets/person01.jpg",
         "dist/assets/person01.mp4",
-        "dist/assets/person01.thumb.jpg"
+        "dist/assets/person01.thumb.jpg",
+        "dist/assets/person01.large.jpg"
       ]
     },
     {
@@ -419,7 +450,8 @@
         "dist/assets/person02.png",
         "dist/assets/person02.jpg",
         "dist/assets/person02.mp4",
-        "dist/assets/person02.thumb.jpg"
+        "dist/assets/person02.thumb.jpg",
+        "dist/assets/person02.large.jpg"
       ]
     },
     {
@@ -432,7 +464,8 @@
         "dist/assets/person03.png",
         "dist/assets/person03.jpg",
         "dist/assets/person03.mp4",
-        "dist/assets/person03.thumb.jpg"
+        "dist/assets/person03.thumb.jpg",
+        "dist/assets/person03.large.jpg"
       ]
     },
     {
@@ -445,7 +478,8 @@
         "dist/assets/person04.png",
         "dist/assets/person04.jpg",
         "dist/assets/person04.mp4",
-        "dist/assets/person04.thumb.jpg"
+        "dist/assets/person04.thumb.jpg",
+        "dist/assets/person04.large.jpg"
       ]
     },
     {
@@ -458,7 +492,8 @@
         "dist/assets/person05.png",
         "dist/assets/person05.jpg",
         "dist/assets/person05.mp4",
-        "dist/assets/person05.thumb.jpg"
+        "dist/assets/person05.thumb.jpg",
+        "dist/assets/person05.large.jpg"
       ]
     },
     {
@@ -471,7 +506,8 @@
         "dist/assets/person06.png",
         "dist/assets/person06.jpg",
         "dist/assets/person06.mp4",
-        "dist/assets/person06.thumb.jpg"
+        "dist/assets/person06.thumb.jpg",
+        "dist/assets/person06.large.jpg"
       ]
     },
     {
@@ -484,7 +520,8 @@
         "dist/assets/person07.png",
         "dist/assets/person07.jpg",
         "dist/assets/person07.mp4",
-        "dist/assets/person07.thumb.jpg"
+        "dist/assets/person07.thumb.jpg",
+        "dist/assets/person07.large.jpg"
       ]
     },
     {
@@ -497,20 +534,22 @@
         "dist/assets/person08.png",
         "dist/assets/person08.jpg",
         "dist/assets/person08.mp4",
-        "dist/assets/person08.thumb.jpg"
+        "dist/assets/person08.thumb.jpg",
+        "dist/assets/person08.large.jpg"
       ]
     },
     {
-      "id": "person09",
+      "id": "person09-v2",
       "label": "아침 조깅",
       "category": "인물",
       "generator": "built-in image_gen",
-      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional white woman in her forties in modest plain exercise clothing pausing after a morning jog on a tree-lined path, natural skin texture, relaxed breathing and subtle smile, medium portrait, gentle morning light.",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: A fictional white woman in her forties wearing loose long navy jogging trousers and a relaxed long-sleeve sage green sports top, jogging gently along a leafy park path in early morning. Full body side profile from a comfortable distance, torso straight upright, eyes looking ahead, normal relaxed running stride, arms bent naturally beside body, shoes on the path. No crouching or bending, no low angle, no close crop. Soft morning light, realistic public park and subtle background blur.",
       "files": [
-        "dist/assets/person09.png",
-        "dist/assets/person09.jpg",
-        "dist/assets/person09.mp4",
-        "dist/assets/person09.thumb.jpg"
+        "dist/assets/person09-v2.png",
+        "dist/assets/person09-v2.jpg",
+        "dist/assets/person09-v2.mp4",
+        "dist/assets/person09-v2.thumb.jpg",
+        "dist/assets/person09-v2.large.jpg"
       ]
     },
     {
@@ -523,7 +562,8 @@
         "dist/assets/person10.png",
         "dist/assets/person10.jpg",
         "dist/assets/person10.mp4",
-        "dist/assets/person10.thumb.jpg"
+        "dist/assets/person10.thumb.jpg",
+        "dist/assets/person10.large.jpg"
       ]
     },
     {
@@ -536,7 +576,8 @@
         "dist/assets/person11.png",
         "dist/assets/person11.jpg",
         "dist/assets/person11.mp4",
-        "dist/assets/person11.thumb.jpg"
+        "dist/assets/person11.thumb.jpg",
+        "dist/assets/person11.large.jpg"
       ]
     },
     {
@@ -549,7 +590,8 @@
         "dist/assets/person12.png",
         "dist/assets/person12.jpg",
         "dist/assets/person12.mp4",
-        "dist/assets/person12.thumb.jpg"
+        "dist/assets/person12.thumb.jpg",
+        "dist/assets/person12.large.jpg"
       ]
     },
     {
@@ -562,7 +604,8 @@
         "dist/assets/person13.png",
         "dist/assets/person13.jpg",
         "dist/assets/person13.mp4",
-        "dist/assets/person13.thumb.jpg"
+        "dist/assets/person13.thumb.jpg",
+        "dist/assets/person13.large.jpg"
       ]
     },
     {
@@ -575,7 +618,8 @@
         "dist/assets/person14.png",
         "dist/assets/person14.jpg",
         "dist/assets/person14.mp4",
-        "dist/assets/person14.thumb.jpg"
+        "dist/assets/person14.thumb.jpg",
+        "dist/assets/person14.large.jpg"
       ]
     },
     {
@@ -588,7 +632,8 @@
         "dist/assets/person15.png",
         "dist/assets/person15.jpg",
         "dist/assets/person15.mp4",
-        "dist/assets/person15.thumb.jpg"
+        "dist/assets/person15.thumb.jpg",
+        "dist/assets/person15.large.jpg"
       ]
     },
     {
@@ -601,7 +646,8 @@
         "dist/assets/person16.png",
         "dist/assets/person16.jpg",
         "dist/assets/person16.mp4",
-        "dist/assets/person16.thumb.jpg"
+        "dist/assets/person16.thumb.jpg",
+        "dist/assets/person16.large.jpg"
       ]
     },
     {
@@ -614,7 +660,8 @@
         "dist/assets/person17.png",
         "dist/assets/person17.jpg",
         "dist/assets/person17.mp4",
-        "dist/assets/person17.thumb.jpg"
+        "dist/assets/person17.thumb.jpg",
+        "dist/assets/person17.large.jpg"
       ]
     },
     {
@@ -627,7 +674,8 @@
         "dist/assets/person18.png",
         "dist/assets/person18.jpg",
         "dist/assets/person18.mp4",
-        "dist/assets/person18.thumb.jpg"
+        "dist/assets/person18.thumb.jpg",
+        "dist/assets/person18.large.jpg"
       ]
     },
     {
@@ -640,7 +688,8 @@
         "dist/assets/person19.png",
         "dist/assets/person19.jpg",
         "dist/assets/person19.mp4",
-        "dist/assets/person19.thumb.jpg"
+        "dist/assets/person19.thumb.jpg",
+        "dist/assets/person19.large.jpg"
       ]
     },
     {
@@ -653,7 +702,8 @@
         "dist/assets/person20.png",
         "dist/assets/person20.jpg",
         "dist/assets/person20.mp4",
-        "dist/assets/person20.thumb.jpg"
+        "dist/assets/person20.thumb.jpg",
+        "dist/assets/person20.large.jpg"
       ]
     },
     {
@@ -666,7 +716,8 @@
         "dist/assets/person21.png",
         "dist/assets/person21.jpg",
         "dist/assets/person21.mp4",
-        "dist/assets/person21.thumb.jpg"
+        "dist/assets/person21.thumb.jpg",
+        "dist/assets/person21.large.jpg"
       ]
     },
     {
@@ -679,7 +730,8 @@
         "dist/assets/person22.png",
         "dist/assets/person22.jpg",
         "dist/assets/person22.mp4",
-        "dist/assets/person22.thumb.jpg"
+        "dist/assets/person22.thumb.jpg",
+        "dist/assets/person22.large.jpg"
       ]
     },
     {
@@ -692,7 +744,8 @@
         "dist/assets/person23.png",
         "dist/assets/person23.jpg",
         "dist/assets/person23.mp4",
-        "dist/assets/person23.thumb.jpg"
+        "dist/assets/person23.thumb.jpg",
+        "dist/assets/person23.large.jpg"
       ]
     },
     {
@@ -705,7 +758,8 @@
         "dist/assets/person24.png",
         "dist/assets/person24.jpg",
         "dist/assets/person24.mp4",
-        "dist/assets/person24.thumb.jpg"
+        "dist/assets/person24.thumb.jpg",
+        "dist/assets/person24.large.jpg"
       ]
     },
     {
@@ -718,7 +772,8 @@
         "dist/assets/person25.png",
         "dist/assets/person25.jpg",
         "dist/assets/person25.mp4",
-        "dist/assets/person25.thumb.jpg"
+        "dist/assets/person25.thumb.jpg",
+        "dist/assets/person25.large.jpg"
       ]
     },
     {
@@ -731,7 +786,8 @@
         "dist/assets/person26.png",
         "dist/assets/person26.jpg",
         "dist/assets/person26.mp4",
-        "dist/assets/person26.thumb.jpg"
+        "dist/assets/person26.thumb.jpg",
+        "dist/assets/person26.large.jpg"
       ]
     },
     {
@@ -744,7 +800,8 @@
         "dist/assets/person27.png",
         "dist/assets/person27.jpg",
         "dist/assets/person27.mp4",
-        "dist/assets/person27.thumb.jpg"
+        "dist/assets/person27.thumb.jpg",
+        "dist/assets/person27.large.jpg"
       ]
     },
     {
@@ -757,7 +814,8 @@
         "dist/assets/person28.png",
         "dist/assets/person28.jpg",
         "dist/assets/person28.mp4",
-        "dist/assets/person28.thumb.jpg"
+        "dist/assets/person28.thumb.jpg",
+        "dist/assets/person28.large.jpg"
       ]
     },
     {
@@ -770,7 +828,8 @@
         "dist/assets/person29.png",
         "dist/assets/person29.jpg",
         "dist/assets/person29.mp4",
-        "dist/assets/person29.thumb.jpg"
+        "dist/assets/person29.thumb.jpg",
+        "dist/assets/person29.large.jpg"
       ]
     },
     {
@@ -783,7 +842,428 @@
         "dist/assets/person30.png",
         "dist/assets/person30.jpg",
         "dist/assets/person30.mp4",
-        "dist/assets/person30.thumb.jpg"
+        "dist/assets/person30.thumb.jpg",
+        "dist/assets/person30.large.jpg"
+      ]
+    },
+    {
+      "id": "person31",
+      "label": "카페에서 나누는 대화",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Two fictional adult friends, an East Asian woman in her thirties and a Black man in his thirties, sitting upright across a small cafe table with plain mugs, smiling in quiet conversation. Comfortable sweaters and long trousers, medium-wide environmental photograph with both faces clearly visible, soft window daylight.",
+      "files": [
+        "dist/assets/person31.png",
+        "dist/assets/person31.jpg",
+        "dist/assets/person31.mp4",
+        "dist/assets/person31.thumb.jpg",
+        "dist/assets/person31.large.jpg"
+      ]
+    },
+    {
+      "id": "person32",
+      "label": "함께 읽는 책 모임",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Two fictional adults, a South Asian man in his forties and a white woman in her forties, sitting upright at a community library table discussing a plain closed book. Relaxed casual shirts, natural hands resting on table, two-person medium-wide view, soft daylight, no readable book titles.",
+      "files": [
+        "dist/assets/person32.png",
+        "dist/assets/person32.jpg",
+        "dist/assets/person32.mp4",
+        "dist/assets/person32.thumb.jpg",
+        "dist/assets/person32.large.jpg"
+      ]
+    },
+    {
+      "id": "person33",
+      "label": "이웃과 정원 이야기",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Two fictional older neighbors, a Latina woman in her sixties and an East Asian man in his seventies, standing upright side by side near potted flowers in a bright community garden, friendly conversation. Plain shirts, light jackets, long trousers, medium-wide portrait, gentle afternoon light.",
+      "files": [
+        "dist/assets/person33.png",
+        "dist/assets/person33.jpg",
+        "dist/assets/person33.mp4",
+        "dist/assets/person33.thumb.jpg",
+        "dist/assets/person33.large.jpg"
+      ]
+    },
+    {
+      "id": "person34",
+      "label": "함께 준비하는 식사",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Two fictional adults, a Middle Eastern woman in her thirties with a simple blue headscarf and a Black woman in her forties, standing upright at a spacious home kitchen counter arranging a bowl of salad together. Modest long-sleeve clothing and plain aprons, natural hands, relaxed smiles, wide environmental photograph, soft daylight.",
+      "files": [
+        "dist/assets/person34.png",
+        "dist/assets/person34.jpg",
+        "dist/assets/person34.mp4",
+        "dist/assets/person34.thumb.jpg",
+        "dist/assets/person34.large.jpg"
+      ]
+    },
+    {
+      "id": "person35",
+      "label": "공원 체스 모임",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Three fictional adults, an East Asian man in his thirties, a white man in his sixties and a South Asian woman in her forties, sitting upright around a public park chess table, thoughtful friendly expressions. Comfortable everyday sweaters, medium-wide frame showing all three faces and chessboard, overcast soft light.",
+      "files": [
+        "dist/assets/person35.png",
+        "dist/assets/person35.jpg",
+        "dist/assets/person35.mp4",
+        "dist/assets/person35.thumb.jpg",
+        "dist/assets/person35.large.jpg"
+      ]
+    },
+    {
+      "id": "person36",
+      "label": "주말 미술 모임",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Three fictional adult friends, a Latina woman in her twenties, a Black man in his thirties and an East Asian woman in her forties, sitting upright at a bright community art table with small plain sketchbooks and colored pencils, sharing ideas. Modest comfortable casual clothes, natural hands, wide environmental candid photograph, no readable text.",
+      "files": [
+        "dist/assets/person36.png",
+        "dist/assets/person36.jpg",
+        "dist/assets/person36.mp4",
+        "dist/assets/person36.thumb.jpg",
+        "dist/assets/person36.large.jpg"
+      ]
+    },
+    {
+      "id": "person37",
+      "label": "동료와 쉬는 시간",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Two fictional adult colleagues, a Pacific Islander woman in her forties and a Middle Eastern man in his thirties, sitting upright at a cafe terrace table, plain ceramic cups and a small green plant between them, friendly relaxed conversation. Ordinary casual shirts and long trousers, medium-wide eye-level photograph, diffused daylight.",
+      "files": [
+        "dist/assets/person37.png",
+        "dist/assets/person37.jpg",
+        "dist/assets/person37.mp4",
+        "dist/assets/person37.thumb.jpg",
+        "dist/assets/person37.large.jpg"
+      ]
+    },
+    {
+      "id": "person38",
+      "label": "도서관 책 교환",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Two fictional adults, an East Asian woman in her twenties and a Black woman in her sixties, standing upright near a library window, sharing a plain closed hardcover, both smiling gently. Ordinary modest cardigans and long trousers, natural hands, medium-wide two-person environmental portrait, no legible book spines.",
+      "files": [
+        "dist/assets/person38.png",
+        "dist/assets/person38.jpg",
+        "dist/assets/person38.mp4",
+        "dist/assets/person38.thumb.jpg",
+        "dist/assets/person38.large.jpg"
+      ]
+    },
+    {
+      "id": "person39",
+      "label": "산책길을 고르는 친구들",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished photograph, landscape 16:10, requested 1280x800. All people are fully fictional synthetic adults, not celebrities or real individuals. Natural realistic skin and hands, everyday modest comfortable clothing, candid respectful portrayal, ordinary upright posture, no leaning forward, no body-emphasizing pose. Natural restrained color and believable light. Entire frame is one photograph, no collage, no readable text, logos, watermark or border. Scene: Three fictional adult friends, a South Asian man in his thirties, a white woman in her thirties and a Latina woman in her forties, standing upright beside a gentle park trail holding a simple folded unmarked map at waist level. Plain outdoor jackets and long trousers, relaxed natural expressions, all three faces visible, medium-wide frame in soft daylight.",
+      "files": [
+        "dist/assets/person39.png",
+        "dist/assets/person39.jpg",
+        "dist/assets/person39.mp4",
+        "dist/assets/person39.thumb.jpg",
+        "dist/assets/person39.large.jpg"
+      ]
+    },
+    {
+      "id": "person40",
+      "label": "함께 만드는 점토 그릇",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished realistic photograph, landscape 16:10, requested 1280x800 pixels. All people fully fictional synthetic adults, not celebrities or real individuals. Natural skin texture, realistic hands and proportions. Loose ordinary modest clothing, upright relaxed natural postures, no leaning toward camera or body emphasis. Eye-level medium-wide environmental composition, restrained colors, believable soft light. One photograph only, no children, collage, readable text, logos, watermark or border. Scene: Two adult friends, a Black woman aged 50 and an East Asian man aged 30, seated upright at a pottery studio table, comparing small hand-built clay bowls. Plain aprons over loose shirts, warm window light.",
+      "files": [
+        "dist/assets/person40.png",
+        "dist/assets/person40.jpg",
+        "dist/assets/person40.mp4",
+        "dist/assets/person40.thumb.jpg",
+        "dist/assets/person40.large.jpg"
+      ]
+    },
+    {
+      "id": "person41",
+      "label": "강변에서 나누는 휴식",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished realistic photograph, landscape 16:10, requested 1280x800 pixels. All people fully fictional synthetic adults, not celebrities or real individuals. Natural skin texture, realistic hands and proportions. Loose ordinary modest clothing, upright relaxed natural postures, no leaning toward camera or body emphasis. Eye-level medium-wide environmental composition, restrained colors, believable soft light. One photograph only, no children, collage, readable text, logos, watermark or border. Scene: Three adult friends, a Middle Eastern man aged 60, a Latina woman aged 40 and a white man aged 30, standing upright along a quiet riverside railing, chatting with relaxed smiles, plain casual jackets.",
+      "files": [
+        "dist/assets/person41.png",
+        "dist/assets/person41.jpg",
+        "dist/assets/person41.mp4",
+        "dist/assets/person41.thumb.jpg",
+        "dist/assets/person41.large.jpg"
+      ]
+    },
+    {
+      "id": "person42",
+      "label": "작은 화분 교환",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished realistic photograph, landscape 16:10, requested 1280x800 pixels. All people fully fictional synthetic adults, not celebrities or real individuals. Natural skin texture, realistic hands and proportions. Loose ordinary modest clothing, upright relaxed natural postures, no leaning toward camera or body emphasis. Eye-level medium-wide environmental composition, restrained colors, believable soft light. One photograph only, no children, collage, readable text, logos, watermark or border. Scene: Two adult neighbors, a South Asian woman aged 60 and a Black man aged 40, standing in a bright apartment courtyard, each holding a small potted herb and exchanging gardening advice, ordinary cardigans.",
+      "files": [
+        "dist/assets/person42.png",
+        "dist/assets/person42.jpg",
+        "dist/assets/person42.mp4",
+        "dist/assets/person42.thumb.jpg",
+        "dist/assets/person42.large.jpg"
+      ]
+    },
+    {
+      "id": "person43",
+      "label": "함께 듣는 어쿠스틱 연주",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished realistic photograph, landscape 16:10, requested 1280x800 pixels. All people fully fictional synthetic adults, not celebrities or real individuals. Natural skin texture, realistic hands and proportions. Loose ordinary modest clothing, upright relaxed natural postures, no leaning toward camera or body emphasis. Eye-level medium-wide environmental composition, restrained colors, believable soft light. One photograph only, no children, collage, readable text, logos, watermark or border. Scene: Three adults, an East Asian woman aged 30, a white woman aged 60 and a Latino man aged 40, seated upright in a cozy living room, one playing a plain acoustic guitar while two listen naturally, modest loose sweaters.",
+      "files": [
+        "dist/assets/person43.png",
+        "dist/assets/person43.jpg",
+        "dist/assets/person43.mp4",
+        "dist/assets/person43.thumb.jpg",
+        "dist/assets/person43.large.jpg"
+      ]
+    },
+    {
+      "id": "person44",
+      "label": "전시 그림 감상",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original camera-style sample image for a public test-file website. One finished realistic photograph, landscape 16:10, requested 1280x800 pixels. All people fully fictional synthetic adults, not celebrities or real individuals. Natural skin texture, realistic hands and proportions. Loose ordinary modest clothing, upright relaxed natural postures, no leaning toward camera or body emphasis. Eye-level medium-wide environmental composition, restrained colors, believable soft light. One photograph only, no children, collage, readable text, logos, watermark or border. Scene: Two adult friends, a Middle Eastern woman aged 40 and a Black woman aged 30, standing upright side by side in a small art gallery quietly looking at an abstract painting, plain casual trousers and shirts, no labels or visible writing.",
+      "files": [
+        "dist/assets/person44.png",
+        "dist/assets/person44.jpg",
+        "dist/assets/person44.mp4",
+        "dist/assets/person44.thumb.jpg",
+        "dist/assets/person44.large.jpg"
+      ]
+    },
+    {
+      "id": "person45",
+      "label": "동네 책 나눔",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. Two fully fictional adults, a Korean woman aged 55 and a Black man aged 45, standing upright at an outdoor community book exchange, sharing a plain unmarked book. Ordinary loose casual shirts and trousers, relaxed natural postures, eye-level medium-wide documentary camera, soft afternoon light, realistic anatomy and hands. No children, celebrity likeness, text, logo, watermark, collage or body emphasis.",
+      "files": [
+        "dist/assets/person45.png",
+        "dist/assets/person45.jpg",
+        "dist/assets/person45.mp4",
+        "dist/assets/person45.thumb.jpg",
+        "dist/assets/person45.large.jpg"
+      ]
+    },
+    {
+      "id": "person46",
+      "label": "함께 고르는 꽃",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Two fictional adult friends, a Japanese man aged 35 and a Latina woman aged 45, browsing loose flowers at an outdoor stall, upright relaxed poses.",
+      "files": [
+        "dist/assets/person46.png",
+        "dist/assets/person46.jpg",
+        "dist/assets/person46.mp4",
+        "dist/assets/person46.thumb.jpg",
+        "dist/assets/person46.large.jpg"
+      ]
+    },
+    {
+      "id": "person47",
+      "label": "자전거 옆의 대화",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Three fictional adults, an Indian woman aged 30, a white man aged 65 and a Black woman aged 40, standing beside parked city bicycles in a leafy public square.",
+      "files": [
+        "dist/assets/person47.png",
+        "dist/assets/person47.jpg",
+        "dist/assets/person47.mp4",
+        "dist/assets/person47.thumb.jpg",
+        "dist/assets/person47.large.jpg"
+      ]
+    },
+    {
+      "id": "person48",
+      "label": "천천히 즐기는 보드게임",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Two fictional adults, a Chinese woman aged 65 and an Arab man aged 55, sitting upright across a simple wooden board game in a quiet community room.",
+      "files": [
+        "dist/assets/person48.png",
+        "dist/assets/person48.jpg",
+        "dist/assets/person48.mp4",
+        "dist/assets/person48.thumb.jpg",
+        "dist/assets/person48.large.jpg"
+      ]
+    },
+    {
+      "id": "person49",
+      "label": "공원 산책 친구",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Three fictional adult friends, a Korean man aged 50, a Black woman aged 60 and a white woman aged 35, walking upright side by side on a broad park path, loose jackets.",
+      "files": [
+        "dist/assets/person49.png",
+        "dist/assets/person49.jpg",
+        "dist/assets/person49.mp4",
+        "dist/assets/person49.thumb.jpg",
+        "dist/assets/person49.large.jpg"
+      ]
+    },
+    {
+      "id": "person50",
+      "label": "함께 준비하는 샐러드",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Two fictional adult friends, a Thai woman aged 40 and a Latino man aged 50, standing upright at a home kitchen island arranging vegetables in a bowl.",
+      "files": [
+        "dist/assets/person50.png",
+        "dist/assets/person50.jpg",
+        "dist/assets/person50.mp4",
+        "dist/assets/person50.thumb.jpg",
+        "dist/assets/person50.large.jpg"
+      ]
+    },
+    {
+      "id": "person51",
+      "label": "창가의 차 모임",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Three fictional adults, a Vietnamese woman aged 65, a South Asian man aged 40 and a white woman aged 55, sitting upright around a tea table beside a large window.",
+      "files": [
+        "dist/assets/person51.png",
+        "dist/assets/person51.jpg",
+        "dist/assets/person51.mp4",
+        "dist/assets/person51.thumb.jpg",
+        "dist/assets/person51.large.jpg"
+      ]
+    },
+    {
+      "id": "person52",
+      "label": "공방의 나무 조각",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Two fictional adult craftspeople, a Black man aged 55 and an East Asian woman aged 30, standing upright beside finished small wooden sculptures in a bright workshop, plain aprons.",
+      "files": [
+        "dist/assets/person52.png",
+        "dist/assets/person52.jpg",
+        "dist/assets/person52.mp4",
+        "dist/assets/person52.thumb.jpg",
+        "dist/assets/person52.large.jpg"
+      ]
+    },
+    {
+      "id": "person53",
+      "label": "바닷가 벤치의 쉼",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Two fictional adult friends, an Arab woman aged 50 and a Korean man aged 60, sitting upright on a seaside bench, watching distant water with natural relaxed faces.",
+      "files": [
+        "dist/assets/person53.png",
+        "dist/assets/person53.jpg",
+        "dist/assets/person53.mp4",
+        "dist/assets/person53.thumb.jpg",
+        "dist/assets/person53.large.jpg"
+      ]
+    },
+    {
+      "id": "person54",
+      "label": "함께 보는 종이 지도",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Three fictional adult travelers, a Japanese woman aged 40, a Black man aged 35 and a Latina woman aged 60, standing upright in a quiet town square looking at a folded map with no readable writing.",
+      "files": [
+        "dist/assets/person54.png",
+        "dist/assets/person54.jpg",
+        "dist/assets/person54.mp4",
+        "dist/assets/person54.thumb.jpg",
+        "dist/assets/person54.large.jpg"
+      ]
+    },
+    {
+      "id": "person55",
+      "label": "정원에서 나누는 이야기",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Two fictional adult neighbors, an Indian man aged 70 and a white woman aged 60, standing upright beside a flower bed in a shared garden, loose comfortable clothing.",
+      "files": [
+        "dist/assets/person55.png",
+        "dist/assets/person55.jpg",
+        "dist/assets/person55.mp4",
+        "dist/assets/person55.thumb.jpg",
+        "dist/assets/person55.large.jpg"
+      ]
+    },
+    {
+      "id": "person56",
+      "label": "도서관에서 고르는 책",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Two fictional adult friends, a Korean woman aged 35 and an Arab man aged 40, standing upright between library shelves looking at plain unmarked book covers.",
+      "files": [
+        "dist/assets/person56.png",
+        "dist/assets/person56.jpg",
+        "dist/assets/person56.mp4",
+        "dist/assets/person56.thumb.jpg",
+        "dist/assets/person56.large.jpg"
+      ]
+    },
+    {
+      "id": "person57",
+      "label": "도시 스케치 모임",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Three fictional adults, a Black woman aged 45, a Chinese man aged 55 and a white man aged 30, sitting upright on stools in a courtyard, sketchbooks on their laps, relaxed normal hands.",
+      "files": [
+        "dist/assets/person57.png",
+        "dist/assets/person57.jpg",
+        "dist/assets/person57.mp4",
+        "dist/assets/person57.thumb.jpg",
+        "dist/assets/person57.large.jpg"
+      ]
+    },
+    {
+      "id": "person58",
+      "label": "작은 음반 가게 방문",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Two fictional adult friends, a Filipino man aged 40 and a Latina woman aged 50, standing upright in a cozy music shop browsing plain unmarked record sleeves.",
+      "files": [
+        "dist/assets/person58.png",
+        "dist/assets/person58.jpg",
+        "dist/assets/person58.mp4",
+        "dist/assets/person58.thumb.jpg",
+        "dist/assets/person58.large.jpg"
+      ]
+    },
+    {
+      "id": "person59",
+      "label": "숲길 쉼터의 동행",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Three fictional adult walkers, an East Asian woman aged 60, a Black man aged 50 and a South Asian woman aged 35, standing upright at a forest trail rest shelter, loose outdoor jackets and trousers.",
+      "files": [
+        "dist/assets/person59.png",
+        "dist/assets/person59.jpg",
+        "dist/assets/person59.mp4",
+        "dist/assets/person59.thumb.jpg",
+        "dist/assets/person59.large.jpg"
+      ]
+    },
+    {
+      "id": "person60",
+      "label": "옥상에서 즐기는 저녁",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Photorealistic single landscape 16:10 photograph, 1280x800 requested. All subjects are fully fictional synthetic adults. Ordinary loose casual clothing, upright relaxed natural postures, eye-level medium-wide documentary camera, soft natural light, realistic anatomy and hands, respectful everyday scene. No children, celebrity likeness, readable text, logo, watermark, collage, body emphasis or awkward exercise pose. Scene: Three fictional adult friends, a Korean man aged 45, a white woman aged 55 and a Black woman aged 30, sitting upright around a small rooftop dinner table with simple food at sunset.",
+      "files": [
+        "dist/assets/person60.png",
+        "dist/assets/person60.jpg",
+        "dist/assets/person60.mp4",
+        "dist/assets/person60.thumb.jpg",
+        "dist/assets/person60.large.jpg"
       ]
     },
     {
@@ -796,7 +1276,8 @@
         "dist/assets/animal01.png",
         "dist/assets/animal01.jpg",
         "dist/assets/animal01.mp4",
-        "dist/assets/animal01.thumb.jpg"
+        "dist/assets/animal01.thumb.jpg",
+        "dist/assets/animal01.large.jpg"
       ]
     },
     {
@@ -809,7 +1290,8 @@
         "dist/assets/animal02.png",
         "dist/assets/animal02.jpg",
         "dist/assets/animal02.mp4",
-        "dist/assets/animal02.thumb.jpg"
+        "dist/assets/animal02.thumb.jpg",
+        "dist/assets/animal02.large.jpg"
       ]
     },
     {
@@ -822,7 +1304,8 @@
         "dist/assets/animal03.png",
         "dist/assets/animal03.jpg",
         "dist/assets/animal03.mp4",
-        "dist/assets/animal03.thumb.jpg"
+        "dist/assets/animal03.thumb.jpg",
+        "dist/assets/animal03.large.jpg"
       ]
     },
     {
@@ -835,7 +1318,8 @@
         "dist/assets/animal04.png",
         "dist/assets/animal04.jpg",
         "dist/assets/animal04.mp4",
-        "dist/assets/animal04.thumb.jpg"
+        "dist/assets/animal04.thumb.jpg",
+        "dist/assets/animal04.large.jpg"
       ]
     },
     {
@@ -848,7 +1332,8 @@
         "dist/assets/animal05.png",
         "dist/assets/animal05.jpg",
         "dist/assets/animal05.mp4",
-        "dist/assets/animal05.thumb.jpg"
+        "dist/assets/animal05.thumb.jpg",
+        "dist/assets/animal05.large.jpg"
       ]
     },
     {
@@ -861,7 +1346,8 @@
         "dist/assets/animal06.png",
         "dist/assets/animal06.jpg",
         "dist/assets/animal06.mp4",
-        "dist/assets/animal06.thumb.jpg"
+        "dist/assets/animal06.thumb.jpg",
+        "dist/assets/animal06.large.jpg"
       ]
     },
     {
@@ -874,7 +1360,8 @@
         "dist/assets/animal07.png",
         "dist/assets/animal07.jpg",
         "dist/assets/animal07.mp4",
-        "dist/assets/animal07.thumb.jpg"
+        "dist/assets/animal07.thumb.jpg",
+        "dist/assets/animal07.large.jpg"
       ]
     },
     {
@@ -887,7 +1374,8 @@
         "dist/assets/animal08.png",
         "dist/assets/animal08.jpg",
         "dist/assets/animal08.mp4",
-        "dist/assets/animal08.thumb.jpg"
+        "dist/assets/animal08.thumb.jpg",
+        "dist/assets/animal08.large.jpg"
       ]
     },
     {
@@ -900,7 +1388,8 @@
         "dist/assets/animal09.png",
         "dist/assets/animal09.jpg",
         "dist/assets/animal09.mp4",
-        "dist/assets/animal09.thumb.jpg"
+        "dist/assets/animal09.thumb.jpg",
+        "dist/assets/animal09.large.jpg"
       ]
     },
     {
@@ -913,7 +1402,8 @@
         "dist/assets/animal10.png",
         "dist/assets/animal10.jpg",
         "dist/assets/animal10.mp4",
-        "dist/assets/animal10.thumb.jpg"
+        "dist/assets/animal10.thumb.jpg",
+        "dist/assets/animal10.large.jpg"
       ]
     },
     {
@@ -926,7 +1416,8 @@
         "dist/assets/animal11.png",
         "dist/assets/animal11.jpg",
         "dist/assets/animal11.mp4",
-        "dist/assets/animal11.thumb.jpg"
+        "dist/assets/animal11.thumb.jpg",
+        "dist/assets/animal11.large.jpg"
       ]
     },
     {
@@ -939,7 +1430,8 @@
         "dist/assets/animal12.png",
         "dist/assets/animal12.jpg",
         "dist/assets/animal12.mp4",
-        "dist/assets/animal12.thumb.jpg"
+        "dist/assets/animal12.thumb.jpg",
+        "dist/assets/animal12.large.jpg"
       ]
     },
     {
@@ -952,7 +1444,8 @@
         "dist/assets/animal13.png",
         "dist/assets/animal13.jpg",
         "dist/assets/animal13.mp4",
-        "dist/assets/animal13.thumb.jpg"
+        "dist/assets/animal13.thumb.jpg",
+        "dist/assets/animal13.large.jpg"
       ]
     },
     {
@@ -965,7 +1458,8 @@
         "dist/assets/animal14.png",
         "dist/assets/animal14.jpg",
         "dist/assets/animal14.mp4",
-        "dist/assets/animal14.thumb.jpg"
+        "dist/assets/animal14.thumb.jpg",
+        "dist/assets/animal14.large.jpg"
       ]
     },
     {
@@ -978,7 +1472,8 @@
         "dist/assets/animal15.png",
         "dist/assets/animal15.jpg",
         "dist/assets/animal15.mp4",
-        "dist/assets/animal15.thumb.jpg"
+        "dist/assets/animal15.thumb.jpg",
+        "dist/assets/animal15.large.jpg"
       ]
     },
     {
@@ -991,7 +1486,8 @@
         "dist/assets/animal16.png",
         "dist/assets/animal16.jpg",
         "dist/assets/animal16.mp4",
-        "dist/assets/animal16.thumb.jpg"
+        "dist/assets/animal16.thumb.jpg",
+        "dist/assets/animal16.large.jpg"
       ]
     },
     {
@@ -1004,7 +1500,8 @@
         "dist/assets/animal17.png",
         "dist/assets/animal17.jpg",
         "dist/assets/animal17.mp4",
-        "dist/assets/animal17.thumb.jpg"
+        "dist/assets/animal17.thumb.jpg",
+        "dist/assets/animal17.large.jpg"
       ]
     },
     {
@@ -1017,7 +1514,8 @@
         "dist/assets/animal18.png",
         "dist/assets/animal18.jpg",
         "dist/assets/animal18.mp4",
-        "dist/assets/animal18.thumb.jpg"
+        "dist/assets/animal18.thumb.jpg",
+        "dist/assets/animal18.large.jpg"
       ]
     },
     {
@@ -1030,7 +1528,8 @@
         "dist/assets/animal19.png",
         "dist/assets/animal19.jpg",
         "dist/assets/animal19.mp4",
-        "dist/assets/animal19.thumb.jpg"
+        "dist/assets/animal19.thumb.jpg",
+        "dist/assets/animal19.large.jpg"
       ]
     },
     {
@@ -1043,7 +1542,8 @@
         "dist/assets/animal20.png",
         "dist/assets/animal20.jpg",
         "dist/assets/animal20.mp4",
-        "dist/assets/animal20.thumb.jpg"
+        "dist/assets/animal20.thumb.jpg",
+        "dist/assets/animal20.large.jpg"
       ]
     },
     {
@@ -1056,7 +1556,8 @@
         "dist/assets/animal21.png",
         "dist/assets/animal21.jpg",
         "dist/assets/animal21.mp4",
-        "dist/assets/animal21.thumb.jpg"
+        "dist/assets/animal21.thumb.jpg",
+        "dist/assets/animal21.large.jpg"
       ]
     },
     {
@@ -1069,7 +1570,8 @@
         "dist/assets/animal22.png",
         "dist/assets/animal22.jpg",
         "dist/assets/animal22.mp4",
-        "dist/assets/animal22.thumb.jpg"
+        "dist/assets/animal22.thumb.jpg",
+        "dist/assets/animal22.large.jpg"
       ]
     },
     {
@@ -1082,7 +1584,8 @@
         "dist/assets/animal23.png",
         "dist/assets/animal23.jpg",
         "dist/assets/animal23.mp4",
-        "dist/assets/animal23.thumb.jpg"
+        "dist/assets/animal23.thumb.jpg",
+        "dist/assets/animal23.large.jpg"
       ]
     },
     {
@@ -1095,7 +1598,8 @@
         "dist/assets/animal24.png",
         "dist/assets/animal24.jpg",
         "dist/assets/animal24.mp4",
-        "dist/assets/animal24.thumb.jpg"
+        "dist/assets/animal24.thumb.jpg",
+        "dist/assets/animal24.large.jpg"
       ]
     },
     {
@@ -1108,7 +1612,8 @@
         "dist/assets/animal25.png",
         "dist/assets/animal25.jpg",
         "dist/assets/animal25.mp4",
-        "dist/assets/animal25.thumb.jpg"
+        "dist/assets/animal25.thumb.jpg",
+        "dist/assets/animal25.large.jpg"
       ]
     },
     {
@@ -1121,7 +1626,8 @@
         "dist/assets/animal26.png",
         "dist/assets/animal26.jpg",
         "dist/assets/animal26.mp4",
-        "dist/assets/animal26.thumb.jpg"
+        "dist/assets/animal26.thumb.jpg",
+        "dist/assets/animal26.large.jpg"
       ]
     },
     {
@@ -1134,7 +1640,8 @@
         "dist/assets/animal27.png",
         "dist/assets/animal27.jpg",
         "dist/assets/animal27.mp4",
-        "dist/assets/animal27.thumb.jpg"
+        "dist/assets/animal27.thumb.jpg",
+        "dist/assets/animal27.large.jpg"
       ]
     },
     {
@@ -1147,7 +1654,8 @@
         "dist/assets/animal28.png",
         "dist/assets/animal28.jpg",
         "dist/assets/animal28.mp4",
-        "dist/assets/animal28.thumb.jpg"
+        "dist/assets/animal28.thumb.jpg",
+        "dist/assets/animal28.large.jpg"
       ]
     },
     {
@@ -1160,7 +1668,8 @@
         "dist/assets/animal29.png",
         "dist/assets/animal29.jpg",
         "dist/assets/animal29.mp4",
-        "dist/assets/animal29.thumb.jpg"
+        "dist/assets/animal29.thumb.jpg",
+        "dist/assets/animal29.large.jpg"
       ]
     },
     {
@@ -1173,7 +1682,8 @@
         "dist/assets/animal30.png",
         "dist/assets/animal30.jpg",
         "dist/assets/animal30.mp4",
-        "dist/assets/animal30.thumb.jpg"
+        "dist/assets/animal30.thumb.jpg",
+        "dist/assets/animal30.large.jpg"
       ]
     }
   ]

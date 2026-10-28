@@ -190,7 +190,7 @@ export const SAMPLES = [
     "category": "인물"
   },
   {
-    "id": "person09",
+    "id": "person09-v2",
     "label": "아침 조깅",
     "category": "인물"
   },
@@ -297,6 +297,156 @@ export const SAMPLES = [
   {
     "id": "person30",
     "label": "찻잔 대화",
+    "category": "인물"
+  },
+  {
+    "id": "person31",
+    "label": "카페에서 나누는 대화",
+    "category": "인물"
+  },
+  {
+    "id": "person32",
+    "label": "함께 읽는 책 모임",
+    "category": "인물"
+  },
+  {
+    "id": "person33",
+    "label": "이웃과 정원 이야기",
+    "category": "인물"
+  },
+  {
+    "id": "person34",
+    "label": "함께 준비하는 식사",
+    "category": "인물"
+  },
+  {
+    "id": "person35",
+    "label": "공원 체스 모임",
+    "category": "인물"
+  },
+  {
+    "id": "person36",
+    "label": "주말 미술 모임",
+    "category": "인물"
+  },
+  {
+    "id": "person37",
+    "label": "동료와 쉬는 시간",
+    "category": "인물"
+  },
+  {
+    "id": "person38",
+    "label": "도서관 책 교환",
+    "category": "인물"
+  },
+  {
+    "id": "person39",
+    "label": "산책길을 고르는 친구들",
+    "category": "인물"
+  },
+  {
+    "id": "person40",
+    "label": "함께 만드는 점토 그릇",
+    "category": "인물"
+  },
+  {
+    "id": "person41",
+    "label": "강변에서 나누는 휴식",
+    "category": "인물"
+  },
+  {
+    "id": "person42",
+    "label": "작은 화분 교환",
+    "category": "인물"
+  },
+  {
+    "id": "person43",
+    "label": "함께 듣는 어쿠스틱 연주",
+    "category": "인물"
+  },
+  {
+    "id": "person44",
+    "label": "전시 그림 감상",
+    "category": "인물"
+  },
+  {
+    "id": "person45",
+    "label": "동네 책 나눔",
+    "category": "인물"
+  },
+  {
+    "id": "person46",
+    "label": "함께 고르는 꽃",
+    "category": "인물"
+  },
+  {
+    "id": "person47",
+    "label": "자전거 옆의 대화",
+    "category": "인물"
+  },
+  {
+    "id": "person48",
+    "label": "천천히 즐기는 보드게임",
+    "category": "인물"
+  },
+  {
+    "id": "person49",
+    "label": "공원 산책 친구",
+    "category": "인물"
+  },
+  {
+    "id": "person50",
+    "label": "함께 준비하는 샐러드",
+    "category": "인물"
+  },
+  {
+    "id": "person51",
+    "label": "창가의 차 모임",
+    "category": "인물"
+  },
+  {
+    "id": "person52",
+    "label": "공방의 나무 조각",
+    "category": "인물"
+  },
+  {
+    "id": "person53",
+    "label": "바닷가 벤치의 쉼",
+    "category": "인물"
+  },
+  {
+    "id": "person54",
+    "label": "함께 보는 종이 지도",
+    "category": "인물"
+  },
+  {
+    "id": "person55",
+    "label": "정원에서 나누는 이야기",
+    "category": "인물"
+  },
+  {
+    "id": "person56",
+    "label": "도서관에서 고르는 책",
+    "category": "인물"
+  },
+  {
+    "id": "person57",
+    "label": "도시 스케치 모임",
+    "category": "인물"
+  },
+  {
+    "id": "person58",
+    "label": "작은 음반 가게 방문",
+    "category": "인물"
+  },
+  {
+    "id": "person59",
+    "label": "숲길 쉼터의 동행",
+    "category": "인물"
+  },
+  {
+    "id": "person60",
+    "label": "옥상에서 즐기는 저녁",
     "category": "인물"
   },
   {
