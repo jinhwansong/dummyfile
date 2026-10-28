@@ -5,8 +5,10 @@ import { createHash } from 'node:crypto';
 import { SAMPLES } from '../dist/samples.mjs';
 import { fileLayout, generate } from '../dist/core.mjs';
 
-test('at least 30 distinct named photo and video samples exist', () => {
-  assert.ok(SAMPLES.length >= 30);
+test('at least 90 distinct samples include 30 people and 30 animals', () => {
+  assert.ok(SAMPLES.length >= 90);
+  assert.ok(SAMPLES.filter(sample => sample.category === '인물').length >= 30);
+  assert.ok(SAMPLES.filter(sample => sample.category === '동물').length >= 30);
   assert.equal(new Set(SAMPLES.map(sample => sample.id)).size, SAMPLES.length);
   assert.equal(new Set(SAMPLES.map(sample => sample.label)).size, SAMPLES.length);
   for (const sample of SAMPLES) {

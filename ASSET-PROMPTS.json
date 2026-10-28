@@ -1,7 +1,7 @@
 {
   "generator": "built-in image_gen",
   "note": "Pre-generated synthetic photographs. MP4s are silent zoom clips of those photographs. The original prompts for the initial coast/forest/desk assets were not retained; their descriptions are recorded instead. No per-visitor AI calls.",
-  "count": 30,
+  "count": 90,
   "assets": [
     {
       "id": "coast",
@@ -394,6 +394,786 @@
         "dist/assets/nightmarket.jpg",
         "dist/assets/nightmarket.mp4",
         "dist/assets/nightmarket.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person01",
+      "label": "공원 산책",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional East Asian woman in her thirties wearing a comfortable green jacket, walking slowly on a park path in spring, relaxed candid expression, waist-up environmental portrait, leafy park background in soft daylight.",
+      "files": [
+        "dist/assets/person01.png",
+        "dist/assets/person01.jpg",
+        "dist/assets/person01.mp4",
+        "dist/assets/person01.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person02",
+      "label": "카페 독서",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Black man in his forties in a soft gray sweater reading a plain unbranded hardcover at a cafe window, relaxed seated environmental portrait, warm natural morning side light.",
+      "files": [
+        "dist/assets/person02.png",
+        "dist/assets/person02.jpg",
+        "dist/assets/person02.mp4",
+        "dist/assets/person02.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person03",
+      "label": "도자기 작업",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional white woman in her sixties with short silver hair in a plain work apron shaping a small clay bowl in a bright pottery studio, hands anatomically natural, calm concentrated expression, medium environmental portrait.",
+      "files": [
+        "dist/assets/person03.png",
+        "dist/assets/person03.jpg",
+        "dist/assets/person03.mp4",
+        "dist/assets/person03.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person04",
+      "label": "시장 장보기",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional South Asian man in his thirties holding a cloth shopping bag beside fresh vegetables at an outdoor neighborhood market, natural casual clothing, candid half-body portrait, diffused daylight.",
+      "files": [
+        "dist/assets/person04.png",
+        "dist/assets/person04.jpg",
+        "dist/assets/person04.mp4",
+        "dist/assets/person04.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person05",
+      "label": "자전거 휴식",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Latina woman in her twenties wearing a casual blue jacket and a bicycle helmet standing next to an unbranded city bicycle by a riverside path, relaxed smile, medium environmental portrait.",
+      "files": [
+        "dist/assets/person05.png",
+        "dist/assets/person05.jpg",
+        "dist/assets/person05.mp4",
+        "dist/assets/person05.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person06",
+      "label": "정원 가꾸기",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional East Asian man in his seventies in a sun hat and ordinary outdoor shirt tending potted herbs in a home garden, gentle expression, natural hands holding a small watering can, wide environmental portrait.",
+      "files": [
+        "dist/assets/person06.png",
+        "dist/assets/person06.jpg",
+        "dist/assets/person06.mp4",
+        "dist/assets/person06.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person07",
+      "label": "음악 연습",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Black woman in her thirties practicing an unbranded acoustic guitar in a modest bright living room, comfortable casual clothing, focused and peaceful expression, half-body candid portrait.",
+      "files": [
+        "dist/assets/person07.png",
+        "dist/assets/person07.jpg",
+        "dist/assets/person07.mp4",
+        "dist/assets/person07.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person08",
+      "label": "목공 작업",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Middle Eastern man in his fifties wearing safety glasses and a plain work apron measuring a smooth wooden board at a workshop bench, natural hands, warm side lighting, medium environmental portrait.",
+      "files": [
+        "dist/assets/person08.png",
+        "dist/assets/person08.jpg",
+        "dist/assets/person08.mp4",
+        "dist/assets/person08.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person09",
+      "label": "아침 조깅",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional white woman in her forties in modest plain exercise clothing pausing after a morning jog on a tree-lined path, natural skin texture, relaxed breathing and subtle smile, medium portrait, gentle morning light.",
+      "files": [
+        "dist/assets/person09.png",
+        "dist/assets/person09.jpg",
+        "dist/assets/person09.mp4",
+        "dist/assets/person09.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person10",
+      "label": "창가 사색",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional East Asian nonbinary adult in their twenties with short dark hair in a loose cream sweater looking through a window from a quiet apartment, thoughtful expression, natural soft window lighting, half-body portrait.",
+      "files": [
+        "dist/assets/person10.png",
+        "dist/assets/person10.jpg",
+        "dist/assets/person10.mp4",
+        "dist/assets/person10.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person11",
+      "label": "빵 굽기",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional South Asian woman in her fifties wearing a simple apron placing fresh bread on a clean kitchen counter, ordinary home kitchen, natural hands, calm pleased expression, medium portrait, warm morning light.",
+      "files": [
+        "dist/assets/person11.png",
+        "dist/assets/person11.jpg",
+        "dist/assets/person11.mp4",
+        "dist/assets/person11.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person12",
+      "label": "사진 촬영",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Black man in his twenties wearing a plain tan jacket holding an unbranded camera at chest height on an urban sidewalk, documentary-style candid medium portrait, overcast soft light.",
+      "files": [
+        "dist/assets/person12.png",
+        "dist/assets/person12.jpg",
+        "dist/assets/person12.mp4",
+        "dist/assets/person12.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person13",
+      "label": "공원 벤치",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Latino man in his sixties with salt-and-pepper hair sitting comfortably on a park bench in a plain navy cardigan, relaxed friendly expression, medium environmental portrait, autumn background and soft afternoon light.",
+      "files": [
+        "dist/assets/person13.png",
+        "dist/assets/person13.jpg",
+        "dist/assets/person13.mp4",
+        "dist/assets/person13.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person14",
+      "label": "수채화 그리기",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional East Asian woman in her fifties painting a small landscape watercolor at a table in a home art studio, no readable writing on supplies, thoughtful natural face and hands, medium portrait, soft daylight.",
+      "files": [
+        "dist/assets/person14.png",
+        "dist/assets/person14.jpg",
+        "dist/assets/person14.mp4",
+        "dist/assets/person14.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person15",
+      "label": "도서관 방문",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Middle Eastern woman in her thirties wearing a muted teal headscarf and ordinary casual outfit standing by library shelves holding one plain closed book, quietly confident expression, waist-up portrait.",
+      "files": [
+        "dist/assets/person15.png",
+        "dist/assets/person15.jpg",
+        "dist/assets/person15.mp4",
+        "dist/assets/person15.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person16",
+      "label": "하이킹 휴식",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional white man in his thirties in a plain hiking shirt with a small backpack resting on a gentle hill trail, unbranded gear, relaxed smile, wide environmental portrait with distant hills, natural daylight.",
+      "files": [
+        "dist/assets/person16.png",
+        "dist/assets/person16.jpg",
+        "dist/assets/person16.mp4",
+        "dist/assets/person16.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person17",
+      "label": "식물 돌보기",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Black woman in her sixties with short natural gray hair in a plain mustard sweater gently inspecting a green houseplant beside a living room window, natural hands, medium portrait and warm soft daylight.",
+      "files": [
+        "dist/assets/person17.png",
+        "dist/assets/person17.jpg",
+        "dist/assets/person17.mp4",
+        "dist/assets/person17.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person18",
+      "label": "요리 준비",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional East Asian man in his forties wearing a simple linen apron chopping vegetables on a clean home kitchen counter, safe normal knife position, natural hands and focused expression, medium environmental portrait.",
+      "files": [
+        "dist/assets/person18.png",
+        "dist/assets/person18.jpg",
+        "dist/assets/person18.mp4",
+        "dist/assets/person18.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person19",
+      "label": "바닷가 산책",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional South Asian woman in her thirties wearing a simple linen shirt and long casual trousers walking on a quiet beach, relaxed candid expression, medium environmental portrait, soft late afternoon light.",
+      "files": [
+        "dist/assets/person19.png",
+        "dist/assets/person19.jpg",
+        "dist/assets/person19.mp4",
+        "dist/assets/person19.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person20",
+      "label": "노트 정리",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Latina woman in her fifties wearing reading glasses seated at a desk with an open notebook containing no legible writing, natural hands resting nearby, focused expression, medium portrait, window light.",
+      "files": [
+        "dist/assets/person20.png",
+        "dist/assets/person20.jpg",
+        "dist/assets/person20.mp4",
+        "dist/assets/person20.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person21",
+      "label": "강아지와 휴식",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional white man in his seventies in a soft brown cardigan sitting in a garden beside a calm small dog, warm natural expression, anatomically natural hands, medium environmental portrait, afternoon shade.",
+      "files": [
+        "dist/assets/person21.png",
+        "dist/assets/person21.jpg",
+        "dist/assets/person21.mp4",
+        "dist/assets/person21.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person22",
+      "label": "테라스 커피",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional East Asian woman in her sixties in a plain purple cardigan holding a simple ceramic mug on a balcony with potted plants, peaceful expression, candid medium portrait, gentle morning light.",
+      "files": [
+        "dist/assets/person22.png",
+        "dist/assets/person22.jpg",
+        "dist/assets/person22.mp4",
+        "dist/assets/person22.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person23",
+      "label": "운동 후 휴식",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Black nonbinary adult in their thirties wearing a modest plain exercise shirt seated on a park wall with a water bottle, relaxed natural expression, medium portrait, leafy background, overcast daylight.",
+      "files": [
+        "dist/assets/person23.png",
+        "dist/assets/person23.jpg",
+        "dist/assets/person23.mp4",
+        "dist/assets/person23.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person24",
+      "label": "재봉 작업",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Middle Eastern man in his forties wearing a plain pale blue shirt using an unbranded sewing machine in a bright home workroom, natural hands and focused expression, medium environmental portrait.",
+      "files": [
+        "dist/assets/person24.png",
+        "dist/assets/person24.jpg",
+        "dist/assets/person24.mp4",
+        "dist/assets/person24.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person25",
+      "label": "꽃다발 고르기",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional South Asian man in his sixties with silver hair in a casual beige jacket choosing a simple bunch of flowers at a flower stall, friendly natural expression, medium portrait, soft daylight.",
+      "files": [
+        "dist/assets/person25.png",
+        "dist/assets/person25.jpg",
+        "dist/assets/person25.mp4",
+        "dist/assets/person25.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person26",
+      "label": "도시 산책",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Latina woman in her thirties with curly hair wearing an ordinary rust-colored coat walking on a quiet city street, candid waist-up portrait, realistic buildings softly blurred, no readable signs, natural overcast light.",
+      "files": [
+        "dist/assets/person26.png",
+        "dist/assets/person26.jpg",
+        "dist/assets/person26.mp4",
+        "dist/assets/person26.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person27",
+      "label": "책상 작업",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional white woman in her twenties wearing a plain dark green shirt concentrating on an unbranded closed-back laptop at a bright shared desk, screen facing away and no visible text, medium environmental portrait.",
+      "files": [
+        "dist/assets/person27.png",
+        "dist/assets/person27.jpg",
+        "dist/assets/person27.mp4",
+        "dist/assets/person27.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person28",
+      "label": "낚시 준비",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional East Asian man in his fifties in a simple outdoor jacket preparing an unbranded fishing rod beside a calm lakeside, relaxed natural face and hands, medium environmental portrait, soft dawn light.",
+      "files": [
+        "dist/assets/person28.png",
+        "dist/assets/person28.jpg",
+        "dist/assets/person28.mp4",
+        "dist/assets/person28.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person29",
+      "label": "과일 수확",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Black man in his fifties in a plain work shirt holding a small basket of ripe apples in an orchard, friendly candid expression, natural hands, waist-up environmental portrait, gentle sunny afternoon.",
+      "files": [
+        "dist/assets/person29.png",
+        "dist/assets/person29.jpg",
+        "dist/assets/person29.mp4",
+        "dist/assets/person29.thumb.jpg"
+      ]
+    },
+    {
+      "id": "person30",
+      "label": "찻잔 대화",
+      "category": "인물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photo for a public dummy-file generator. Create one believable high-quality camera photograph, wide 16:10 landscape composition, requested 1280x800 pixels. A fully fictional synthetic adult, not a real person or celebrity. Natural skin texture, realistic proportions and hands, ordinary dignified daily life, restrained color, no beauty retouching or exaggerated HDR. Photograph fills the frame; no collage, text, logos, watermark, brand names or border. Scene: A fictional Middle Eastern woman in her seventies with silver hair wearing a modest plain blue cardigan seated at a wooden table with a teacup, warm engaged expression as if listening, medium portrait, quiet home setting and window light.",
+      "files": [
+        "dist/assets/person30.png",
+        "dist/assets/person30.jpg",
+        "dist/assets/person30.mp4",
+        "dist/assets/person30.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal01",
+      "label": "골든 리트리버",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy golden retriever dog sitting in short green grass in a quiet park, soft morning light, relaxed ears, realistic fur, eye-level medium portrait. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal01.png",
+        "dist/assets/animal01.jpg",
+        "dist/assets/animal01.mp4",
+        "dist/assets/animal01.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal02",
+      "label": "고양이",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy adult tabby cat resting on a plain windowsill, warm daylight and soft home interior bokeh, realistic whiskers and fur, calm natural posture. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal02.png",
+        "dist/assets/animal02.jpg",
+        "dist/assets/animal02.mp4",
+        "dist/assets/animal02.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal03",
+      "label": "토끼",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A brown-and-white domestic rabbit in a small lush meadow, eye-level close photo, soft grass and wildflowers, clear realistic ears and whiskers. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal03.png",
+        "dist/assets/animal03.jpg",
+        "dist/assets/animal03.mp4",
+        "dist/assets/animal03.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal04",
+      "label": "햄스터",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A golden Syrian hamster standing beside a tiny plain wooden hide in a clean naturalistic habitat, soft daylight, macro detail, healthy rounded ears. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal04.png",
+        "dist/assets/animal04.jpg",
+        "dist/assets/animal04.mp4",
+        "dist/assets/animal04.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal05",
+      "label": "말",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A chestnut horse standing in a spacious green paddock, low wooden fence and distant trees, gentle evening light, full body proportionate anatomy. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal05.png",
+        "dist/assets/animal05.jpg",
+        "dist/assets/animal05.mp4",
+        "dist/assets/animal05.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal06",
+      "label": "소",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy brown dairy cow grazing in a green pasture, low rolling hills and clouds, natural countryside documentary photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal06.png",
+        "dist/assets/animal06.jpg",
+        "dist/assets/animal06.mp4",
+        "dist/assets/animal06.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal07",
+      "label": "양",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A single fluffy cream-colored sheep standing in a grassy hillside pasture, overcast soft light, realistic wool and natural posture. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal07.png",
+        "dist/assets/animal07.jpg",
+        "dist/assets/animal07.mp4",
+        "dist/assets/animal07.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal08",
+      "label": "염소",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy white-and-brown goat on a rocky grassy hillside, alert relaxed pose, fine fur detail and believable short horns, natural daylight. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal08.png",
+        "dist/assets/animal08.jpg",
+        "dist/assets/animal08.mp4",
+        "dist/assets/animal08.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal09",
+      "label": "사슴",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A red deer stag standing at the edge of a temperate forest, early autumn foliage and morning mist, realistic antlers, respectful wildlife telephoto photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal09.png",
+        "dist/assets/animal09.jpg",
+        "dist/assets/animal09.mp4",
+        "dist/assets/animal09.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal10",
+      "label": "붉은여우",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy red fox standing on a woodland trail, green moss and ferns, dappled light, realistic orange fur and fluffy tail, wildlife photo. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal10.png",
+        "dist/assets/animal10.jpg",
+        "dist/assets/animal10.mp4",
+        "dist/assets/animal10.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal11",
+      "label": "다람쥐",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A red squirrel perched on a mossy tree trunk holding a small seed, detailed fur and paws, soft forest bokeh, natural wildlife macro photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal11.png",
+        "dist/assets/animal11.jpg",
+        "dist/assets/animal11.mp4",
+        "dist/assets/animal11.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal12",
+      "label": "고슴도치",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy hedgehog walking beside fallen leaves in a quiet garden at dusk, low eye-level view, realistic small spines and nose, gentle natural light. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal12.png",
+        "dist/assets/animal12.jpg",
+        "dist/assets/animal12.mp4",
+        "dist/assets/animal12.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal13",
+      "label": "수달",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A river otter resting on a smooth rock at the edge of clean water, wet fur and whiskers, soft daylight, natural temperate river habitat. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal13.png",
+        "dist/assets/animal13.jpg",
+        "dist/assets/animal13.mp4",
+        "dist/assets/animal13.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal14",
+      "label": "판다",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. An adult giant panda resting comfortably beside bamboo in a lush naturalistic forest habitat, realistic black-and-white fur, soft diffuse light. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal14.png",
+        "dist/assets/animal14.jpg",
+        "dist/assets/animal14.mp4",
+        "dist/assets/animal14.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal15",
+      "label": "코알라",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy koala resting in the fork of a eucalyptus tree, pale textured bark and green leaves, realistic soft gray fur and dark nose, daylight wildlife portrait. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal15.png",
+        "dist/assets/animal15.jpg",
+        "dist/assets/animal15.mp4",
+        "dist/assets/animal15.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal16",
+      "label": "기린",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A giraffe walking calmly through open savanna, acacia trees and warm late-afternoon light, full body natural proportions, distant unobtrusive background. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal16.png",
+        "dist/assets/animal16.jpg",
+        "dist/assets/animal16.mp4",
+        "dist/assets/animal16.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal17",
+      "label": "코끼리",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. An adult African elephant standing on a savanna path, textured skin and relaxed trunk, gentle dry-season light, natural full-body wildlife photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal17.png",
+        "dist/assets/animal17.jpg",
+        "dist/assets/animal17.mp4",
+        "dist/assets/animal17.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal18",
+      "label": "얼룩말",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy zebra grazing on open savanna grass, realistic stripe patterns and anatomy, soft morning light, full-body side profile wildlife photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal18.png",
+        "dist/assets/animal18.jpg",
+        "dist/assets/animal18.mp4",
+        "dist/assets/animal18.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal19",
+      "label": "펭귄",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. An adult gentoo penguin standing on a rocky Antarctic shore, cold blue ocean softly behind, realistic feather texture and orange beak, clean wildlife photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal19.png",
+        "dist/assets/animal19.jpg",
+        "dist/assets/animal19.mp4",
+        "dist/assets/animal19.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal20",
+      "label": "올빼미",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A tawny owl perched on a thick forest branch, brown patterned feathers and large clear eyes, soft shaded daylight, believable wild habitat. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal20.png",
+        "dist/assets/animal20.jpg",
+        "dist/assets/animal20.mp4",
+        "dist/assets/animal20.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal21",
+      "label": "오리",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A male mallard duck floating on a calm freshwater pond, green head and brown chest, subtle ripples and reflections, natural side view. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal21.png",
+        "dist/assets/animal21.jpg",
+        "dist/assets/animal21.mp4",
+        "dist/assets/animal21.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal22",
+      "label": "앵무새",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A healthy blue-and-gold macaw perched on a natural branch in a lush tropical forest setting, detailed blue yellow feathers, natural daylight, no cage. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal22.png",
+        "dist/assets/animal22.jpg",
+        "dist/assets/animal22.mp4",
+        "dist/assets/animal22.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal23",
+      "label": "플라밍고",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A pink flamingo standing in shallow lagoon water, graceful curved neck and natural thin legs, soft warm light, realistic water reflections. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal23.png",
+        "dist/assets/animal23.jpg",
+        "dist/assets/animal23.mp4",
+        "dist/assets/animal23.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal24",
+      "label": "바다거북",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A green sea turtle swimming above a healthy shallow coral reef in clear blue water, sun rays and realistic shell, underwater wildlife photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal24.png",
+        "dist/assets/animal24.jpg",
+        "dist/assets/animal24.mp4",
+        "dist/assets/animal24.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal25",
+      "label": "돌고래",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A bottlenose dolphin swimming just beneath clear sunlit ocean water, side profile and realistic anatomy, rippled surface light, underwater photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal25.png",
+        "dist/assets/animal25.jpg",
+        "dist/assets/animal25.mp4",
+        "dist/assets/animal25.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal26",
+      "label": "흰동가리",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A single orange-and-white clownfish among natural sea anemone tentacles in clear shallow reef water, realistic underwater macro photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal26.png",
+        "dist/assets/animal26.jpg",
+        "dist/assets/animal26.mp4",
+        "dist/assets/animal26.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal27",
+      "label": "개구리",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A small bright green tree frog resting on a broad wet leaf, realistic toes and eyes, tropical garden bokeh, soft diffused macro photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal27.png",
+        "dist/assets/animal27.jpg",
+        "dist/assets/animal27.mp4",
+        "dist/assets/animal27.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal28",
+      "label": "도마뱀",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A small green anole lizard resting on a sunlit textured branch, realistic scales and long tail, leafy background bokeh, natural macro photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal28.png",
+        "dist/assets/animal28.jpg",
+        "dist/assets/animal28.mp4",
+        "dist/assets/animal28.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal29",
+      "label": "나비",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A monarch butterfly with wings open on a purple wildflower, anatomically realistic insect and delicate wing details, soft meadow bokeh, natural macro photograph. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal29.png",
+        "dist/assets/animal29.jpg",
+        "dist/assets/animal29.mp4",
+        "dist/assets/animal29.thumb.jpg"
+      ]
+    },
+    {
+      "id": "animal30",
+      "label": "무당벌레",
+      "category": "동물",
+      "generator": "built-in image_gen",
+      "prompt": "Use case: photorealistic-natural. Asset type: original sample photograph for a public dummy-file generator. One independent realistic camera photograph filling the frame, wide landscape 16:10 composition, requested 1280 by 800 pixels. A single red ladybird with black spots walking on a fresh green leaf with tiny dew drops, anatomically realistic macro photograph, soft daylight. Restrained natural color, detailed realistic textures, believable healthy animal anatomy. No people, collars with text, logos, readable text, watermarks, borders or collage.",
+      "files": [
+        "dist/assets/animal30.png",
+        "dist/assets/animal30.jpg",
+        "dist/assets/animal30.mp4",
+        "dist/assets/animal30.thumb.jpg"
       ]
     }
   ]
