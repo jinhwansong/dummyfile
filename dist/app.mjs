@@ -1,6 +1,7 @@
-import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT } from './core.mjs';
-import { SAMPLES } from './samples.mjs';
-import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs';
+import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-3';
+import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-3';
+import { SAMPLES } from './samples.mjs?v=sampledeck-3';
+import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-3';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');
@@ -17,7 +18,10 @@ const sampleErrors = new Set();
 const largeSources = {};
 const largeSourceLoads = {};
 const resizedKeys = new Set();
-const sampleThemes = [...SAMPLES, { id: 'basic', label: '기본', category: '테스트 패턴' }];
+const defaultPhoto = 'real-sea-turtle';
+const sampleRank = sample => sample.id === defaultPhoto ? 0 : sample.category === '실사 사진' ? 1 : 2;
+const sampleThemes = [...SAMPLES, { id: 'basic', label: '기본', category: '테스트 패턴' }]
+  .sort((a, b) => sampleRank(a) - sampleRank(b));
 const themes = Object.fromEntries(sampleThemes.map(sample => [sample.id, sample.label]));
 const mediaFormats = ['png', 'jpg', 'mp4'];
 const mediaUrl = (theme, format) => `./assets/${theme === 'basic' ? 'sample' : theme}.${format}`;
@@ -34,16 +38,14 @@ function filterSamples() {
     option.hidden = !visible;
     if (visible) count++;
   }
-  $('sample-count').textContent = `사진 ${SAMPLES.length}종 · 영상 ${SAMPLES.length}종 + 기본 패턴 · 현재 목록 ${count}/${sampleThemes.length}개`;
+  $('sample-count').textContent = query || category ? count+'개 찾음' : sampleThemes.length+'개 샘플';
   $('sample-empty').hidden = count !== 0;
 }
 
 function renderSamples() {
   const gallery = $('sample-gallery');
-  $('sample-total').textContent = `사진 ${SAMPLES.length}종 · 영상 ${SAMPLES.length}종`;
   const categories = new Map();
   for (const sample of sampleThemes) categories.set(sample.category, (categories.get(sample.category) || 0) + 1);
-  $('sample-category-summary').textContent = [...categories].map(([category, count]) => `${category} ${count}종`).join(' · ');
   for (const [category, count] of categories) {
     const option = document.createElement('option');
     option.value = category;
@@ -58,7 +60,7 @@ function renderSamples() {
     option.dataset.search = `${sample.id} ${sample.label} ${sample.category}`.toLocaleLowerCase('ko-KR');
     const radio = document.createElement('input');
     radio.type = 'radio'; radio.name = 'theme'; radio.value = sample.id;
-    radio.checked = sample.id === 'coast';
+    radio.checked = sample.id === defaultPhoto;
     const image = document.createElement('img');
     image.src = sample.id === 'basic' ? mediaUrl('basic', 'jpg') : mediaUrl(sample.id, 'thumb.jpg');
     image.alt = ''; image.width = 160; image.height = 100; image.loading = 'lazy'; image.decoding = 'async';
@@ -74,7 +76,8 @@ function renderSamples() {
 async function loadLargeSource(theme) {
   if (largeSources[theme]) return largeSources[theme];
   if (!largeSourceLoads[theme]) {
-    largeSourceLoads[theme] = fetch(mediaUrl(theme, 'large.jpg')).then(async response => {
+    const fetchInit = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? { signal: AbortSignal.timeout(15000) } : undefined;
+    largeSourceLoads[theme] = fetch(mediaUrl(theme, 'large.jpg'), fetchInit).then(async response => {
       if (!response.ok) throw new Error('Source unavailable');
       const bytes = new Uint8Array(await response.arrayBuffer());
       fileLayout(5_000_000_000, 'jpg', bytes);
@@ -85,8 +88,9 @@ async function loadLargeSource(theme) {
   return largeSourceLoads[theme];
 }
 
-function loadSample(theme, format, resolution = '640x400') {
+function loadSample(theme, format, resolution = '640x400', retry = false) {
   const key = sampleKey(theme, format, resolution);
+  if (retry) sampleErrors.delete(key);
   if (samples[key] || sampleLoads[key] || sampleErrors.has(key)) return;
   sampleLoads[key] = (async () => {
     const resized = ['png', 'jpg'].includes(format) && resolution !== '640x400';
@@ -94,7 +98,8 @@ function loadSample(theme, format, resolution = '640x400') {
     if (resized) {
       bytes = await renderImageSample(await loadLargeSource(theme), format, resolution);
     } else {
-      const response = await fetch(mediaUrl(theme, format));
+      const fetchInit = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? { signal: AbortSignal.timeout(15000) } : undefined;
+      const response = await fetch(mediaUrl(theme, format), fetchInit);
       if (!response.ok) throw new Error('Sample unavailable');
       bytes = new Uint8Array(await response.arrayBuffer());
     }
@@ -122,7 +127,7 @@ function clearImagePreview() {
 }
 
 function options() {
-  const format = form.elements.format.value;
+  const format = previewFormat();
   const theme = currentTheme();
   if (!Object.hasOwn(themes, theme)) throw new Error('샘플을 다시 선택해 주세요.');
   const resolution = currentResolution(format, theme);
@@ -145,7 +150,8 @@ function showResult(message, kind = '') {
 
 function update() {
   if (active || pageHidden) return;
-  const format = form.elements.format.value;
+  updateTask();
+  const format = previewFormat();
   const theme = currentTheme();
   const isMedia = mediaFormats.includes(format);
   const isImage = ['png', 'jpg'].includes(format);
@@ -156,17 +162,27 @@ function update() {
   if (isMedia) loadSample(theme, format, resolution);
   $('image-size-field').hidden = !isImage;
   $('image-size').disabled = theme === 'basic';
-  $('image-size-help').textContent = theme === 'basic' ? '기본 패턴은 640 × 400 픽셀만 제공해요.' : '정사각형·세로형은 사진 중앙을 기준으로 잘라요.';
+  $('image-size-help').textContent = theme === 'basic' ? '기본 패턴은 640 × 400 픽셀만 제공해요.' : '정사각형·세로형은 이미지 중앙을 기준으로 잘라요.';
   $('sample-fieldset').hidden = !isMedia;
-  $('selected-sample').textContent = `현재 선택: ${themes[theme]}`;
-  $('sample-help').textContent = theme === 'basic' ? '기본 도형과 움직임이 들어간 테스트 자료예요.' : 'AI로 미리 제작한 합성 사진이에요. 영상은 사진이 천천히 확대되는 무음 클립으로, 실제 장면이 움직이지는 않아요.';
+  $('selected-sample').textContent = themes[theme];
   const random = form.elements.mode.value === 'random';
   $('paper-format').textContent = format.toUpperCase();
   $('extension').textContent = '.' + format;
   $('content-help').textContent = format === 'txt'
     ? (random ? '영문·숫자·기호를 섞어요. 압축을 사용하는 테스트에 적합해요.' : '짧은 영문 문장을 반복해요. 압축하면 크기가 크게 줄어들 수 있어요.')
     : (random ? '본문·그림·영상은 유지하고, 용량을 채우는 부분을 무작위로 만들어요.' : '본문·그림·영상은 유지하고, 반복 데이터로 지정한 용량을 맞춰요.');
-  $('format-note').textContent = format === 'pdf' ? '한 페이지짜리 테스트 문서가 들어 있어요.' : format === 'txt' ? '영문 텍스트로 채워진 테스트 파일이에요.' : format === 'mp4' ? (theme === 'basic' ? '640 × 360 픽셀의 약 2초짜리 무음 영상이에요.' : '640 × 400 픽셀의 약 3초짜리 사진 이동 클립이에요.') : `${dimensions.width} × ${dimensions.height} 픽셀의 ${themes[theme]} 샘플이에요.`;
+  const isArt = theme.startsWith('met');
+  const isPhoto = theme.startsWith('real-');
+  const notes = {
+    pdf: '한 페이지짜리 테스트 문서가 들어 있어요.',
+    txt: '영문 텍스트로 채워진 테스트 파일이에요.',
+    xlsx: '한글 표와 합계 수식이 들어 있는 Excel 통합 문서예요.',
+    docx: '한글과 영문, 숫자를 담은 한 페이지짜리 Word 문서예요.',
+    pptx: '텍스트를 편집할 수 있는 16:9 PowerPoint 슬라이드예요.',
+    mp4: theme === 'basic' ? '640 × 360 픽셀의 약 2초짜리 무음 영상이에요.'
+      : isArt || isPhoto ? '640 × 400 픽셀의 3초짜리 정지 영상이에요.' : '640 × 400 픽셀의 약 3초짜리 사진 이동 클립이에요.',
+  };
+  $('format-note').textContent = notes[format] ?? `${dimensions.width} × ${dimensions.height} 픽셀의 ${themes[theme]} 샘플이에요.`;
   $('paper-wrap').hidden = isMedia;
   $('sample-image').hidden = !isImage || !samples[key];
   $('image-loading').hidden = !isImage || !!samples[key] || sampleErrors.has(key);
@@ -181,7 +197,8 @@ function update() {
     }
     $('sample-image').width = dimensions.width;
     $('sample-image').height = dimensions.height;
-    $('sample-image').alt = theme === 'basic' ? '기본 테스트 패턴' : `AI로 제작한 ${themes[theme]} 사진 샘플, ${dimensions.width} × ${dimensions.height} 픽셀`;
+    const kind = isPhoto ? '실사 사진' : isArt ? '메트로폴리탄 미술관 공개 작품' : 'AI로 제작한 사진';
+    $('sample-image').alt = theme === 'basic' ? '기본 테스트 패턴' : `${kind} ${themes[theme]}, ${dimensions.width} × ${dimensions.height} 픽셀`;
   } else clearImagePreview();
   const videoUrl = mediaUrl(theme, 'mp4');
   const videoSource = $('sample-video').getAttribute('src');
@@ -199,7 +216,7 @@ function update() {
       $('download').disabled = true;
       $('download-label').textContent = resolution === '640x400' ? '샘플 불러오는 중…' : '이미지 크기를 맞추는 중…';
       $('preview-heading').textContent = '샘플을 준비하고 있어요';
-      $('save-hint').textContent = resolution === '640x400' ? '처음 고른 샘플만 불러와요. 준비되면 다운로드할 수 있어요.' : '선택한 사진을 브라우저에서 변환해요. 준비되면 다운로드할 수 있어요.';
+      $('save-hint').textContent = resolution === '640x400' ? '처음 고른 샘플만 불러와요. 준비되면 다운로드할 수 있어요.' : '선택한 이미지를 브라우저에서 변환해요. 준비되면 다운로드할 수 있어요.';
       return;
     }
     if (isMedia && sampleErrors.has(key)) {
@@ -221,8 +238,9 @@ function update() {
     $('preview-bytes').textContent = `${number.format(selected.bytes)}바이트`;
     $('download').disabled = false;
     $('download-label').textContent = selected.bytes > DOWNLOAD_LIMIT ? '저장 위치 선택하고 만들기' : '파일 만들어 다운로드';
-    $('save-hint').textContent = selected.bytes > DOWNLOAD_LIMIT ? '대용량 파일은 선택한 위치에 나눠서 저장해요.' : '무료 · 회원가입 없이 · 서버 업로드 없이';
+    $('save-hint').textContent = selected.bytes > DOWNLOAD_LIMIT ? '대용량 파일은 선택한 위치에 나눠서 저장해요.' : '';
     $('preview-heading').textContent = '생성 준비 완료';
+    if ($('task').value !== 'single') describeBundle(selected);
   } catch (error) {
     $('size-error').textContent = error.message;
     $('size-error').hidden = false;
@@ -240,6 +258,7 @@ function update() {
 function setBusy(busy) {
   form.querySelectorAll('input,select,button').forEach(control => { control.disabled = busy; });
   $('download').disabled = busy;
+  $('share-url').hidden=true;
   $('cancel').hidden = !busy;
   $('cancel').disabled = false;
   form.setAttribute('aria-busy', String(busy));
@@ -258,7 +277,12 @@ form.addEventListener('input', event => {
   if (['sample-search', 'sample-category'].includes(event.target.id)) return;
   clearDownload(); $('result').hidden = true; $('progress-area').hidden = true; update();
 });
-form.addEventListener('change', event => { if (!['sample-search', 'sample-category'].includes(event.target.id)) update(); });
+form.addEventListener('change', event => {
+  if (!['sample-search', 'sample-category'].includes(event.target.id)) {
+    sampleErrors.clear();
+    update();
+  }
+});
 document.querySelectorAll('[data-size]').forEach(button => button.addEventListener('click', () => {
   $('size').value = button.dataset.size;
   $('unit').value = button.dataset.unit;
@@ -276,6 +300,7 @@ $('cancel').addEventListener('click', () => {
 form.addEventListener('submit', async event => {
   event.preventDefault();
   if (active) return;
+  if ($('task').value !== 'single') { await downloadBundle(); return; }
   let selected;
   try {
     selected = options();
@@ -287,6 +312,9 @@ form.addEventListener('submit', async event => {
   active = new AbortController();
   const { signal } = active;
   const direct = selected.bytes > DOWNLOAD_LIMIT;
+  const mime = OFFICE[selected.format]?.mime ?? {
+    pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', mp4: 'video/mp4', txt: 'text/plain',
+  }[selected.format];
   let writer = null;
   clearDownload();
   $('result').hidden = true;
@@ -299,7 +327,7 @@ form.addEventListener('submit', async event => {
   try {
     // The picker must run directly from the user's click, before any awaited work.
     if (direct) {
-      const handle = await window.showSaveFilePicker({ suggestedName: selected.filename, types: [{ description: selected.format.toUpperCase() + ' 테스트 파일', accept: { [{ pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', mp4: 'video/mp4', txt: 'text/plain' }[selected.format]]: ['.' + selected.format] } }] });
+      const handle = await window.showSaveFilePicker({ suggestedName: selected.filename, types: [{ description: selected.format.toUpperCase() + ' 테스트 파일', accept: { [mime]: ['.' + selected.format] } }] });
       signal.throwIfAborted();
       writer = await handle.createWritable();
       signal.throwIfAborted();
@@ -319,7 +347,7 @@ form.addEventListener('submit', async event => {
       writer = null;
       showResult(`${selected.filename} · ${number.format(selected.bytes)}바이트를 저장했어요.`, 'success');
     } else {
-      const blob = new Blob(parts, { type: { pdf: 'application/pdf', png: 'image/png', jpg: 'image/jpeg', mp4: 'video/mp4', txt: 'text/plain;charset=us-ascii' }[selected.format] });
+      const blob = new Blob(parts, { type: selected.format === 'txt' ? 'text/plain;charset=us-ascii' : mime });
       downloadUrl = URL.createObjectURL(blob);
       if (selected.format === 'mp4') $('sample-video').src = downloadUrl;
       const link = $('retry');
@@ -366,5 +394,113 @@ for (const size of IMAGE_SIZES) {
   option.textContent = size.label;
   $('image-size').append(option);
 }
+const formats = FORMATS;
+function countOf(format){return Number($('count-'+format).value);}
+function previewFormat(){return $('task').value==='batch'?(formats.find(f=>countOf(f)>0)||'txt'):form.elements.format.value;}
+function updateTask(){
+  const task=$('task').value;
+  $('batch-fields').hidden=task!=='batch';$('format-field').hidden=task==='batch';
+  $('size-title').textContent=task==='batch'?'파일 하나당 용량':task==='boundary'?'테스트할 제한 용량':'파일 크기';
+  $('bundle-info').hidden=task==='single';$('bundle-info').textContent='';
+  $('size-help').textContent=$('unit').value==='MiB'?'1 MiB = 1,048,576바이트':'1 MB = 1,000,000바이트';
+}
+function entriesFor(selected){
+  const base=makeFilename($('filename').value||'dummy',selected.format).split('.').slice(0,-1).join('.').slice(0,64);
+  if($('task').value==='boundary'){
+    return [-1,0,1].map((delta,i)=>{
+      const bytes=selected.bytes+delta;
+      parseSize(String(bytes),'B');fileLayout(bytes,selected.format,selected.templateBytes);
+      return {...selected,bytes,filename:makeFilename(base+'-'+['below','limit','above'][i]+'-'+bytes,selected.format)};
+    });
+  }
+  const entries=[];
+  for(const format of formats){
+    const count=countOf(format);
+    if(!Number.isInteger(count)||count<0||count>99)throw Error('형식별 개수를 0~99 사이의 정수로 입력해 주세요.');
+    if(count && !mediaFormats.includes(format)) fileLayout(selected.bytes, format);
+    for(let i=1;i<=count;i++){
+      const stem=$('naming').value==='korean'?base+' 첨부 파일 ':base+'-';
+      entries.push({...selected,format,filename:makeFilename(stem+String(i).padStart(2,'0'),format)});
+    }
+  }
+  if(!entries.length)throw Error('만들 파일을 한 개 이상 선택해 주세요.');
+  return entries;
+}
+function describeBundle(selected){
+  const entries=entriesFor(selected),size=archiveSize(entries);
+  if(size>0xffffffff)throw Error('ZIP 한 개는 4 GiB 미만으로 설정해 주세요.');
+  if(size>DOWNLOAD_LIMIT&&!canStream)throw Error('이 브라우저의 묶음 다운로드 한도는 128 MB예요.');
+  $('preview-name').textContent=$('task').value==='batch'?'upload-test.zip':'size-boundary.zip';
+  $('preview-bytes').textContent=entries.length+'개 파일 · ZIP '+number.format(size)+'바이트';
+  $('bundle-info').textContent=$('task').value==='boundary'?entries.map(e=>number.format(e.bytes)+' B').join(' / '):formats.filter(f=>countOf(f)).map(f=>f.toUpperCase()+' '+countOf(f)+'개').join(' · ');
+  $('download-label').textContent=entries.length+'개 파일 ZIP으로 저장';
+  return entries;
+}
+async function downloadBundle(){
+  let writer,controller;
+  try{
+    const entries=describeBundle(options()),size=archiveSize(entries),name=$('preview-name').textContent;
+    controller=new AbortController();active=controller;
+    const signal=controller.signal,parts=[];
+    clearDownload();setBusy(true);$('result').hidden=true;$('progress-area').hidden=false;
+    $('progress').value=0;$('progress-value').textContent='0%';$('progress-label').textContent='묶음 준비 중';
+    if(size>DOWNLOAD_LIMIT){
+      const handle=await window.showSaveFilePicker({suggestedName:name});
+      signal.throwIfAborted();writer=await handle.createWritable();
+    }
+    const theme=currentTheme();
+    for(const entry of entries){
+      signal.throwIfAborted();
+      if(mediaFormats.includes(entry.format)){
+        const res=currentResolution(entry.format,theme),key=sampleKey(theme,entry.format,res);
+        loadSample(theme,entry.format,res);await sampleLoads[key];
+        entry.templateBytes=samples[key];
+        if(!entry.templateBytes)throw Error(themes[theme]+' '+entry.format.toUpperCase()+' 샘플을 준비하지 못했어요.');
+      }
+      fileLayout(entry.bytes,entry.format,entry.templateBytes);
+    }
+    $('progress-label').textContent='ZIP 생성 중';
+    await buildZip(entries,{signal,write:chunk=>writer?writer.write(chunk):parts.push(chunk),onProgress:(done,total)=>{
+      const pct=Math.floor(done/total*100);$('progress').value=pct;$('progress-value').textContent=pct+'%';
+    }});
+    signal.throwIfAborted();
+    if(writer){$('cancel').disabled=true;await writer.close();writer=null;}
+    else{
+      downloadUrl=URL.createObjectURL(new Blob(parts,{type:'application/zip'}));
+      const link=$('retry');link.href=downloadUrl;link.download=name;link.hidden=false;link.click();
+    }
+    $('progress-label').textContent='ZIP 생성 완료';showResult(name+' · '+entries.length+'개 파일 생성 완료','success');
+  }catch(error){
+    if(writer)try{await writer.abort();}catch{}
+    $('progress-label').textContent='생성 중단';showResult(error.name==='AbortError'?'생성을 취소했어요.':error.message,'error');
+  }finally{active=null;setBusy(false);}
+}
+function linkControls(){return ['task','size','unit','image-size','filename','naming',...formats.map(f=>'count-'+f)];}
+function restoreLink(){
+  const params=new URLSearchParams(location.hash.slice(1));if(params.get('v')!=='1')return;
+  for(const id of linkControls()){
+    if(!params.has(id))continue;
+    const el=$(id),value=params.get(id);
+    if(el.tagName==='SELECT'&&![...el.options].some(o=>o.value===value))continue;
+    if(value.length<=100)el.value=value;
+  }
+  for(const name of ['format','mode','theme']){
+    const el=[...form.elements[name]].find(el=>el.value===params.get(name));if(el)el.checked=true;
+  }
+}
+$('share').addEventListener('click',async()=>{
+  const url=new URL(location.href),params=new URLSearchParams({v:'1'});
+  for(const id of linkControls())params.set(id,$(id).value);
+  for(const name of ['format','mode','theme'])params.set(name,form.elements[name].value);
+  url.hash=params.toString();
+  try{await navigator.clipboard.writeText(url.href);showResult('설정 링크를 복사했어요.','success');}
+  catch{$('share-url').hidden=false;$('share-url').value=url.href;$('share-url').select();showResult('선택한 링크를 복사해 주세요.');}
+});
+$('choose').onclick=()=>{$('picker').showModal();$('sample-search').focus();};
+$('close-picker').onclick=()=>$('picker').close();
+$('sample-search').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDefault();});
+
 renderSamples();
+restoreLink();
 update();
+

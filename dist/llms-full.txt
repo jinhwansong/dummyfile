@@ -1,0 +1,26 @@
+# SampleDeck (샘플덱) — Full Technical Overview
+
+URL: https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/
+Privacy: 100% client-side execution with strict CSP (`default-src 'self'; connect-src 'self'; form-action 'none'`). Zero server uploads.
+
+## 1. Test File Generator (`/`)
+- Supported exact-byte formats: `JPG`, `PNG`, `PDF`, `MP4`, `TXT`, `XLSX`, `DOCX`, `PPTX`.
+- Size units: `B`, `KB`, `MB`, `MiB`, `GB` (exact `BigInt` calculation, 1 B up to 5 GB with File System Access streaming for large files).
+- Generation modes:
+  - Single file (`single`)
+  - Boundary triplet ZIP (`boundary`: `-1 B`, exact limit, `+1 B`)
+  - Multi-file batch ZIP (`batch`: per-format counts, shared or Korean+space filenames)
+- Image samples: 24 real photographs + 24 public art works + basic test patterns; resolutions `640x400`, `1280x800`, `800x800`, `800x1280`.
+- Quick command palette (`Ctrl+K` / `⌘K`): supports natural queries such as `50MB PDF`, `경계값 10MB`, `800x800 PNG 2MB`, `데이터 100행 JSON`.
+
+## 2. Custom Test Data Live Sheet (`/?tab=data`)
+- 5 presets: `users`, `orders`, `products`, `logs`, `blank`.
+- 13 column types: `seq`, `uuid`, `kr_name`, `en_name`, `email`, `phone`, `int`, `float`, `enum`, `date`, `datetime` (ISO-8601 UTC), `bool`, `pattern` (`#` digit, `A` upper, `a` lower).
+- Per-column `nullRate` (0–100%), deterministic `mulberry32` seed, 1–5,000 rows, custom SQL table name, optional Excel UTF-8 BOM toggle, and automatic `localStorage` schema persistence.
+- Export formats: `CSV`, `JSON`, `NDJSON`, `TSV`, `SQL INSERT`.
+
+## 3. Dummy Prose Generator (`/?tab=text`)
+- Korean and English text by sentence, paragraph, or exact character count (1–500) with byte/character counter, clipboard copy, and TXT download.
+
+## 4. Sample Library (`/?tab=list`)
+- 22 file formats and 576 ready-to-download samples including real photos, public art, Office documents, PCM WAV audio, SVG vectors, and structured data fixtures.

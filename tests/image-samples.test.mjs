@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { IMAGE_SIZES, coverRect, renderImageSample } from '../dist/image-samples.mjs';
-import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT } from '../dist/core.mjs';
+import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from '../dist/core.mjs';
 
 test('only the four approved output sizes are offered', () => {
   assert.deepEqual(IMAGE_SIZES.map(({ value, width, height }) => [value, width, height]), [
@@ -96,6 +96,7 @@ function appFixture(render = async bytes => bytes) {
   });
   for (const match of html.matchAll(/\bid="([^"]+)"/g)) nodes.set(match[1], node());
   nodes.get('settings').elements = { format: { value: 'jpg' }, theme: { value: 'coast' }, mode: { value: 'repeat' } };
+  nodes.get('task').value = 'single';
   nodes.get('size').value = '10';
   nodes.get('unit').value = 'MB';
   const events = new Map();
@@ -105,8 +106,8 @@ function appFixture(render = async bytes => bytes) {
   const context = vm.createContext({
     IMAGE_SIZES, renderImageSample: render,
     SAMPLES: [{ id: 'coast', label: '바다', category: '자연' }],
-    parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT,
-    Uint8Array, Blob, Intl, AbortController,
+    parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE,
+    Uint8Array, Blob, Intl, AbortController, URLSearchParams, location: { hash: '' },
     document: { getElementById: id => nodes.get(id), createElement: node, querySelectorAll: () => [] },
     window: { addEventListener(name, callback) { events.set(name, callback); } },
     URL: { createObjectURL: () => `blob:test-${++urlCount}`, revokeObjectURL: url => revoked.push(url) },
@@ -219,3 +220,4 @@ test('resized PNG bytes drive the exact minimum-size error and the download temp
   assert.equal(app.nodes.get('sample-image').width, 1280);
   assert.equal(app.nodes.get('sample-image').height, 800);
 });
+

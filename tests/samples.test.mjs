@@ -5,8 +5,22 @@ import { createHash } from 'node:crypto';
 import { SAMPLES } from '../dist/samples.mjs';
 import { fileLayout, generate } from '../dist/core.mjs';
 
-test('at least 120 distinct samples include 60 people and 30 animals', () => {
-  assert.ok(SAMPLES.length >= 120);
+test('real photos have matching provenance and distinct sources', () => {
+  const photos = SAMPLES.filter(sample => sample.category === '실사 사진');
+  assert.ok(photos.length >= 24);
+  const sources = JSON.parse(readFileSync(new URL('../docs/photo-sources.json', import.meta.url), 'utf8'));
+  assert.deepEqual(sources.map(({ id }) => id).sort(), photos.map(({ id }) => id).sort());
+  assert.equal(new Set(sources.map(source => source.sha256)).size, photos.length);
+  for (const source of sources) {
+    assert.match(source.source, /^https:\/\//);
+    assert.ok(source.credit && source.license && source.licenseBasis);
+    assert.match(source.sha256, /^[a-f0-9]{64}$/);
+  }
+});
+
+test('at least 168 distinct samples preserve the existing collections', () => {
+  assert.ok(SAMPLES.length >= 168);
+  assert.ok(SAMPLES.filter(sample => sample.category === '미술 작품').length >= 24);
   assert.ok(SAMPLES.filter(sample => sample.category === '인물').length >= 60);
   assert.ok(SAMPLES.filter(sample => sample.category === '동물').length >= 30);
   assert.equal(new Set(SAMPLES.map(sample => sample.id)).size, SAMPLES.length);

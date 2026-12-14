@@ -1,14 +1,22 @@
+import { officeLayout } from './office.mjs?v=sampledeck-3';
+import { writeZip } from './zip.mjs?v=sampledeck-3';
+
 export const MAX_BYTES = 5_000_000_000;
 export const DOWNLOAD_LIMIT = 128_000_000;
 export const CHUNK_SIZE = 1024 * 1024;
-const units = { B: 1n, KB: 1000n, MB: 1000000n, GB: 1000000000n };
+const units = { B: 1n, KB: 1000n, MiB: 1048576n, MB: 1000000n, GB: 1000000000n };
 const sentence = new TextEncoder().encode('Dummy file for upload testing.\n');
-export const FORMATS = ['pdf', 'png', 'jpg', 'mp4', 'txt'];
+export const OFFICE = {
+  xlsx: {name:'Excel', mime:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'},
+  docx: {name:'Word', mime:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'},
+  pptx: {name:'PowerPoint', mime:'application/vnd.openxmlformats-officedocument.presentationml.presentation'},
+};
+export const FORMATS = ['jpg', 'png', 'pdf', 'mp4', 'txt', ...Object.keys(OFFICE)];
 const encode = text => new TextEncoder().encode(text);
 
 export function parseSize(value, unit) {
   const raw = String(value).trim();
-  if (!/^\d+(?:\.\d+)?$/.test(raw) || raw.length > 32 || !units[unit]) {
+  if (!/^\d+(?:\.\d+)?$/.test(raw) || raw.length > 32 || !Object.hasOwn(units, unit)) {
     throw new Error('크기를 숫자로 입력해 주세요. 예: 10 또는 1.5');
   }
   const [whole, fraction = ''] = raw.split('.');
@@ -22,7 +30,7 @@ export function parseSize(value, unit) {
 
 export function makeFilename(value, format) {
   if (!FORMATS.includes(format)) throw new Error('지원하지 않는 파일 형식이에요.');
-  let base = String(value).replace(/\.(pdf|png|jpe?g|mp4|txt)$/i, '').replace(/[<>:"/\\|?*\x00-\x1f\x7f]/g, '-').replace(/^\.+/, '').trim().replace(/[. ]+$/, '').slice(0, 80).replace(/[. ]+$/, '');
+  let base = String(value).replace(/\.(pdf|png|jpe?g|mp4|txt|xlsx|docx|pptx)$/i, '').replace(/[<>:"/\\|?*\x00-\x1f\x7f]/g, '-').replace(/^\.+/, '').trim().replace(/[. ]+$/, '').slice(0, 80).replace(/[. ]+$/, '');
   if (!base) base = 'dummy';
   if (/^(con|prn|aux|nul|com[1-9]|lpt[1-9])(?:\.|$)/i.test(base)) base = '_' + base;
   return `${base}.${format}`;
@@ -68,6 +76,7 @@ export function fileLayout(bytes, format, templateBytes) {
   if (!FORMATS.includes(format)) throw new Error('지원하지 않는 파일 형식이에요.');
   let layout;
   if (format === 'pdf') layout = pdfLayout(bytes);
+  else if (Object.hasOwn(OFFICE, format)) layout = officeLayout(format, bytes);
   else if (format === 'txt') layout = { prefix: new Uint8Array(), suffix: new Uint8Array(), remaining: bytes, minimum: 1 };
   else {
     if (!(templateBytes instanceof Uint8Array)) throw new Error('테스트 파일을 준비하고 있어요. 잠시 후 다시 시도해 주세요.');
@@ -129,7 +138,17 @@ export async function generate({ bytes, format, mode, templateBytes, write, sign
   if (!Number.isSafeInteger(bytes) || bytes < 1 || bytes > MAX_BYTES || !FORMATS.includes(format) || !['repeat', 'random'].includes(mode) || typeof write !== 'function') {
     throw new Error('올바르지 않은 파일 생성 설정이에요.');
   }
-  const { prefix, suffix, remaining } = fileLayout(bytes, format, templateBytes);
+  const { prefix, suffix, remaining, entries } = fileLayout(bytes, format, templateBytes);
+  if (entries) {
+    return writeZip(entries, {write, signal, onProgress}, async (part, emit) => {
+      if (part.data) return emit(part.data);
+      for (let left = part.bytes; left > 0; left -= CHUNK_SIZE) {
+        signal?.throwIfAborted();
+        await emit(makeChunk(Math.min(left, CHUNK_SIZE), 'bin', mode));
+        await new Promise(resolve => setTimeout(resolve, 0));
+      }
+    });
+  }
   let written = 0;
   const emit = async chunk => {
     signal?.throwIfAborted();

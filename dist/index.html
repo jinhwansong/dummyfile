@@ -1,86 +1,800 @@
 <!doctype html>
-<html lang="ko">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="실제로 열리는 PDF·PNG·JPG·MP4·TXT 더미파일을 원하는 용량으로 무료 생성하세요. 파일을 서버로 보내지 않고 브라우저에서 만듭니다.">
-  <meta name="theme-color" content="#087F75">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>빈파일 — 무료 더미파일 생성기</title>
-  <link rel="canonical" href="https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/">
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script type="module" src="app.mjs"></script>
-</head>
-<body>
-  <a class="skip-link" href="#generator">파일 만들기로 이동</a>
-  <header class="site-header">
-    <a class="brand" href="./" aria-label="빈파일 홈"><svg viewBox="0 0 32 36" width="28" height="32" aria-hidden="true"><path d="M4 1h15l10 10v24H4z" fill="currentColor"/><path d="M19 1v10h10" fill="#B9DFD7"/><path d="M11 21h11M11 27h7" fill="none" stroke="white" stroke-width="2"/></svg><span>빈파일</span></a>
-    <a class="help-link" href="#guide">사용 안내</a>
-  </header>
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <div><h1 id="page-title">필요한 파일을, 원하는 크기로.</h1><p>형식과 크기를 고르면 바로 만들 수 있어요. 업로드·전송 테스트에 써 보세요.</p></div>
-    </section>
-    <section class="workspace" id="generator" aria-label="더미파일 생성기">
-      <form id="settings" class="settings" novalidate>
-        <h2>파일 설정</h2>
-        <fieldset><legend>파일 형식</legend><div class="format-options">
-          <label class="option"><input type="radio" name="format" value="pdf"><span>PDF<span class="sr-only"> 테스트 문서</span></span></label>
-          <label class="option"><input type="radio" name="format" value="png"><span>PNG<span class="sr-only"> 이미지 파일</span></span></label>
-          <label class="option"><input type="radio" name="format" value="jpg" checked><span>JPG<span class="sr-only"> 이미지 파일</span></span></label>
-          <label class="option"><input type="radio" name="format" value="mp4"><span>MP4<span class="sr-only"> 짧은 영상</span></span></label>
-          <label class="option"><input type="radio" name="format" value="txt"><span>TXT<span class="sr-only"> 텍스트 파일</span></span></label>
-        </div><p class="field-help" id="format-note">640 × 400 픽셀의 바다 샘플이에요.</p>
-          <div class="image-size-field" id="image-size-field"><div class="image-size-row"><label for="image-size">이미지 크기</label><select id="image-size" aria-describedby="image-size-help"></select></div><p class="field-help" id="image-size-help">정사각형·세로형은 사진 중앙을 기준으로 잘라요.</p></div>
-        </fieldset>
-        <fieldset><legend>파일 크기</legend><div class="size-input"><label class="sr-only" for="size">파일 크기 숫자</label><input id="size" type="text" inputmode="decimal" value="10" maxlength="32" autocomplete="off" aria-describedby="size-help size-error"><label class="sr-only" for="unit">크기 단위</label><select id="unit"><option value="B">B</option><option value="KB">KB</option><option value="MB" selected>MB</option><option value="GB">GB</option></select></div>
-          <div class="presets" aria-label="자주 쓰는 파일 크기"><button type="button" data-size="1" data-unit="MB" aria-pressed="false">1 MB</button><button type="button" data-size="5" data-unit="MB" aria-pressed="false">5 MB</button><button type="button" data-size="10" data-unit="MB" aria-pressed="true">10 MB</button><button type="button" data-size="50" data-unit="MB" aria-pressed="false">50 MB</button><button type="button" data-size="100" data-unit="MB" aria-pressed="false">100 MB</button><button type="button" data-size="1" data-unit="GB" aria-pressed="false">1 GB</button></div>
-          <p class="field-help" id="size-help">1 MB = 1,000,000바이트 · 소수점도 입력할 수 있어요.</p><p class="field-error" id="size-error" role="status" hidden></p>
-        </fieldset>
-        <fieldset id="sample-fieldset" class="sample-fieldset"><legend class="sr-only">샘플 내용</legend>
-          <details class="settings-disclosure">
-            <summary><span class="disclosure-title">샘플 고르기 <span class="sample-total" id="sample-total"></span></span><span class="selected-sample" id="selected-sample">현재 선택: 바다</span></summary>
-            <div class="disclosure-body">
-          <p class="category-summary" id="sample-category-summary"></p>
-          <div class="sample-filters">
-            <label class="sr-only" for="sample-search">샘플 검색</label>
-            <input class="sample-search" id="sample-search" type="search" placeholder="이름이나 분류로 검색" autocomplete="off" aria-controls="sample-gallery" aria-describedby="sample-count">
-            <label class="sr-only" for="sample-category">샘플 분류</label>
-            <select id="sample-category" aria-controls="sample-gallery" aria-describedby="sample-count"><option value="">전체</option></select>
+<html lang="ko" data-tone="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="업로드 테스트용 파일을 원하는 바이트 수로 만들고, 샘플 이미지·문서·영상·데이터를 내려받으세요. 한국어 더미 문구와 CSV, JSON 테스트 데이터도 브라우저에서 생성합니다."
+    />
+    <meta name="theme-color" content="#f6f7f9" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>SampleDeck 샘플덱 — 더미 파일·문구·테스트 데이터 생성기</title>
+
+    <link rel="icon" href="favicon.svg?v=sampledeck-3" type="image/svg+xml" />
+
+    <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css?v=sampledeck-3" />
+    <script type="module" src="workspace.mjs?v=sampledeck-3"></script>
+    <link rel="canonical" href="https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SampleDeck" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="SampleDeck 샘플덱 — 더미 파일·문구·테스트 데이터 생성기" />
+    <meta
+      property="og:description"
+      content="업로드 테스트용 파일을 원하는 바이트 수로 만들고, 샘플 이미지·문서·영상·커스텀 CSV/JSON/SQL 테스트 데이터를 브라우저에서 즉시 생성하세요."
+    />
+    <meta property="og:url" content="https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/" />
+    <meta property="og:image" content="https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/assets/real-grand-canyon.large.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="SampleDeck 샘플덱 — 더미 파일·문구·테스트 데이터 생성기" />
+    <meta
+      name="twitter:description"
+      content="1 B~5 GB 더미 파일, 경계값 ZIP, 실사 샘플 576종, 13종 커스텀 테스트 데이터를 100% 브라우저 로컬에서 생성합니다."
+    />
+    <meta name="twitter:image" content="https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/assets/real-grand-canyon.large.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "SampleDeck",
+        "alternateName": "샘플덱",
+        "url": "https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ko",
+        "description": "업로드 테스트용 더미 파일, 한국어 더미 문구, CSV/JSON/NDJSON/TSV/SQL 테스트 데이터를 100% 브라우저 로컬에서 생성하는 개발·QA 도구",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "KRW"
+        }
+      }
+    </script>
+  </head>
+  <body class="app-shell">
+    <a class="skip-link" href="#content">본문으로 이동</a>
+    <header class="site-header">
+      <a class="brand" href="./" aria-label="SampleDeck 홈"
+        ><img width="32" height="32" src="favicon.svg?v=sampledeck-3" alt="" />SampleDeck</a
+      >
+      <nav aria-label="도구">
+        <button data-page="file" aria-current="page">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M5 2.5h9l5 5v14H5zM14 3v5h5M9 13h6m-6 4h4"></path></svg
+          >더미 파일</button
+        ><button data-page="text" aria-current="false">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M4 7V4h16v3M12 4v16m-4 0h8"></path></svg
+          >더미 문구</button
+        ><button data-page="data" aria-current="false">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 4h18v16H3zM3 10h18M3 15h18M10 4v16"></path></svg
+          >테스트 데이터</button
+        ><button data-page="list" aria-current="false">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"></path></svg
+          >샘플 목록
+        </button>
+      </nav>
+      <div class="tools">
+        <button id="find" aria-label="도구 검색 및 빠른 설정" aria-haspopup="dialog" aria-controls="palette">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"></path></svg
+          ><span>도구 검색</span><kbd>Ctrl K</kbd></button
+        ><button id="tone" aria-label="다크 모드">
+          <svg
+            aria-hidden="true"
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11Z"
+            ></path>
+          </svg>
+        </button>
+      </div>
+      <button id="support" aria-label="개발자 후원하기" aria-haspopup="dialog">
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M12 21 3.5 12a5.5 5.5 0 0 1 8.5-7 5.5 5.5 0 0 1 8.5 7Z"></path></svg
+        ><span>개발자 후원하기</span>
+      </button>
+    </header>
+    <main id="content" tabindex="-1">
+      <form class="workspace" id="settings" novalidate aria-label="더미파일 생성기">
+        <div class="work-head">
+          <h1>테스트 파일 생성기</h1>
+          <span class="local"
+            ><svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.7"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3m-4 4v3"></path></svg
+            >브라우저에서만 생성</span
+          >
+        </div>
+        <section class="settings" id="generator">
+          <div class="mode-control">
+            <select id="task" class="sr-only" tabindex="-1" aria-hidden="true" hidden aria-label="생성 방식">
+              <option value="single">파일 하나</option>
+              <option value="boundary">용량 제한 전후 3개</option>
+              <option value="batch">다중 업로드 묶음</option>
+            </select>
+            <div id="modes" role="group" aria-label="생성 방식">
+              <button type="button" data-mode="single" aria-pressed="true">파일 하나</button
+              ><button type="button" data-mode="boundary" aria-pressed="false">용량 제한 전후 3개</button
+              ><button type="button" data-mode="batch" aria-pressed="false">다중 업로드</button>
+            </div>
           </div>
-          <p class="sample-count" id="sample-count" role="status">샘플 목록을 준비하고 있어요.</p>
-          <div class="theme-options" id="sample-gallery" tabindex="0" role="group" aria-label="샘플 목록" aria-describedby="sample-scroll-help"></div>
-          <p class="field-help" id="sample-scroll-help">목록 안을 아래로 스크롤하면 더 많은 샘플을 볼 수 있어요.</p>
-          <p class="sample-empty" id="sample-empty" hidden>찾는 샘플이 없어요. 다른 이름이나 분류로 검색해 주세요.</p>
-          <p class="field-help" id="sample-help">AI로 미리 제작한 합성 사진이에요. 영상은 사진이 천천히 확대되는 무음 클립이에요.</p>
+          <h2 class="sr-only">파일 사양</h2>
+          <fieldset id="format-field">
+            <legend>파일 형식</legend>
+            <div class="format-options">
+              <label class="option"
+                ><input type="radio" name="format" value="pdf" /><span
+                  ><svg
+                    width="24"
+                    height="26"
+                    viewBox="0 0 24 26"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
+                    <path d="M8 14h8M8 18h5"></path></svg
+                  >PDF<span class="sr-only"> 테스트 문서</span></span
+                ></label
+              >
+              <label class="option"
+                ><input type="radio" name="format" value="png" /><span
+                  ><svg
+                    width="24"
+                    height="26"
+                    viewBox="0 0 24 26"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
+                    <path d="M6 19l5-6 3 3 2-2 3 4M15 10h.1"></path></svg
+                  >PNG<span class="sr-only"> 이미지 파일</span></span
+                ></label
+              >
+              <label class="option"
+                ><input type="radio" name="format" value="jpg" checked /><span
+                  ><svg
+                    width="24"
+                    height="26"
+                    viewBox="0 0 24 26"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
+                    <path d="M6 19l5-6 3 3 2-2 3 4M15 10h.1"></path></svg
+                  >JPG<span class="sr-only"> 이미지 파일</span></span
+                ></label
+              >
+              <label class="option"
+                ><input type="radio" name="format" value="mp4" /><span
+                  ><svg
+                    width="24"
+                    height="26"
+                    viewBox="0 0 24 26"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
+                    <path d="M10 11v7l5-3.5z"></path></svg
+                  >MP4<span class="sr-only"> 짧은 영상</span></span
+                ></label
+              >
+              <label class="option"
+                ><input type="radio" name="format" value="txt" /><span
+                  ><svg
+                    width="24"
+                    height="26"
+                    viewBox="0 0 24 26"
+                    aria-hidden="true"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                    stroke-linecap="round"
+                  >
+                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
+                    <path d="M8 12h8m-8 3h8m-8 3h5"></path></svg
+                  >TXT<span class="sr-only"> 텍스트 파일</span></span
+                ></label
+              >
+            </div>
+            <div class="office-options">
+              <label class="option"><input type="radio" name="format" value="xlsx"/><span><strong>Excel</strong>XLSX</span></label>
+              <label class="option"><input type="radio" name="format" value="docx"/><span><strong>Word</strong>DOCX</span></label>
+              <label class="option"><input type="radio" name="format" value="pptx"/><span><strong>PowerPoint</strong>PPTX</span></label>
+            </div>
+            <p class="field-help" id="format-note">640 × 400 픽셀의 푸른바다거북 샘플이에요.</p>
+          </fieldset>
+          <fieldset id="batch-fields" hidden>
+            <legend>형식별 개수</legend>
+            <div class="counts">
+              <label>JPG<input type="number" id="count-jpg" min="0" max="99" value="5" /></label
+              ><label>PNG<input type="number" id="count-png" min="0" max="99" value="2" /></label
+              ><label>PDF<input type="number" id="count-pdf" min="0" max="99" value="1" /></label
+              ><label>MP4<input type="number" id="count-mp4" min="0" max="99" value="0" /></label
+              ><label>TXT<input type="number" id="count-txt" min="0" max="99" value="0" /></label>
+              <label>XLSX<input type="number" id="count-xlsx" min="0" max="99" value="0" /></label>
+              <label>DOCX<input type="number" id="count-docx" min="0" max="99" value="0" /></label>
+              <label>PPTX<input type="number" id="count-pptx" min="0" max="99" value="0" /></label>
+            </div>
+            <label class="task-label" for="naming">묶음 파일 이름</label
+            ><select id="naming">
+              <option value="shared">형식마다 같은 기본 이름</option>
+              <option value="korean">한글과 공백 포함</option>
+            </select>
+          </fieldset>
+          <fieldset>
+            <legend id="size-title">파일 크기</legend>
+            <div class="size-input">
+              <label class="sr-only" for="size">파일 크기 숫자</label
+              ><input
+                id="size"
+                type="text"
+                inputmode="decimal"
+                value="10"
+                maxlength="32"
+                autocomplete="off"
+                aria-describedby="size-help size-error"
+              /><label class="sr-only" for="unit">크기 단위</label
+              ><select id="unit">
+                <option value="B">B</option>
+                <option value="KB">KB</option>
+                <option value="MB" selected>MB</option>
+                <option value="MiB">MiB</option>
+                <option value="GB">GB</option>
+              </select>
+            </div>
+            <div class="presets" aria-label="자주 쓰는 파일 크기">
+              <button type="button" data-size="1" data-unit="MB" aria-pressed="false">1 MB</button
+              ><button type="button" data-size="5" data-unit="MB" aria-pressed="false">5 MB</button
+              ><button type="button" data-size="10" data-unit="MB" aria-pressed="true">10 MB</button
+              ><button type="button" data-size="50" data-unit="MB" aria-pressed="false">50 MB</button
+              ><button type="button" data-size="100" data-unit="MB" aria-pressed="false">100 MB</button
+              ><button type="button" data-size="1" data-unit="GB" aria-pressed="false">1 GB</button>
+            </div>
+            <p class="field-help" id="size-help">1 MB = 1,000,000바이트</p>
+            <p id="support-note" class="field-help" hidden></p>
+            <p class="field-error" id="size-error" role="status" hidden></p>
+          </fieldset>
+
+          <div class="mediaRow">
+            <div class="proof">
+              <div class="paper-wrap" id="paper-wrap" aria-hidden="true" hidden>
+                <div class="paper">
+                  <div class="paper-fold"></div>
+                  <span class="paper-format" id="paper-format">JPG</span>
+                  <div class="paper-size">
+                    <strong id="preview-size">10</strong><span id="preview-unit">MB</span>
+                  </div>
+                  <div class="paper-lines" id="paper-lines"><i></i><i></i><i></i></div>
+                </div>
+                <div class="paper-shadow"></div>
+              </div>
+              <p class="image-loading" id="image-loading" aria-hidden="true">이미지를 준비하고 있어요.</p>
+              <button type="button" id="zoom" aria-label="선택한 이미지 크게 보기" aria-haspopup="dialog" hidden>
+                <img
+                  class="photo-preview"
+                  id="sample-image"
+                  alt="실사 사진 하와이 바다의 푸른바다거북, 640 × 400 픽셀"
+                  width="640"
+                  height="400"
+                  hidden
+                />
+              </button>
+              <video
+                class="video-preview"
+                id="sample-video"
+                controls
+                muted
+                playsinline
+                preload="none"
+                aria-label="MP4 테스트 영상 미리보기"
+                hidden
+              ></video>
+              <div id="sample-fieldset">
+                <button type="button" id="choose" aria-haspopup="dialog">
+                  <span id="selected-sample" aria-live="polite">하와이 바다의 푸른바다거북</span>
+                  <span class="change-photo">샘플 변경 <span aria-hidden="true">→</span></span>
+                </button>
+              </div>
+              <div class="sample-cycle">
+                <button type="button" id="sample-prev" aria-label="이전 샘플">‹</button>
+                <button type="button" id="sample-next" aria-label="다음 샘플">›</button>
+              </div>
+            </div>
+            <div class="image-size-field" id="image-size-field">
+              <div class="image-size-row">
+                <label for="image-size">해상도</label
+                ><select
+                  id="image-size"
+                  aria-describedby="image-size-help"
+                  aria-label="이미지 해상도"
+                ></select>
+              </div>
+              <p class="field-help" id="image-size-help">정사각형·세로형은 이미지 중앙을 기준으로 잘라요.</p>
+            </div>
+          </div>
+          <details class="settings-disclosure advanced-settings">
+            <summary>
+              <span class="disclosure-title"
+                ><svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M4 7h5m4 0h7M4 17h10m4 0h2M9 4v6h4V4zm5 10v6h4v-6z"></path></svg
+                >파일 이름과 데이터 설정</span
+              >
+            </summary>
+            <div class="disclosure-body">
+              <fieldset>
+                <legend>용량을 채울 데이터</legend>
+                <div class="content-options">
+                  <label
+                    ><input type="radio" name="mode" value="repeat" checked /><span>반복 데이터</span></label
+                  ><label><input type="radio" name="mode" value="random" /><span>무작위 데이터</span></label>
+                </div>
+                <p class="field-help" id="content-help">
+                  본문·그림·영상은 유지하고, 반복 데이터로 지정한 용량을 맞춰요.
+                </p>
+              </fieldset>
+              <div class="filename-field">
+                <label for="filename">파일 이름 <span>선택</span></label>
+                <div class="filename-input">
+                  <input
+                    id="filename"
+                    type="text"
+                    placeholder="dummy-real-sea-turtle-10mb"
+                    maxlength="100"
+                    autocomplete="off"
+                    aria-describedby="filename-help"
+                  /><span id="extension">.jpg</span>
+                </div>
+                <p class="field-help" id="filename-help">비워두면 샘플과 용량에 맞춰 이름을 붙여요.</p>
+              </div>
             </div>
           </details>
-        </fieldset>
-        <details class="settings-disclosure advanced-settings">
-          <summary><span class="disclosure-title">파일 이름과 데이터 설정</span><span class="disclosure-hint">선택 사항</span></summary>
-          <div class="disclosure-body">
-        <fieldset><legend>용량을 채울 데이터</legend><div class="content-options"><label><input type="radio" name="mode" value="repeat" checked><span>반복 데이터</span></label><label><input type="radio" name="mode" value="random"><span>무작위 데이터</span></label></div><p class="field-help" id="content-help">본문·그림은 유지하고, 반복 데이터로 지정한 용량을 맞춰요.</p></fieldset>
-        <div class="filename-field"><label for="filename">파일 이름 <span>선택</span></label><div class="filename-input"><input id="filename" type="text" placeholder="dummy-coast-10mb" maxlength="100" autocomplete="off" aria-describedby="filename-help"><span id="extension">.jpg</span></div><p class="field-help" id="filename-help">비워두면 샘플과 용량에 맞춰 이름을 붙여요.</p></div>
+        </section>
+        <aside class="preview" aria-label="생성할 파일 미리보기">
+          <div class="preview-top">
+            <h2>출력 사양</h2>
+            <div class="preview-label">
+              <span class="status-dot" aria-hidden="true"></span
+              ><span id="preview-heading" role="status">샘플 준비 중</span>
+            </div>
           </div>
-        </details>
+          <details id="json">
+            <summary>spec.json</summary>
+            <div class="source">
+              <button type="button" id="copySpec" disabled>JSON 복사</button>
+              <pre id="code" tabindex="0" aria-label="출력 사양 JSON">샘플 준비 중</pre>
+            </div>
+          </details>
+          <div id="matrix" hidden></div>
+          <p id="bundle-info" hidden></p>
+
+          <dialog id="picker" aria-labelledby="picker-heading">
+            <div class="picker-head">
+              <h2 id="picker-heading">샘플 선택</h2>
+              <button type="button" id="close-picker">닫기</button>
+            </div>
+            <div class="sample-filters">
+              <label class="sr-only" for="sample-search">샘플 검색</label>
+              <input
+                class="sample-search"
+                id="sample-search"
+                type="search"
+                placeholder="이름이나 분류로 검색"
+                autocomplete="off"
+                aria-controls="sample-gallery"
+                aria-describedby="sample-count"
+              />
+              <label class="sr-only" for="sample-category">샘플 분류</label>
+              <select id="sample-category" aria-controls="sample-gallery" aria-describedby="sample-count">
+                <option value="">전체</option>
+              </select>
+            </div>
+            <p class="sample-count" id="sample-count" role="status"></p>
+            <div
+              class="theme-options"
+              id="sample-gallery"
+              tabindex="0"
+              role="group"
+              aria-label="샘플 목록"
+            ></div>
+
+            <p class="sample-empty" id="sample-empty" hidden>
+              찾는 샘플이 없어요. 다른 이름이나 분류로 검색해 주세요.
+            </p>
+          </dialog>
+          <div class="file-details">
+            <strong id="preview-name">dummy-real-sea-turtle-10mb.jpg</strong
+            ><span id="preview-bytes">10,000,000바이트</span>
+          </div>
+          <div class="action-area">
+            <button
+              class="download-button"
+              id="download"
+              type="submit"
+              form="settings"
+              aria-keyshortcuts="Control+Enter Meta+Enter"
+              disabled
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                ></path></svg
+              ><span id="download-label">파일 만들어 다운로드</span><kbd>Ctrl ↵</kbd></button
+            ><button id="share" type="button" title="설정 링크 복사" aria-label="설정 링크 복사">
+              <svg
+                aria-hidden="true"
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path
+                  d="M10 14a4.5 4.5 0 0 0 6.5 0l4-4a4.6 4.6 0 0 0-6.5-6.5L12 5.6M14 10a4.5 4.5 0 0 0-6.5 0l-4 4a4.6 4.6 0 0 0 6.5 6.5l2-2.1"
+                ></path></svg
+              ><span>설정 링크 복사</span></button
+            ><button class="cancel-button" id="cancel" type="button" hidden>생성 취소</button>
+            <p class="save-hint" id="save-hint"></p>
+          </div>
+          <input id="share-url" aria-label="복사할 설정 링크" readonly hidden />
+          <div class="progress-area" id="progress-area" hidden>
+            <label for="progress" id="progress-label">파일 생성 중</label
+            ><progress id="progress" max="100" value="0"></progress><span id="progress-value">0%</span>
+          </div>
+          <p class="result" id="result" role="status" aria-live="polite" hidden></p>
+          <a class="retry-link" id="retry" hidden>다운로드 다시 시작</a>
+        </aside>
       </form>
-      <aside class="preview" aria-label="생성할 파일 미리보기">
-        <div class="preview-top"><h2>만들 파일</h2><div class="preview-label"><span class="status-dot" aria-hidden="true"></span><span id="preview-heading" role="status">생성 준비 완료</span></div></div>
-        <div class="paper-wrap" id="paper-wrap" aria-hidden="true" hidden><div class="paper"><div class="paper-fold"></div><span class="paper-format" id="paper-format">JPG</span><div class="paper-size"><strong id="preview-size">10</strong><span id="preview-unit">MB</span></div><div class="paper-lines" id="paper-lines"><i></i><i></i><i></i></div></div><div class="paper-shadow"></div></div>
-        <p class="image-loading" id="image-loading" aria-hidden="true">이미지를 준비하고 있어요.</p>
-        <img class="photo-preview" id="sample-image" alt="AI로 제작한 바다 사진 샘플" width="640" height="400" hidden>
-        <video class="video-preview" id="sample-video" controls muted playsinline preload="none" src="assets/coast.mp4" aria-label="MP4 테스트 영상 미리보기" hidden></video>
-        <div class="file-details"><strong id="preview-name">dummy-coast-10mb.jpg</strong><span id="preview-bytes">10,000,000바이트</span></div>
-        <div class="action-area"><button class="download-button" id="download" type="submit" form="settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="download-label">파일 만들어 다운로드</span></button><button class="cancel-button" id="cancel" type="button" hidden>생성 취소</button><p class="save-hint" id="save-hint">무료 · 회원가입 없이 · 서버 업로드 없이</p></div>
-        <div class="progress-area" id="progress-area" hidden><label for="progress" id="progress-label">파일 생성 중</label><progress id="progress" max="100" value="0"></progress><span id="progress-value">0%</span></div>
-        <p class="result" id="result" role="status" aria-live="polite" hidden></p>
-        <a class="retry-link" id="retry" hidden>다운로드 다시 시작</a>
-      </aside>
-    </section>
-    <section class="guide" id="guide" aria-labelledby="guide-heading"><div class="guide-title"><h2 id="guide-heading">사용 안내</h2><p>내 브라우저에서 만들고,<br>내 기기에 저장해요.</p></div><div class="guide-items"><details><summary>용량은 정확한가요?</summary><p>표시한 바이트 수와 정확히 맞춰 만들어요. 이 도구는 십진 단위(1 KB = 1,000 B)를 사용해요. 운영체제가 1,024 기준으로 표시하면 숫자가 다르게 보일 수 있어요. 형식마다 필요한 최소 크기는 입력할 때 안내해 드려요.</p></details><details><summary>큰 파일도 만들 수 있나요?</summary><p>일반 다운로드는 최대 128 MB예요. 그보다 큰 파일은 대용량 저장 기능을 지원하는 브라우저에서 저장 위치를 선택해 최대 5 GB까지 만들 수 있어요. 기기의 여유 저장 공간을 먼저 확인해 주세요.</p><p id="support-note"></p></details><details><summary>실제로 열리는 파일인가요? AI가 필요한가요?</summary><p>사진 샘플은 AI로 미리 제작한 합성 이미지예요. PNG·JPG에는 선택한 크기의 사진이 들어 있어요. 기본은 640 × 400 픽셀이며, 가로 1280 × 800·정사각형 800 × 800·세로 800 × 1280도 고를 수 있어요. 비율이 다르면 사진 중앙을 기준으로 잘라요. 기본 패턴은 640 × 400 픽셀만 제공해요.</p><p>MP4에는 640 × 400 픽셀 사진을 천천히 확대하는 약 3초짜리 무음 클립이 들어 있어요. 실제 장면이나 인물이 움직이는 영상은 아니에요. 기본 패턴의 영상은 640 × 360 픽셀, 약 2초예요.</p><p>다운로드할 때 AI를 호출하지 않아요. 이미지 크기 변경은 브라우저에서 처리하고, 선택한 샘플에 형식에 맞는 부가 데이터를 추가해 지정한 용량을 맞춥니다. 사진 크기에 따라 필요한 최소 파일 용량이 달라질 수 있어요. PDF에는 한 페이지 테스트 문서가 들어 있고, TXT도 일반 텍스트로 열 수 있어요.</p><p>업로드 크기 제한·형식 허용·전송 테스트에 적합해요. 이미지·문서·영상을 다시 저장하거나 최적화하면 부가 데이터가 제거되어 용량이 줄 수 있어요. 문서 페이지 수, 큰 이미지의 처리 부하, 긴 영상의 인코딩 부하를 재현하는 용도와는 달라요.</p></details><details><summary>무작위 데이터는 언제 쓰나요?</summary><p>반복 데이터는 압축하기 쉬워요. 압축을 사용하는 전송이나 저장 테스트에는 무작위 데이터를 골라 보세요. 선택한 문서 본문·그림·영상은 유지하고 용량을 채우는 부분만 바꿔요. TXT의 무작위 모드는 영문·숫자·기호를 섞습니다.</p></details></div></section>
-  </main>
-  <footer><span>빈파일 <span class="footer-description">파일 크기만큼은 확실하게.</span></span><span>파일 내용과 이름을 서버로 보내지 않아요.</span></footer>
-  <noscript><p class="noscript">파일을 만들려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
-</body>
+      <section class="extra" id="text" hidden>
+        <h1>더미 문구 만들기</h1>
+        <div class="split">
+          <div>
+            <label
+              >언어<select id="language">
+                <option>한국어</option>
+                <option>English</option>
+              </select></label
+            >
+            <label
+              >단위<select id="measure">
+                <option>문장</option>
+                <option>문단</option>
+                <option>글자</option>
+              </select></label
+            >
+            <label>수량<input type="number" min="1" max="500" id="amount" value="5" required /></label>
+            <button id="shuffle">다른 문구 보기</button>
+          </div>
+          <div>
+            <label>생성한 문구<textarea id="prose" rows="7"></textarea></label>
+            <p id="length" role="status"></p>
+            <div class="actions">
+              <button id="copy">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M9 8h11v13H9zM5 16H4V3h11v1"></path></svg
+                >문구 복사</button
+              ><button id="txtSave">
+                <svg
+                  aria-hidden="true"
+                  width="18"
+                  height="18"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.7"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path></svg
+                >TXT 저장
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="extra" id="data" hidden aria-labelledby="data-title">
+        <div class="sheet-head">
+          <div>
+            <h1 id="data-title">테스트 데이터 만들기</h1>
+            <p>표에서 열 이름을 선택해 데이터 타입과 옵션을 바꾸세요.</p>
+          </div>
+          <div class="sheet-presets" role="group" aria-label="데이터 구성">
+            <button type="button" data-preset="users" aria-pressed="true">회원</button>
+            <button type="button" data-preset="orders" aria-pressed="false">주문/결제</button>
+            <button type="button" data-preset="products" aria-pressed="false">상품</button>
+            <button type="button" data-preset="logs" aria-pressed="false">API 로그</button>
+            <button type="button" data-preset="blank" aria-pressed="false">직접 구성</button>
+          </div>
+        </div>
+        <div class="sheet-workbench">
+          <div class="sheet-stage">
+            <div class="sheet-stage-bar">
+              <span class="sheet-stat" id="stat" role="status"></span>
+              <div class="sheet-stage-actions">
+                <button type="button" id="add-column">+ 열 추가</button>
+                <button type="button" id="new-seed">시드 재생성</button>
+              </div>
+            </div>
+            <div class="sheet-scroll" id="table" tabindex="0" role="region" aria-label="데이터 미리보기">
+              <table class="live-sheet" aria-label="첫 12행 미리보기">
+                <thead><tr></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+            <details class="sheet-raw" id="raw">
+              <summary>원본 미리보기</summary>
+              <pre tabindex="0"></pre>
+            </details>
+          </div>
+          <aside class="sheet-inspector" aria-label="데이터 설정">
+            <div class="insp-head">
+              <h2>열 속성</h2>
+              <span class="insp-badge" id="column-position"></span>
+            </div>
+            <div class="insp-field">
+              <label for="column-name">열 이름</label>
+              <input id="column-name" class="mono" type="text" maxlength="100" autocomplete="off" />
+            </div>
+            <div class="insp-field">
+              <label for="column-type">데이터 타입</label>
+              <select id="column-type"></select>
+            </div>
+            <div class="insp-field" id="column-options">
+              <label for="column-option">옵션 (범위·선택지·패턴)</label>
+              <input id="column-option" class="mono" type="text" maxlength="256" autocomplete="off"
+                aria-describedby="column-option-help" />
+              <p class="field-help" id="column-option-help" role="status"></p>
+            </div>
+            <div class="insp-field">
+              <label for="column-null">빈값(null) 비율 %</label>
+              <input id="column-null" type="number" min="0" max="100" step="any" required />
+            </div>
+            <div class="insp-row-controls">
+              <button type="button" id="column-up" aria-label="왼쪽으로 이동">←</button>
+              <button type="button" id="column-down" aria-label="오른쪽으로 이동">→</button>
+              <button type="button" id="column-delete" class="insp-del">열 삭제</button>
+            </div>
+            <div class="insp-divider"></div>
+            <div class="insp-head"><h2>데이터셋 설정</h2></div>
+            <div class="insp-grid-2">
+              <div class="insp-field">
+                <label for="rows">행 수</label>
+                <input type="number" id="rows" min="1" max="5000" value="100" required />
+              </div>
+              <div class="insp-field">
+                <label for="type">출력 형식</label>
+                <select id="type">
+                  <option>CSV</option>
+                  <option>JSON</option>
+                  <option>NDJSON</option>
+                  <option>TSV</option>
+                  <option>SQL</option>
+                </select>
+              </div>
+            </div>
+            <div class="insp-field" id="sql-table-field" hidden>
+              <label for="sql-table">SQL 테이블 이름</label>
+              <input id="sql-table" class="mono" type="text" maxlength="100" autocomplete="off" />
+            </div>
+            <label class="insp-check" id="csv-bom-field">
+              <input type="checkbox" id="csv-bom" checked />
+              <span>Excel용 UTF-8 BOM 포함</span>
+            </label>
+            <div class="insp-field">
+              <label for="seed">시드</label>
+              <input id="seed" class="mono" type="text" maxlength="100" value="42" autocomplete="off" />
+            </div>
+            <div class="insp-actions">
+              <button type="button" id="export">
+                <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                  stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"></path>
+                </svg>
+                <span>CSV 저장</span>
+              </button>
+              <button type="button" id="data-copy">전체 복사</button>
+              <p id="data-status" role="status"></p>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <section id="featured" aria-labelledby="popular">
+        <div class="bar">
+          <h2 id="popular">바로 다운로드</h2>
+          <button id="browse">모든 샘플 보기</button>
+        </div>
+        <div id="featured-files"></div>
+        <p id="quick-status" role="status"></p>
+      </section>
+      <section id="list" hidden>
+        <div class="bar">
+          <h1>샘플 라이브러리</h1>
+          <input
+            type="search"
+            id="library-search"
+            aria-label="샘플 검색"
+            placeholder="이름, 확장자, 분류 검색"
+          />
+        </div>
+        <div class="filters">
+          <div id="categories" role="group" aria-label="샘플 종류"></div>
+          <select aria-label="확장자" id="file-type"></select>
+        </div>
+        <div class="info"><span id="count" role="status"></span><span id="dlstate" role="status"></span></div>
+        <div id="files"></div>
+        <div class="pages">
+          <button id="prev">이전</button><span id="position"></span><button id="next">다음</button>
+        </div>
+      </section>
+    </main>
+    <aside class="ad-space" aria-label="광고 영역"><span>광고</span><span>광고 게재 준비 중</span></aside>
+    <footer><span>© SampleDeck</span><span>입력값과 생성 파일은 브라우저에서 처리합니다.</span></footer>
+    <dialog id="enlarged" aria-labelledby="photo-title">
+      <form class="bar" method="dialog"><h2 id="photo-title">미리보기</h2><button>닫기</button></form>
+      <img alt="" />
+    </dialog>
+    <dialog id="donate" aria-labelledby="s-title">
+      <h2 id="s-title">개발자 후원하기</h2>
+      <p id="support-description"></p>
+      <div id="providers"></div>
+      <form method="dialog"><button>닫기</button></form>
+    </dialog>
+    <dialog id="palette" aria-label="도구와 설정 검색">
+      <div class="finder">
+        <svg
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"></path></svg
+        ><input
+          type="search"
+          id="query"
+            role="combobox"
+            aria-controls="hits"
+            aria-expanded="true"
+            aria-autocomplete="list"
+          aria-label="도구 검색 또는 빠른 설정"
+          placeholder="50MB PDF, 경계값 10MB, 데이터 100행 JSON"
+        /><button id="close">닫기</button>
+      </div>
+      <p id="hits-status" role="status" aria-live="polite"></p>
+      <div id="hits" role="listbox" aria-label="검색 결과"></div>
+    </dialog>
+    <noscript><p class="noscript">파일을 만들려면 브라우저의 JavaScript를 켜 주세요.</p></noscript>
+  </body>
 </html>

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dummyfile-lab.crisp-orbit-4961.chatgpt.site/sitemap.xml
