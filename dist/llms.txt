@@ -3,7 +3,7 @@
 > 100% 브라우저 로컬에서 동작하는 더미 파일·문구·커스텀 테스트 데이터·샘플 라이브러리 도구입니다. 모든 입력값과 생성 파일은 서버로 전송되지 않습니다.
 
 ## 주요 기능
-- [더미 파일 생성기](https://sampledeck.pages.dev/): JPG, PNG, PDF, MP4, TXT, XLSX, DOCX, PPTX 8개 형식을 1 B~5 GB 정확한 바이트 크기로 생성 (단일, 경계값 ±1 B 3종 ZIP, 다중 업로드 묶음 ZIP 지원)
-- [테스트 데이터 스키마 빌더](https://sampledeck.pages.dev/?tab=data): 13종 데이터 타입(일련번호, UUID, 한국어/영문 이름, 이메일, 전화번호, 정수/소수 범위, 선택지, 날짜, ISO 날짜+시간, 불리언, 패턴), 빈값(null) 비율, 시드 재현, CSV(BOM 선택)·JSON·NDJSON·TSV·SQL INSERT 내보내기 (최대 5,000행)
-- [더미 문구 생성기](https://sampledeck.pages.dev/?tab=text): 한국어·영어 문장/문단/글자 수 단위 생성 및 복사·TXT 저장
-- [샘플 라이브러리](https://sampledeck.pages.dev/?tab=list): 실사 사진 24종·공개 미술 작품·오피스·오디오·벡터·데이터 등 22개 형식, 576개 즉시 다운로드 샘플
+- [더미 파일 생성기](https://sampledeck.me/): JPG, PNG, PDF, MP4, TXT, XLSX, DOCX, PPTX 8개 형식을 1 B~5 GB 정확한 바이트 크기로 생성 (단일, 경계값 ±1 B 3종 ZIP, 다중 업로드 묶음 ZIP 지원)
+- [테스트 데이터 스키마 빌더](https://sampledeck.me/?tab=data): 13종 데이터 타입(일련번호, UUID, 한국어/영문 이름, 이메일, 전화번호, 정수/소수 범위, 선택지, 날짜, ISO 날짜+시간, 불리언, 패턴), 빈값(null) 비율, 시드 재현, CSV(BOM 선택)·JSON·NDJSON·TSV·SQL INSERT 내보내기 (최대 5,000행)
+- [더미 문구 생성기](https://sampledeck.me/?tab=text): 한국어·영어 문장/문단/글자 수 단위 생성 및 복사·TXT 저장
+- [샘플 라이브러리](https://sampledeck.me/?tab=list): 실사 사진 24종·공개 미술 작품·오피스·오디오·벡터·데이터 등 22개 형식, 576개 즉시 다운로드 샘플

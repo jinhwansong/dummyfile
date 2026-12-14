@@ -1,6 +1,6 @@
 # SampleDeck (샘플덱) — Full Technical Overview
 
-URL: https://sampledeck.pages.dev/
+URL: https://sampledeck.me/
 Privacy: 100% client-side execution with strict CSP (`default-src 'self'; connect-src 'self'; form-action 'none'`). Zero server uploads.
 
 ## 1. Test File Generator (`/`)
