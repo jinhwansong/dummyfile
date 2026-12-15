@@ -1,20 +1,129 @@
-import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-5';
-import './app.mjs?v=sampledeck-5';
-import './generators.mjs?v=sampledeck-5';
-import './library.mjs?v=sampledeck-5';
-import './support.mjs?v=sampledeck-5';
-import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-5';
+import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-6';
+import './app.mjs?v=sampledeck-6';
+import './generators.mjs?v=sampledeck-6';
+import './library.mjs?v=sampledeck-6';
+import './support.mjs?v=sampledeck-6';
+import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-6';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement,
   form = $('#settings'),
   task = $('#task');
 const paths = {
-  moon: 'M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11Z',
-  sun: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1',
+  moon: 'M5 1h4v2H7v2H5v4h2v2h4v2H5v-1H3v-2H2V4h1V2h2V1z',
+  sun: 'M6 1h2v2H6V1zm0 10h2v2H6v-2zM1 6h2v2H1V6zm10 0h2v2h-2V6zM3 3h2v2H3V3zm6 6h2v2H9V9zm0-6h2v2H9V3zM3 9h2v2H3V9zm2-4h4v4H5V5z',
 };
 const icon = (name) =>
-  `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
+  `<svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor"><path d="${paths[name]}"/></svg>`;
+
+const DOT_FONT = {
+  0: ['01110','10001','10011','10101','11001','10001','01110'],
+  1: ['00100','01100','00100','00100','00100','00100','01110'],
+  2: ['01110','10001','00001','00110','01000','10000','11111'],
+  3: ['11110','00001','00001','01110','00001','00001','11110'],
+  4: ['00010','00110','01010','10010','11111','00010','00010'],
+  5: ['11111','10000','11110','00001','00001','10001','01110'],
+  6: ['01110','10000','11110','10001','10001','10001','01110'],
+  7: ['11111','00001','00010','00100','01000','01000','01000'],
+  8: ['01110','10001','10001','01110','10001','10001','01110'],
+  9: ['01110','10001','10001','01111','00001','00010','01100'],
+  B: ['11110','10001','10001','11110','10001','10001','11110'],
+  C: ['01110','10001','10000','10000','10000','10001','01110'],
+  F: ['11111','10000','10000','11110','10000','10000','10000'],
+  G: ['01110','10001','10000','10111','10001','10001','01110'],
+  H: ['10001','10001','10001','11111','10001','10001','10001'],
+  I: ['01110','00100','00100','00100','00100','00100','01110'],
+  K: ['10001','10010','10100','11000','10100','10010','10001'],
+  L: ['10000','10000','10000','10000','10000','10000','11111'],
+  M: ['10001','11011','10101','10101','10001','10001','10001'],
+  R: ['11110','10001','10001','11110','10100','10010','10001'],
+  W: ['10001','10001','10001','10101','10101','11011','10001'],
+  '.': ['00','00','00','00','00','11','11'],
+  ' ': ['000','000','000','000','000','000','000'],
+};
+
+let currentPage = 'file';
+let lastMatrixText = '';
+function renderDotMatrix(text) {
+  const host = $('#dot-matrix');
+  if (!host || text === lastMatrixText) return;
+  lastMatrixText = text;
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('shape-rendering', 'crispEdges');
+  let cursor = 0;
+  for (const ch of String(text).toUpperCase().slice(0, 9)) {
+    const glyph = DOT_FONT[ch] ?? DOT_FONT[' '];
+    const cols = glyph[0].length;
+    for (let r = 0; r < 7; r++) {
+      for (let c = 0; c < cols; c++) {
+        const rect = document.createElementNS(ns, 'rect');
+        rect.setAttribute('x', String((cursor + c) * 5));
+        rect.setAttribute('y', String(r * 5));
+        rect.setAttribute('width', '4');
+        rect.setAttribute('height', '4');
+        rect.setAttribute('fill', glyph[r][c] === '1' ? 'var(--dot-on)' : 'var(--dot-off)');
+        svg.append(rect);
+      }
+    }
+    cursor += cols + 1;
+  }
+  svg.setAttribute('viewBox', `0 0 ${Math.max(10, (cursor - 1) * 5)} 35`);
+  host.replaceChildren(svg);
+}
+
+function renderDotMeter(ratio) {
+  const host = $('#dot-meter');
+  if (!host) return;
+  const lit = Math.max(1, Math.min(32, Math.round(ratio * 32)));
+  const nodes = Array.from({ length: 32 }, (_, i) => {
+    const seg = document.createElement('i');
+    if (i < lit) seg.className = i >= 26 ? 'hi' : 'on';
+    return seg;
+  });
+  host.replaceChildren(...nodes);
+}
+
+function syncDotBanner() {
+  if (!$('#dot-banner')) return;
+  if (currentPage === 'file') {
+    const val = String($('#size')?.value || '10').trim();
+    const unit = $('#unit')?.value || 'MB';
+    const cleanNum = /^\d+(?:\.\d{1,2})?$/.test(val) ? val : '0';
+    renderDotMatrix(`${cleanNum} ${unit}`);
+    $('#dot-file').textContent = $('#preview-name')?.textContent || '';
+    $('#dot-state').textContent = $('#preview-heading')?.textContent || 'READY';
+    $('#dot-bytes').textContent = $('#preview-bytes')?.textContent || '';
+    let ratio = 0.55;
+    try {
+      const b = parseSize(val, unit);
+      ratio = Math.min(1, Math.log10(Math.max(10, b)) / 9.7);
+    } catch { ratio = 0.08; }
+    renderDotMeter(ratio);
+  } else if (currentPage === 'text') {
+    const chars = Array.from($('#prose')?.value || '').length;
+    renderDotMatrix(`${chars} CH`);
+    $('#dot-file').textContent = 'sample.txt';
+    $('#dot-state').textContent = t('더미 문구 · 로컬', 'TEXT · LOCAL');
+    $('#dot-bytes').textContent = $('#length')?.textContent || '';
+    renderDotMeter(Math.min(1, chars / 600));
+  } else if (currentPage === 'data') {
+    const r = Math.max(0, Math.min(5000, Number($('#rows')?.value) || 0));
+    const fmt = $('#type')?.value || 'CSV';
+    const tbl = ($('#sql-table')?.value || $('#sql-table')?.placeholder || 'users').trim();
+    renderDotMatrix(`${r} RW`);
+    $('#dot-file').textContent = `${tbl}.${fmt.toLowerCase()}`;
+    $('#dot-state').textContent = t('가상 데이터 · 안전', 'SYNTHETIC · SAFE');
+    $('#dot-bytes').textContent = $('#stat')?.textContent || '';
+    renderDotMeter(Math.min(1, r / 1000));
+  } else {
+    renderDotMatrix('576 FL');
+    $('#dot-file').textContent = t('샘플 라이브러리 · 22개 형식', 'Sample Library · 22 formats');
+    $('#dot-state').textContent = t('즉시 다운로드', 'READY · LOCAL');
+    $('#dot-bytes').textContent = $('#count')?.textContent || '576';
+    renderDotMeter(0.78);
+  }
+}
 
 const getPageNames = () => ({
   file: t('더미 파일', 'Dummy Files'),
@@ -25,12 +134,12 @@ const getPageNames = () => ({
 applyStaticLocale();
 function theme(tMode) {
   root.dataset.tone = tMode;
-  $('meta[name=theme-color]').content = tMode === 'dark' ? '#09090b' : '#fafafa';
+  $('meta[name=theme-color]').content = tMode === 'dark' ? '#0c0e11' : '#ecebe4';
   $('#tone').innerHTML = icon(tMode === 'dark' ? 'sun' : 'moon');
   $('#tone').setAttribute('aria-label', tMode === 'dark' ? t('라이트 모드', 'Light mode') : t('다크 모드', 'Dark mode'));
   $('#tone').setAttribute('aria-pressed', String(tMode === 'dark'));
 }
-let tone = 'light';
+let tone = 'dark';
 try {
   const saved = localStorage.getItem('sampledeck-theme');
   if (saved === 'dark' || saved === 'light') tone = saved;
@@ -110,6 +219,7 @@ function reflect() {
     $('#image-size').value === '640x400' && form.elements.theme.value !== 'basic';
   $('#support-note').hidden = $('#unit').value !== 'GB' && !/(?:대용량|large file|stream)/i.test($('#save-hint').textContent);
   refresh();
+  syncDotBanner();
 }
 $('#json').open = innerWidth > 760;
 
@@ -168,7 +278,12 @@ function refresh() {
 
 const observer = new MutationObserver(reflect);
 observer.observe($('#preview-name'), { childList: true });
+observer.observe($('#preview-bytes'), { childList: true });
 observer.observe($('#download'), { attributes: true, attributeFilter: ['disabled'] });
+const auxObserver = new MutationObserver(syncDotBanner);
+for (const el of [$('#length'), $('#stat'), $('#count')]) {
+  if (el) auxObserver.observe(el, { childList: true, characterData: true, subtree: true });
+}
 reflect();
 $('#copySpec').onclick = async () => {
   try {
@@ -203,12 +318,14 @@ document.addEventListener('keydown', (event) => {
 });
 
 function page(key, write = true) {
+  currentPage = key;
   for (const el of all('[data-page]'))
     el.setAttribute('aria-current', el.dataset.page === key ? 'page' : 'false');
   form.hidden = key !== 'file';
   $('#featured').hidden = form.hidden;
   for (const id of ['text', 'data', 'list']) $('#' + id).hidden = key !== id;
   if (form.hidden) $('#sample-video').pause();
+  syncDotBanner();
   if (write) {
     const url = new URL(location.href);
     if (key === 'file') url.searchParams.delete('tab');

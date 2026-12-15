@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ko" data-tone="light">
+<html lang="ko" data-tone="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -7,22 +7,22 @@
       name="description"
       content="업로드 테스트용 파일을 원하는 바이트 수로 만들고, 샘플 이미지·문서·영상·데이터를 내려받으세요. 한국어 더미 문구와 CSV, JSON 테스트 데이터도 브라우저에서 생성합니다."
     />
-    <meta name="theme-color" content="#fafafa" />
+    <meta name="theme-color" content="#0c0e11" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'none'; form-action 'none'"
     />
     <title>SampleDeck 샘플덱 — 더미 파일·문구·테스트 데이터 생성기</title>
 
-    <link rel="icon" href="favicon.ico?v=sampledeck-5" sizes="48x48" />
-    <link rel="icon" href="favicon.svg?v=sampledeck-5" type="image/svg+xml" />
-    <link rel="icon" href="favicon-48x48.png?v=sampledeck-5" type="image/png" sizes="48x48" />
-    <link rel="icon" href="icon-192.png?v=sampledeck-5" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=sampledeck-5" sizes="180x180" />
+    <link rel="icon" href="favicon.ico?v=sampledeck-6" sizes="48x48" />
+    <link rel="icon" href="favicon.svg?v=sampledeck-6" type="image/svg+xml" />
+    <link rel="icon" href="favicon-48x48.png?v=sampledeck-6" type="image/png" sizes="48x48" />
+    <link rel="icon" href="icon-192.png?v=sampledeck-6" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=sampledeck-6" sizes="180x180" />
 
     <link rel="preload" href="fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="style.css?v=sampledeck-5" />
-    <script type="module" src="workspace.mjs?v=sampledeck-5"></script>
+    <link rel="stylesheet" href="style.css?v=sampledeck-6" />
+    <script type="module" src="workspace.mjs?v=sampledeck-6"></script>
     <link rel="canonical" href="https://sampledeck.me/" />
     <meta name="naver-site-verification" content="cade1adeb265f52a5fe33a041ba5ead966cfae9f" />
     <meta property="og:type" content="website" />
@@ -61,136 +61,65 @@
       }
     </script>
   </head>
-  <body class="app-shell">
+  <body class="dot-shell">
     <a class="skip-link" href="#content">본문으로 이동</a>
+    <div class="deck-frame">
     <header class="site-header">
-      <a class="brand" href="./" aria-label="SampleDeck 홈"
-        ><img width="32" height="32" src="favicon.svg?v=sampledeck-5" alt="" />SampleDeck</a
-      >
+      <div class="title-bar">
+        <a class="brand" href="./" aria-label="SampleDeck 홈"
+          ><img width="20" height="20" src="favicon.svg?v=sampledeck-6" alt="" />SampleDeck</a
+        >
+        <div class="tools">
+          <button id="find" aria-label="도구 검색 및 빠른 설정" aria-haspopup="dialog" aria-controls="palette">
+            <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+              <path d="M3 1h5v2H3V1zM1 3h2v5H1V3zm7 0h2v5H8V3zM3 8h5v2H3V8zm6 1h2v2H9V9zm2 2h2v2h-2v-2z"/>
+            </svg><span>도구 검색</span><kbd>Ctrl K</kbd></button
+          ><button id="lang" type="button" aria-label="English" title="Switch to English">
+            <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+              <path d="M4 1h6v2H4V1zM2 3h2v2H2V3zm8 0h2v2h-2V3zM1 5h12v4H1V5zm2 1v2h2V6H3zm4 0v2h2V6H7zm4 0v2h1V6h-1zM2 9h2v2H2V9zm8 0h2v2h-2V9zM4 11h6v2H4v-2z"/>
+            </svg><span>EN</span></button
+          ><button id="tone" aria-label="라이트 모드">
+            <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+              <path d="M6 1h2v2H6V1zm0 10h2v2H6v-2zM1 6h2v2H1V6zm10 0h2v2h-2V6zM3 3h2v2H3V3zm6 6h2v2H9V9zm0-6h2v2H9V3zM3 9h2v2H3V9zm2-4h4v4H5V5z"/>
+            </svg>
+          </button>
+          <button id="support" aria-label="개발자 후원하기" aria-haspopup="dialog" hidden>
+            <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+              <path d="M2 3h3v1h1v1h2V4h1V3h3v4h-1v2H9v1H8v1H6v-1H5V9H3V7H2V3z"/>
+            </svg><span>개발자 후원하기</span>
+          </button>
+        </div>
+      </div>
       <nav aria-label="도구">
         <button data-page="file" aria-current="page">
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M5 2.5h9l5 5v14H5zM14 3v5h5M9 13h6m-6 4h4"></path></svg
-          >더미 파일</button
+          <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+            <path d="M2 1h7v3h3v9H2V1zm2 2v8h6V5H8V3H4z"/>
+          </svg>더미 파일</button
         ><button data-page="text" aria-current="false">
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M4 7V4h16v3M12 4v16m-4 0h8"></path></svg
-          >더미 문구</button
+          <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+            <path d="M2 2h10v2H8v8H6V4H2V2z"/>
+          </svg>더미 문구</button
         ><button data-page="data" aria-current="false">
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M3 4h18v16H3zM3 10h18M3 15h18M10 4v16"></path></svg
-          >테스트 데이터</button
+          <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+            <path d="M1 2h12v10H1V2zm2 2v2h3V4H3zm5 0v2h3V4H8zM3 8v2h3V8H3zm5 0v2h3V8H8z"/>
+          </svg>테스트 데이터</button
         ><button data-page="list" aria-current="false">
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"></path></svg
-          >샘플 목록
-        </button>
+          <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+            <path d="M1 2h4v4H1V2zm6 0h6v2H7V2zm0 4h4v2H7V6zM1 8h4v4H1V8zm6 2h6v2H7v-2z"/>
+          </svg>샘플 목록</button>
       </nav>
-      <div class="tools">
-        <button id="find" aria-label="도구 검색 및 빠른 설정" aria-haspopup="dialog" aria-controls="palette">
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM15 15l6 6"></path></svg
-          ><span>도구 검색</span><kbd>Ctrl K</kbd></button
-        ><button id="lang" type="button" aria-label="English" title="Switch to English">
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <circle cx="12" cy="12" r="9"></circle>
-            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a13 13 0 0 0 0 18M12 3a13 13 0 0 1 0 18"></path>
-          </svg>
-          <span>EN</span></button
-        ><button id="tone" aria-label="다크 모드">
-          <svg
-            aria-hidden="true"
-            width="18"
-            height="18"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.7"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path
-              d="M20.5 14A9 9 0 0 1 10 3a9 9 0 1 0 10.5 11Z"
-            ></path>
-          </svg>
-        </button>
-      </div>
-      <button id="support" aria-label="개발자 후원하기" aria-haspopup="dialog" hidden>
-        <svg
-          aria-hidden="true"
-          width="18"
-          height="18"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.7"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        >
-          <path d="M12 21 3.5 12a5.5 5.5 0 0 1 8.5-7 5.5 5.5 0 0 1 8.5 7Z"></path></svg
-        ><span>개발자 후원하기</span>
-      </button>
     </header>
+    <section class="dot-banner" id="dot-banner" aria-label="실시간 출력 요약">
+      <div class="dot-display" id="dot-matrix" aria-hidden="true"></div>
+      <div class="dot-mid">
+        <strong class="dot-file" id="dot-file">dummy-real-sea-turtle-10mb.jpg</strong>
+        <div class="dot-meter" id="dot-meter" aria-hidden="true"></div>
+      </div>
+      <div class="dot-meta">
+        <strong id="dot-state">READY · LOCAL</strong>
+        <span id="dot-bytes">10,000,000 B</span>
+      </div>
+    </section>
     <main id="content" tabindex="-1">
       <form class="workspace" id="settings" novalidate aria-label="더미파일 생성기">
         <div class="work-head">
@@ -230,91 +159,36 @@
             <div class="format-options">
               <label class="option"
                 ><input type="radio" name="format" value="pdf" /><span
-                  ><svg
-                    width="24"
-                    height="26"
-                    viewBox="0 0 24 26"
-                    aria-hidden="true"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                  >
-                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
-                    <path d="M8 14h8M8 18h5"></path></svg
+                  ><svg class="px" width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                    <path d="M2 1h7v3h3v9H2V1zm2 4h6v1H4V5zm0 2h6v1H4V7zm0 2h4v1H4V9z"/></svg
                   >PDF<span class="sr-only"> 테스트 문서</span></span
                 ></label
               >
               <label class="option"
                 ><input type="radio" name="format" value="png" /><span
-                  ><svg
-                    width="24"
-                    height="26"
-                    viewBox="0 0 24 26"
-                    aria-hidden="true"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                  >
-                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
-                    <path d="M6 19l5-6 3 3 2-2 3 4M15 10h.1"></path></svg
+                  ><svg class="px" width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                    <path d="M1 2h12v10H1V2zm2 2h3v3H3V4zm3 3h3v3H6V7zm3-3h2v3H9V4z"/></svg
                   >PNG<span class="sr-only"> 이미지 파일</span></span
                 ></label
               >
               <label class="option"
                 ><input type="radio" name="format" value="jpg" checked /><span
-                  ><svg
-                    width="24"
-                    height="26"
-                    viewBox="0 0 24 26"
-                    aria-hidden="true"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                  >
-                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
-                    <path d="M6 19l5-6 3 3 2-2 3 4M15 10h.1"></path></svg
+                  ><svg class="px" width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                    <path d="M1 2h12v10H1V2zm2 2v6h8V4H3zm1 4l2-2 2 2 2-1v2H4V8z"/></svg
                   >JPG<span class="sr-only"> 이미지 파일</span></span
                 ></label
               >
               <label class="option"
                 ><input type="radio" name="format" value="mp4" /><span
-                  ><svg
-                    width="24"
-                    height="26"
-                    viewBox="0 0 24 26"
-                    aria-hidden="true"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                  >
-                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
-                    <path d="M10 11v7l5-3.5z"></path></svg
+                  ><svg class="px" width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                    <path d="M1 2h12v10H1V2zm4 2v6l5-3-5-3z"/></svg
                   >MP4<span class="sr-only"> 짧은 영상</span></span
                 ></label
               >
               <label class="option"
                 ><input type="radio" name="format" value="txt" /><span
-                  ><svg
-                    width="24"
-                    height="26"
-                    viewBox="0 0 24 26"
-                    aria-hidden="true"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.5"
-                    stroke-linejoin="round"
-                    stroke-linecap="round"
-                  >
-                    <path d="M4 2h10l6 6v16H4zM14 2v6h6"></path>
-                    <path d="M8 12h8m-8 3h8m-8 3h5"></path></svg
+                  ><svg class="px" width="16" height="16" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                    <path d="M2 2h10v2H2V2zm0 4h10v2H2V6zm0 4h6v2H2v-2z"/></svg
                   >TXT<span class="sr-only"> 텍스트 파일</span></span
                 ></label
               >
@@ -547,31 +421,13 @@
               aria-keyshortcuts="Control+Enter Meta+Enter"
               disabled
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path
-                  d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"
-                  stroke="currentColor"
-                  stroke-width="1.8"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                ></path></svg
-              ><span id="download-label">파일 만들어 다운로드</span><kbd>Ctrl ↵</kbd></button
+              <svg class="px" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor" aria-hidden="true">
+                <path d="M6 1h2v6h2v1H9v1H8v1H6V9H5V8H4V7h2V1zM2 11h10v2H2v-2z"/>
+              </svg><span id="download-label">파일 만들어 다운로드</span><kbd>Ctrl ↵</kbd></button
             ><button id="share" type="button" title="설정 링크 복사" aria-label="설정 링크 복사">
-              <svg
-                aria-hidden="true"
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.7"
-                stroke-linecap="round"
-                stroke-linejoin="round"
-              >
-                <path
-                  d="M10 14a4.5 4.5 0 0 0 6.5 0l4-4a4.6 4.6 0 0 0-6.5-6.5L12 5.6M14 10a4.5 4.5 0 0 0-6.5 0l-4 4a4.6 4.6 0 0 0 6.5 6.5l2-2.1"
-                ></path></svg
-              ><span>설정 링크 복사</span></button
+              <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
+                <path d="M2 5h4v2H4v2h2v2H2V5zm6-2h4v6H8V7h2V5H8V3zM5 6h4v2H5V6z"/>
+              </svg><span>설정 링크 복사</span></button
             ><button class="cancel-button" id="cancel" type="button" hidden>생성 취소</button>
             <p class="save-hint" id="save-hint"></p>
           </div>
@@ -778,6 +634,7 @@
     </main>
     <aside class="ad-space" aria-label="광고 영역"><span>광고</span><span>광고 게재 준비 중</span></aside>
     <footer><span>© SampleDeck</span><span>입력값과 생성 파일은 브라우저에서 처리합니다.</span></footer>
+    </div>
     <dialog id="enlarged" aria-labelledby="photo-title">
       <form class="bar" method="dialog"><h2 id="photo-title">미리보기</h2><button>닫기</button></form>
       <img alt="" />
