@@ -234,7 +234,7 @@ const commands = [
       r.click();
     },
   ]),
-  ['개발자 후원하기', () => $('#support').click()],
+  ...(!$('#support').hidden ? [['개발자 후원하기', () => $('#support').click()]] : []),
   ['화면 모드 전환', () => $('#tone').click()],
 ];
 const dlg = $('#palette'),
