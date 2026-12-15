@@ -88,11 +88,11 @@ test('audio samples are two second PCM and generated test patterns have matching
 
 test('default build has no external scripts and verification adds only ownership metadata and ads.txt', () => {
   assert.doesNotMatch(html, /adsbygoogle|ca-pub-|<script[^>]*https:|사용 안내/);
-  assert.match(html, /script-src 'self';/);
+  assert.match(html, /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
   const result = prepare(html, publisher);
   assert.match(result.html, /name="google-adsense-account"/);
   assert.doesNotMatch(result.html, /adsbygoogle|광고 게재 준비 중/);
-  assert.match(result.html, /script-src 'self';/);
+  assert.match(result.html, /script-src 'self' https:\/\/static\.cloudflareinsights\.com;/);
   assert.equal(result.adsTxt, 'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n');
 });
 test('only display build emits one manual ad below the tools and rejects invalid identifiers', () => {

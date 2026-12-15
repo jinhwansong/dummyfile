@@ -210,7 +210,7 @@ test('SQL escapes identifiers and apostrophes and preserves numeric, boolean and
 
 test('table name sanitization keeps ASCII letters, digits and underscores and provides a fallback', () => {
   assert.equal(sanitizeTableName('  Logs_2026  '), 'Logs_2026');
-  assert.equal(sanitizeTableName(' sales."items"-2026 '), 'salesitems2026');
+  assert.equal(sanitizeTableName(' sales."items"-2026 '), 'sales.items2026');
   for (const name of [undefined, null, '', '  ', '한글-!']) {
     assert.equal(sanitizeTableName(name), 'sample_data');
   }
@@ -272,4 +272,17 @@ test('formatDownloadPayload respects optional bom flag for CSV and TSV', () => {
   assert.equal(withBom.content.startsWith('\uFEFF'), true);
   assert.equal(withoutBom.content.startsWith('\uFEFF'), false);
   assert.equal(withoutBom.ext, 'csv');
+});
+
+
+test('sanitizeTableName and SQL preserve schema-qualified table names like public.users', () => {
+  assert.equal(sanitizeTableName('public.users'), 'public.users');
+  assert.equal(
+    serializeDataset([{ id: 1 }], ['id'], 'SQL', 'public.users'),
+    'INSERT INTO public.users ("id") VALUES (1);',
+  );
+  assert.equal(
+    serializeDataset([{ id: 1 }], ['id'], 'SQL', 'MySchema.OrderItems'),
+    'INSERT INTO "MySchema"."OrderItems" ("id") VALUES (1);',
+  );
 });

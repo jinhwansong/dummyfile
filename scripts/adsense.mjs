@@ -24,11 +24,11 @@ export function prepare(html, publisher, slot) {
   const ads = 'https://*.googlesyndication.com https://*.doubleclick.net https://*.googleadservices.com';
   const policy = [
     "default-src 'self'",
-    "script-src 'self' " + ads,
+    "script-src 'self' https://static.cloudflareinsights.com " + ads,
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data: blob: " + ads + ' https://www.google.com',
     "media-src 'self' blob:",
-    "connect-src 'self' " + ads + ' https://www.google.com',
+    "connect-src 'self' https://cloudflareinsights.com " + ads + ' https://www.google.com',
     'frame-src ' + ads + ' https://*.google.com',
     "object-src 'none'",
     "base-uri 'none'",

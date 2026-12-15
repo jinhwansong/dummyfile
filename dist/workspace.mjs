@@ -21,6 +21,7 @@ function theme(t) {
   $('meta[name=theme-color]').content = t === 'dark' ? '#0a0b0e' : '#f6f7f9';
   $('#tone').innerHTML = icon(t === 'dark' ? 'sun' : 'moon');
   $('#tone').setAttribute('aria-label', t === 'dark' ? '라이트 모드' : '다크 모드');
+  $('#tone').setAttribute('aria-pressed', String(t === 'dark'));
 }
 let tone = 'light';
 try {

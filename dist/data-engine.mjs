@@ -26,7 +26,7 @@ export const DATA_PRESETS = {
   },
   orders: {
     label: '주문', table: 'orders', cols: [
-      column('order_id', 'seq', 'ORD-1001'), column('user_id', 'int'), column('amount', 'float', '1..500,2'),
+      column('order_id', 'seq', 'ORD-1001'), column('user_id', 'int', '1..100'), column('amount', 'float', '1..500,2'),
       column('status', 'enum', 'pending, paid, shipped, canceled'), column('ordered_at', 'date'),
     ],
   },
@@ -286,7 +286,12 @@ function delimitedText(records, names, separator, newline) {
 const sqlIdentifier = (name) => `"${name.replaceAll('"', '""')}"`;
 
 export function sanitizeTableName(name) {
-  return String(name ?? '').trim().replace(/[^a-zA-Z0-9_]/g, '') || 'sample_data';
+  const parts = String(name ?? '')
+    .trim()
+    .split('.')
+    .map((part) => part.replace(/[^a-zA-Z0-9_]/g, ''))
+    .filter(Boolean);
+  return parts.length ? parts.join('.') : 'sample_data';
 }
 
 function sqlValue(value) {
@@ -304,7 +309,10 @@ export function serializeDataset(records, names, format, tableName = 'sample_dat
     case 'ndjson': return records.map((row) => JSON.stringify(row)).join('\n');
     case 'sql': {
       const sanitizedName = sanitizeTableName(tableName);
-      const table = /^[a-z_][a-z0-9_]*$/.test(sanitizedName) ? sanitizedName : sqlIdentifier(sanitizedName);
+      const table = sanitizedName
+        .split('.')
+        .map((part) => (/^[a-z_][a-z0-9_]*$/.test(part) ? part : sqlIdentifier(part)))
+        .join('.');
       const columns = names.map(sqlIdentifier).join(', ');
       return records.map((row) => {
         if (!names.length) return `INSERT INTO ${table} DEFAULT VALUES;`;

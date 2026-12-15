@@ -2120,16 +2120,20 @@ kbd {
   color: var(--on);
 }
 
-/* Crisp Select Boxes & Clean Input Focus (No Outer Ring on Click) */
+/* Crisp Select Boxes & Clean Input Focus (No Ring on Mouse Click, Subtle Accessible Ring on Keyboard Tab) */
 input:not([type='radio'], [type='checkbox']):focus,
-input:not([type='radio'], [type='checkbox']):focus-visible,
 textarea:focus,
-textarea:focus-visible,
-select:focus,
-select:focus-visible {
+select:focus {
   outline: none !important;
   box-shadow: none;
   border-color: var(--accent);
+}
+input:not([type='radio'], [type='checkbox']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none !important;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 .split input[type='number'],
 .split select:not([hidden]) {
