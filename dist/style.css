@@ -20,30 +20,35 @@
 :root,
 [data-tone='light'] {
   color-scheme: light;
-  --paper: #f6f7f9;
+  --paper: #fafafa;
   --sheet: #ffffff;
-  --soft: #f1f3f6;
-  --ink: #0f172a;
-  --secondary: #475569;
-  --muted: #4e5d70;
-  --rule: #e2e8f0;
-  --control: #cbd5e1;
-  --accent: #2563eb;
-  --selected: #eff6ff;
-  --hover: #f1f5f9;
+  --soft: #f4f4f5;
+  --ink: #09090b;
+  --secondary: #52525b;
+  --muted: #71717a;
+  --rule: #e4e4e7;
+  --control: #d4d4d8;
+  --accent: #09090b;
+  --brand: #2563eb;
+  --cta: #09090b;
+  --cta-hover: #27272a;
+  --cta-on: #ffffff;
+  --selected: #f4f4f5;
+  --hover: #f4f4f5;
   --focus: #2563eb;
   --danger: #dc2626;
   --on: #ffffff;
-  --code: #f8fafc;
-  --key: #1e40af;
-  --str: #334155;
-  --num: #0f172a;
+  --code: #fafafa;
+  --key: #2563eb;
+  --str: #047857;
+  --num: #b45309;
   --sans: 'Geist', 'SUIT', -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: 'Geist Mono', 'SUIT', ui-monospace, monospace;
   --radius: 8px;
   --radius-lg: 14px;
-  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 12px 28px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.04);
+  --shadow-sm: 0 1px 2px rgba(9, 9, 11, 0.04);
+  --shadow-card: 0 1px 2px rgba(9, 9, 11, 0.03), 0 8px 24px -16px rgba(9, 9, 11, 0.12);
+  --shadow-md: 0 18px 42px -12px rgba(9, 9, 11, 0.16), 0 2px 6px rgba(9, 9, 11, 0.05);
   font: 400 14.5px/1.55 var(--sans);
   font-variant-numeric: tabular-nums;
   -webkit-font-smoothing: antialiased;
@@ -53,26 +58,31 @@
 }
 [data-tone='dark'] {
   color-scheme: dark;
-  --paper: #0a0b0e;
-  --sheet: #121419;
-  --soft: #181b22;
-  --ink: #f3f4f6;
-  --secondary: #cbd5e1;
-  --muted: #94a3b8;
-  --code: #0d0f13;
+  --paper: #09090b;
+  --sheet: #0f0f12;
+  --soft: #18181b;
+  --ink: #fafafa;
+  --secondary: #a1a1aa;
+  --muted: #71717a;
+  --code: #09090b;
   --rule: rgba(255, 255, 255, 0.09);
   --control: rgba(255, 255, 255, 0.16);
-  --accent: #3b82f6;
-  --on: #ffffff;
-  --selected: rgba(59, 130, 246, 0.15);
+  --accent: #fafafa;
+  --brand: #3b82f6;
+  --cta: #fafafa;
+  --cta-hover: #e4e4e7;
+  --cta-on: #09090b;
+  --on: #09090b;
+  --selected: rgba(255, 255, 255, 0.08);
   --hover: rgba(255, 255, 255, 0.05);
   --focus: #60a5fa;
   --danger: #f87171;
-  --key: #93c5fd;
-  --str: #cbd5e1;
-  --num: #e2e8f0;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  --key: #60a5fa;
+  --str: #34d399;
+  --num: #fbbf24;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.03);
+  --shadow-md: 0 20px 44px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(255, 255, 255, 0.08);
 }
 ::selection {
   color: var(--on);
@@ -2583,4 +2593,293 @@ table.live-sheet tr:last-child td {
 /* Hide inactive ad placeholder in default build until real ad slot is injected */
 .ad-space:not(:has(ins.adsbygoogle)) {
   display: none;
+}
+
+/* ==========================================================================
+   Vercel / Stripe Minimal Editorial Polish (Monochrome Ink + Hairline Craft)
+   ========================================================================== */
+body.app-shell {
+  background-color: var(--paper);
+  background-image: radial-gradient(rgba(9, 9, 11, 0.055) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+[data-tone='dark'] body.app-shell {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+}
+
+/* Editorial Typography */
+h1 {
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.work-head .local {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--secondary);
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 5px 11px;
+  box-shadow: var(--shadow-sm);
+}
+.work-head .local svg {
+  width: 14px;
+  height: 14px;
+  color: var(--muted);
+}
+
+/* Sidebar Hairline Polish */
+@media (min-width: 1024px) {
+  .site-header {
+    background: var(--sheet);
+    border-right: 1px solid var(--rule);
+  }
+  .site-header .brand {
+    font-weight: 650;
+    letter-spacing: -0.03em;
+  }
+  .site-header nav [aria-current='page'] {
+    background: var(--soft);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px var(--rule);
+  }
+  .site-header nav [aria-current='page'] svg {
+    color: var(--ink);
+  }
+}
+@media (max-width: 1023px) {
+  .site-header nav [aria-current='page'] {
+    background: var(--cta);
+    color: var(--cta-on);
+  }
+}
+
+/* Elevated Gallery Cards */
+.settings,
+.preview,
+.split,
+.sheet-stage,
+.sheet-inspector {
+  box-shadow: var(--shadow-card);
+}
+
+/* Crisp Segmented Mode Control */
+#modes {
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  padding: 3px;
+}
+#modes [aria-pressed='true'] {
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(9, 9, 11, 0.08), 0 0 0 1px rgba(9, 9, 11, 0.04);
+}
+[data-tone='dark'] #modes [aria-pressed='true'] {
+  background: #27272a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+/* Format Pills — Crisp Tactile Selection */
+.option > span {
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.option:hover > span {
+  border-color: var(--control);
+  color: var(--ink);
+}
+.option:has(:checked) > span {
+  border-color: var(--ink);
+  background: var(--soft);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.option:has(:checked) svg {
+  color: var(--ink);
+}
+
+/* Presets & Category Chips — Inverted Monochrome Ink Pill */
+.presets button,
+.sheet-presets button,
+#categories button {
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.presets button:hover:enabled:not([aria-pressed='true']),
+.sheet-presets button:hover:enabled:not([aria-pressed='true']),
+#categories button:hover:enabled:not([aria-pressed='true']) {
+  border-color: var(--control);
+  color: var(--ink);
+  background: var(--soft);
+}
+.presets button[aria-pressed='true'],
+.sheet-presets button[aria-pressed='true'],
+#categories [aria-pressed='true'] {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: var(--cta-on);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+
+/* Size Input Focus */
+.size-input:focus-within,
+.size-input:has(#size:focus-visible),
+.finder:focus-within,
+.finder:has(#query:focus-visible) {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 16%, transparent);
+}
+input:not([type='radio'], [type='checkbox']):focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 18%, transparent);
+}
+
+/* Live Status Dot & Output Spec Card */
+.preview-label {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--rule);
+  background: var(--soft);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--secondary);
+}
+.status-dot {
+  background: #10b981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.16);
+}
+#json {
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  background: var(--code);
+  overflow: hidden;
+}
+#copySpec {
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 550;
+}
+.change-photo,
+#browse {
+  color: var(--ink);
+  font-weight: 550;
+}
+.change-photo:hover,
+#browse:hover:enabled {
+  color: var(--brand);
+}
+
+/* Primary Obsidian Ink CTA Buttons */
+.download-button,
+.insp-actions #export {
+  background: var(--cta);
+  color: var(--cta-on);
+  border: 1px solid var(--cta);
+  box-shadow: 0 1px 2px rgba(9, 9, 11, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition: background-color 140ms ease, transform 100ms ease, box-shadow 140ms ease;
+}
+.download-button:hover:enabled,
+.insp-actions #export:hover:enabled {
+  filter: none;
+  background: var(--cta-hover);
+  border-color: var(--cta-hover);
+  color: var(--cta-on);
+  transform: translateY(-0.5px);
+  box-shadow: 0 4px 12px -2px rgba(9, 9, 11, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.download-button:active:enabled,
+.insp-actions #export:active:enabled {
+  transform: translateY(0.5px);
+}
+.download-button kbd {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--cta-on);
+}
+[data-tone='dark'] .download-button kbd {
+  background: rgba(9, 9, 11, 0.12);
+  border-color: rgba(9, 9, 11, 0.2);
+  color: var(--cta-on);
+}
+#share,
+.insp-actions #data-copy,
+#copy,
+#txtSave {
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+#share:hover:enabled,
+.insp-actions #data-copy:hover:enabled {
+  border-color: var(--control);
+  background: var(--soft);
+  color: var(--ink);
+}
+
+/* Live Sheet Monochrome Header Selection */
+table.live-sheet th.is-selected {
+  background: var(--sheet);
+  box-shadow: inset 0 -2px 0 var(--ink);
+}
+table.live-sheet th.is-selected .sheet-type-tag {
+  background: var(--cta);
+  border-color: var(--cta);
+  color: var(--cta-on);
+}
+table.live-sheet tbody tr:hover td:not(.rownum) {
+  background: var(--hover);
+}
+
+/* Sample Cards & Quick Downloads */
+#featured-files .item,
+#files .item {
+  background: var(--sheet);
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 140ms ease, box-shadow 140ms ease, transform 140ms ease;
+}
+#featured-files .item:hover,
+#files .item:hover {
+  border-color: var(--control);
+  box-shadow: var(--shadow-card);
+}
+#featured-files .item b,
+#files .item b {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  background: var(--soft);
+  border: 1px solid var(--rule);
+  color: var(--secondary);
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+
+/* Dialogs — Subtle Blur Backdrop */
+dialog {
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+}
+dialog::backdrop {
+  background: rgba(9, 9, 11, 0.42);
+  backdrop-filter: blur(5px);
+}
+#hits button.cmd-quick {
+  background: var(--cta);
+  color: var(--cta-on);
+  border-color: var(--cta);
+}
+
+/* Accent Color for Checkboxes/Radios */
+input[type='radio'],
+input[type='checkbox'] {
+  accent-color: var(--cta);
+}
+::selection {
+  color: #ffffff;
+  background: var(--brand);
 }

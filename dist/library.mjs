@@ -1,8 +1,8 @@
-import { catalog, createSample } from './catalog.mjs?v=sampledeck-4';
-import { save } from './save.mjs?v=sampledeck-4';
+import { catalog, createSample } from './catalog.mjs?v=sampledeck-5';
+import { save } from './save.mjs?v=sampledeck-5';
 import {
   catalogLabel, catalogSize, categoryLabel, formatNumber, isEnglish, onLocaleChange, t, translateError,
-} from './i18n.mjs?v=sampledeck-4';
+} from './i18n.mjs?v=sampledeck-5';
 
 const $ = (selector) => document.querySelector(selector);
 const categories = ['전체', '이미지', '실사 사진', '동영상', '문서', '데이터', '오디오'];

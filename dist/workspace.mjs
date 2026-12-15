@@ -1,9 +1,9 @@
-import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-4';
-import './app.mjs?v=sampledeck-4';
-import './generators.mjs?v=sampledeck-4';
-import './library.mjs?v=sampledeck-4';
-import './support.mjs?v=sampledeck-4';
-import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-4';
+import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-5';
+import './app.mjs?v=sampledeck-5';
+import './generators.mjs?v=sampledeck-5';
+import './library.mjs?v=sampledeck-5';
+import './support.mjs?v=sampledeck-5';
+import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-5';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement,
@@ -25,7 +25,7 @@ const getPageNames = () => ({
 applyStaticLocale();
 function theme(tMode) {
   root.dataset.tone = tMode;
-  $('meta[name=theme-color]').content = tMode === 'dark' ? '#0a0b0e' : '#f6f7f9';
+  $('meta[name=theme-color]').content = tMode === 'dark' ? '#09090b' : '#fafafa';
   $('#tone').innerHTML = icon(tMode === 'dark' ? 'sun' : 'moon');
   $('#tone').setAttribute('aria-label', tMode === 'dark' ? t('라이트 모드', 'Light mode') : t('다크 모드', 'Dark mode'));
   $('#tone').setAttribute('aria-pressed', String(tMode === 'dark'));
