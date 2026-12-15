@@ -1,5 +1,8 @@
-import { catalog, createSample } from './catalog.mjs?v=sampledeck-3';
-import { save } from './save.mjs?v=sampledeck-3';
+import { catalog, createSample } from './catalog.mjs?v=sampledeck-4';
+import { save } from './save.mjs?v=sampledeck-4';
+import {
+  catalogLabel, catalogSize, categoryLabel, formatNumber, isEnglish, onLocaleChange, t, translateError,
+} from './i18n.mjs?v=sampledeck-4';
 
 const $ = (selector) => document.querySelector(selector);
 const categories = ['전체', '이미지', '실사 사진', '동영상', '문서', '데이터', '오디오'];
@@ -39,26 +42,29 @@ function fileRow(row, status) {
     thumb.src = row.thumbnail;
   }
   const label = document.createElement('strong');
-  label.textContent = row.label;
+  label.textContent = catalogLabel(row);
   const name = document.createElement('span');
   name.textContent = row.filename;
   const ext = document.createElement('b');
   ext.textContent = row.format.toUpperCase();
   const size = document.createElement('span');
-  size.textContent = row.size;
+  size.textContent = catalogSize(row.size);
   const btn = document.createElement('button');
-  btn.setAttribute('aria-label', row.filename + ' 다운로드');
-  btn.title = row.filename + ' 다운로드';
+  const dlLabel = isEnglish() ? `Download ${row.filename}` : `${row.filename} 다운로드`;
+  btn.setAttribute('aria-label', dlLabel);
+  btn.title = dlLabel;
   btn.append($('#download svg').cloneNode(true));
   btn.onclick = async () => {
     btn.disabled = true;
-    status.textContent = row.filename + ' 생성 중';
+    status.textContent = isEnglish() ? `Generating ${row.filename}…` : `${row.filename} 생성 중`;
     try {
       const blob = await createSample(row);
       save(blob, row.filename);
-      status.textContent = row.filename + ' 다운로드를 시작했어요.';
+      status.textContent = isEnglish()
+        ? `Download started for ${row.filename}.`
+        : `${row.filename} 다운로드를 시작했어요.`;
     } catch (error) {
-      status.textContent = error.message;
+      status.textContent = translateError(error.message);
     } finally {
       btn.disabled = false;
     }
@@ -71,15 +77,26 @@ function byCategory(row) {
   return category === '전체' || row.category === category;
 }
 function resetType() {
-  type.replaceChildren(new Option('모든 형식', ''));
+  const prev = type.value;
+  type.replaceChildren(new Option(t('모든 형식', 'All formats'), ''));
   for (const format of [...new Set(catalog.filter(byCategory).map((row) => row.format))].sort()) {
     type.add(new Option(format.toUpperCase(), format));
   }
+  if ([...type.options].some((o) => o.value === prev)) type.value = prev;
 }
 function render() {
-  const words = search.value.toLowerCase().trim().split(/\s+/);
+  const words = search.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const items = ordered.filter((row) => {
-    const text = [row.label, row.category, row.tag, row.filename, row.size].join(' ').toLowerCase();
+    const text = [
+      row.label,
+      catalogLabel(row),
+      row.category,
+      categoryLabel(row.category),
+      row.tag,
+      row.filename,
+      row.size,
+      catalogSize(row.size),
+    ].join(' ').toLowerCase();
     return (
       byCategory(row) &&
       (!type.value || type.value === row.format) &&
@@ -92,8 +109,13 @@ function render() {
     ...items.slice(start, start + perPage).map((row) => fileRow(row, $('#dlstate'))),
   );
   $('#count').textContent = total
-    ? total + '개 중 ' + (start + 1) + '–' + Math.min(total, start + perPage) + '개'
-    : '조건에 맞는 샘플이 없습니다. 검색어나 필터를 바꿔 보세요.';
+    ? isEnglish()
+      ? `Showing ${start + 1}–${Math.min(total, start + perPage)} of ${formatNumber(total)}`
+      : `${formatNumber(total)}개 중 ${start + 1}–${Math.min(total, start + perPage)}개`
+    : t(
+        '조건에 맞는 샘플이 없습니다. 검색어나 필터를 바꿔 보세요.',
+        'No samples match your filters. Try another search or category.',
+      );
   $('#position').textContent = page + 1 + ' / ' + Math.ceil(total / perPage);
   $('.pages').hidden = total <= perPage;
   $('#prev').disabled = page === 0;
@@ -104,17 +126,26 @@ function reset() {
   $('#dlstate').textContent = '';
   render();
 }
-for (const name of categories) {
-  const btn = document.createElement('button');
-  btn.textContent = name;
-  btn.setAttribute('aria-pressed', name === category);
-  btn.onclick = () => {
-    category = name;
-    for (const item of $('#categories').children) item.setAttribute('aria-pressed', item === btn);
-    resetType();
-    reset();
-  };
-  $('#categories').append(btn);
+function renderCategories() {
+  $('#categories').replaceChildren();
+  for (const name of categories) {
+    const btn = document.createElement('button');
+    btn.textContent = categoryLabel(name);
+    btn.setAttribute('aria-pressed', name === category);
+    btn.onclick = () => {
+      category = name;
+      for (const item of $('#categories').children) item.setAttribute('aria-pressed', item === btn);
+      resetType();
+      reset();
+    };
+    $('#categories').append(btn);
+  }
+}
+function renderFeatured() {
+  $('#browse').textContent = isEnglish()
+    ? `Browse all ${catalog.length} ›`
+    : `전체 ${catalog.length}개 보기 ›`;
+  $('#featured-files').replaceChildren(...picks.map((row) => fileRow(row, $('#quick-status'))));
 }
 for (const [id, step] of [
   ['prev', -1],
@@ -127,7 +158,13 @@ for (const [id, step] of [
   };
 type.onchange = reset;
 search.oninput = reset;
-$('#browse').textContent = '전체 ' + catalog.length + '개 보기 ›';
-$('#featured-files').append(...picks.map((row) => fileRow(row, $('#quick-status'))));
+renderCategories();
+renderFeatured();
 resetType();
 render();
+onLocaleChange(() => {
+  renderCategories();
+  renderFeatured();
+  resetType();
+  render();
+});

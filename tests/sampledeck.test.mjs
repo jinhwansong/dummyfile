@@ -11,7 +11,10 @@ const publisher = 'ca-pub-1234567890123456';
 test('the stylesheet, icons and all imported browser modules share the entry version', () => {
   const version = html.match(/src="workspace\.mjs\?v=([^"]+)"/)?.[1];
   assert.ok(version);
-  for (const file of ['style.css', 'favicon.svg']) assert.ok(html.includes(file + '?v=' + version));
+  for (const file of ['style.css', 'favicon.svg', 'favicon.ico', 'favicon-48x48.png', 'icon-192.png', 'apple-touch-icon.png']) {
+    assert.ok(html.includes(file + '?v=' + version), 'missing versioned link for ' + file);
+    assert.ok(existsSync(new URL('../dist/' + file, import.meta.url)), 'missing asset ' + file);
+  }
   const visited = new Set();
   function check(file) {
     if (visited.has(file)) return;

@@ -23,9 +23,10 @@ test('UUIDs have the v4 version and RFC variant bits and vary across rows', () =
   assert.equal(new Set(ids).size, ids.length);
 });
 
-test('Korean names use Hangul and vary across rows', () => {
+test('Korean names use clearly synthetic Hangul dummy names and vary across rows', () => {
   const names = values('kr_name');
-  for (const name of names) assert.match(name, /^[가-힣]{3}$/);
+  for (const name of names) assert.match(name, /^[가-힣]{2,4}$/);
+  assert.ok(names.includes('홍길동') || names.includes('호랑이') || new Set(names).size > 5);
   assert.ok(new Set(names).size > 1);
 });
 
@@ -42,9 +43,9 @@ test('emails use the requested domain or example.com by default', () => {
   assert.equal(new Set(addresses).size, addresses.length);
 });
 
-test('Korean phone numbers use a custom prefix or 010 by default', () => {
-  for (const phone of values('phone')) assert.match(phone, /^010-\d{4}-\d{4}$/);
-  for (const phone of values('phone', '02')) assert.match(phone, /^02-\d{4}-\d{4}$/);
+test('Korean phone numbers use synthetic unassigned blocks with a custom prefix or 010 by default', () => {
+  for (const phone of values('phone')) assert.match(phone, /^010-(?:0000|1111)-(\d)\1{3}$/);
+  for (const phone of values('phone', '02')) assert.match(phone, /^02-(?:0000|1111)-(\d)\1{3}$/);
 });
 
 test('integers use inclusive bounds and default on invalid ranges', () => {

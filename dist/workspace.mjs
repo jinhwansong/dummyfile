@@ -1,8 +1,9 @@
-import './app.mjs?v=sampledeck-3';
-import './generators.mjs?v=sampledeck-3';
-import './library.mjs?v=sampledeck-3';
-import './support.mjs?v=sampledeck-3';
-import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-3';
+import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-4';
+import './app.mjs?v=sampledeck-4';
+import './generators.mjs?v=sampledeck-4';
+import './library.mjs?v=sampledeck-4';
+import './support.mjs?v=sampledeck-4';
+import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-4';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement,
@@ -15,13 +16,19 @@ const paths = {
 const icon = (name) =>
   `<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"/></svg>`;
 
-const names = { file: '더미 파일', text: '더미 문구', data: '테스트 데이터', list: '샘플 목록' };
-function theme(t) {
-  root.dataset.tone = t;
-  $('meta[name=theme-color]').content = t === 'dark' ? '#0a0b0e' : '#f6f7f9';
-  $('#tone').innerHTML = icon(t === 'dark' ? 'sun' : 'moon');
-  $('#tone').setAttribute('aria-label', t === 'dark' ? '라이트 모드' : '다크 모드');
-  $('#tone').setAttribute('aria-pressed', String(t === 'dark'));
+const getPageNames = () => ({
+  file: t('더미 파일', 'Dummy Files'),
+  text: t('더미 문구', 'Dummy Text'),
+  data: t('테스트 데이터', 'Test Data'),
+  list: t('샘플 목록', 'Sample Library'),
+});
+applyStaticLocale();
+function theme(tMode) {
+  root.dataset.tone = tMode;
+  $('meta[name=theme-color]').content = tMode === 'dark' ? '#0a0b0e' : '#f6f7f9';
+  $('#tone').innerHTML = icon(tMode === 'dark' ? 'sun' : 'moon');
+  $('#tone').setAttribute('aria-label', tMode === 'dark' ? t('라이트 모드', 'Light mode') : t('다크 모드', 'Dark mode'));
+  $('#tone').setAttribute('aria-pressed', String(tMode === 'dark'));
 }
 let tone = 'light';
 try {
@@ -35,6 +42,15 @@ $('#tone').onclick = () => {
     localStorage.setItem('sampledeck-theme', root.dataset.tone);
   } catch {}
 };
+if ($('#lang')) {
+  $('#lang').onclick = () => {
+    setLocale(isEnglish() ? 'ko' : 'en');
+  };
+}
+onLocaleChange(() => {
+  theme(root.dataset.tone || 'light');
+  reflect();
+});
 for (const btn of all('[data-mode]'))
   btn.onclick = () => {
     task.value = btn.dataset.mode;
@@ -78,7 +94,7 @@ function reflect() {
     manifest.textContent.includes(' / ');
   $('#matrix').hidden = !useMatrix;
   if (useMatrix) {
-    const labels = ['−1 B', '기준', '+1 B'];
+    const labels = ['−1 B', t('기준', 'Exact'), '+1 B'];
     const nodes = manifest.textContent.split(' / ').slice(0, 3).map((v, i) => {
       const box = document.createElement('div');
       const label = document.createElement('span');
@@ -92,7 +108,7 @@ function reflect() {
   }
   $('#image-size-help').hidden =
     $('#image-size').value === '640x400' && form.elements.theme.value !== 'basic';
-  $('#support-note').hidden = $('#unit').value !== 'GB' && !$('#save-hint').textContent.includes('대용량');
+  $('#support-note').hidden = $('#unit').value !== 'GB' && !/(?:대용량|large file|stream)/i.test($('#save-hint').textContent);
   refresh();
 }
 $('#json').open = innerWidth > 760;
@@ -157,13 +173,13 @@ reflect();
 $('#copySpec').onclick = async () => {
   try {
     await navigator.clipboard.writeText(raw);
-    $('#copySpec').textContent = '복사했어요';
+    $('#copySpec').textContent = t('복사했어요', 'Copied');
   } catch {
     getSelection().selectAllChildren($('#code'));
-    $('#copySpec').textContent = '선택 내용 복사';
+    $('#copySpec').textContent = t('선택 내용 복사', 'Copy selection');
   }
   clearTimeout(timer);
-  timer = setTimeout(() => ($('#copySpec').textContent = 'JSON 복사'), 1500);
+  timer = setTimeout(() => ($('#copySpec').textContent = t('JSON 복사', 'Copy JSON')), 1500);
 };
 document.addEventListener('keydown', (event) => {
   if (
@@ -203,12 +219,12 @@ function page(key, write = true) {
 }
 window.addEventListener('popstate', () => {
   const tab = new URLSearchParams(location.search).get('tab');
-  page(Object.hasOwn(names, tab) ? tab : 'file', false);
+  page(Object.hasOwn(getPageNames(), tab) ? tab : 'file', false);
 });
 for (const btn of all('[data-page]')) btn.onclick = () => page(btn.dataset.page);
 $('#browse').onclick = () => page('list');
 const firstTab = new URLSearchParams(location.search).get('tab');
-page(Object.hasOwn(names, firstTab) ? firstTab : 'file', false);
+page(Object.hasOwn(getPageNames(), firstTab) ? firstTab : 'file', false);
 new MutationObserver(() => {
   for (const el of all('[data-page],#find,#browse')) el.disabled = form.getAttribute('aria-busy') === 'true';
 }).observe(form, { attributes: true, attributeFilter: ['aria-busy'] });
@@ -216,8 +232,8 @@ if (navigator.platform.includes('Mac')) {
   $('#find kbd').textContent = '⌘ K';
   $('#download kbd').textContent = '⌘ ↵';
 }
-const commands = [
-  ...Object.entries(names).map(([key, v]) => [v + (key === 'data' ? ' · CSV, JSON' : ''), () => page(key)]),
+const getCommands = () => [
+  ...Object.entries(getPageNames()).map(([key, v]) => [v + (key === 'data' ? ' · CSV, JSON' : ''), () => page(key)]),
   ...all('[data-mode]').map((b) => [
     b.textContent,
     () => {
@@ -226,16 +242,19 @@ const commands = [
     },
   ]),
   ...all('.option input').map((r) => [
-    ({ xlsx: '엑셀 Excel · ', docx: '워드 Word · ', pptx: '파워포인트 PowerPoint · ' }[r.value] ?? '') +
-      r.value.toUpperCase() + ' 만들기',
+    isEnglish()
+      ? ({ xlsx: 'Excel · ', docx: 'Word · ', pptx: 'PowerPoint · ' }[r.value] ?? '') + 'Create ' + r.value.toUpperCase()
+      : ({ xlsx: '엑셀 Excel · ', docx: '워드 Word · ', pptx: '파워포인트 PowerPoint · ' }[r.value] ?? '') +
+          r.value.toUpperCase() + ' 만들기',
     () => {
       page('file');
       $('[data-mode=single]').click();
       r.click();
     },
   ]),
-  ...(!$('#support').hidden ? [['개발자 후원하기', () => $('#support').click()]] : []),
-  ['화면 모드 전환', () => $('#tone').click()],
+  ...(!$('#support').hidden ? [[t('개발자 후원하기', 'Support Developer'), () => $('#support').click()]] : []),
+  [t('화면 모드 전환', 'Toggle dark/light mode'), () => $('#tone').click()],
+  [t('English로 전환', 'Switch to Korean (한국어)'), () => $('#lang')?.click()],
 ];
 const dlg = $('#palette'),
   query = $('#query');
@@ -243,18 +262,21 @@ const dlg = $('#palette'),
 function quickCommand(input) {
   const text = input.trim().toLowerCase();
   const rows = text.match(/(\d+)\s*(?:행|rows?\b)/);
-  if (rows || text.includes('데이터')) {
-    const rest = text.replace(rows?.[0] ?? '', '').replace('데이터', '').trim();
+  if (rows || text.includes('데이터') || /\bdata\b/.test(text)) {
+    const rest = text.replace(rows?.[0] ?? '', '').replace(/데이터|\bdata\b/g, '').trim();
     const format = rest.toUpperCase() || $('#type').value;
     if ((!rows && !rest) || !Array.from($('#type').options).some((o) => o.value === format)) return;
     const count = rows ? Number(rows[1]) : $('#rows').valueAsNumber;
     if (!Number.isInteger(count) || count < 1 || count > 5000) return;
-    return ['즉시 적용: ' + count + '행 · ' + format, () => {
-      page('data');
-      $('#rows').value = count;
-      $('#type').value = format;
-      $('#rows').dispatchEvent(new Event('input', { bubbles: true }));
-    }];
+    return [
+      isEnglish() ? `Quick apply: ${count} rows · ${format}` : `즉시 적용: ${count}행 · ${format}`,
+      () => {
+        page('data');
+        $('#rows').value = count;
+        $('#type').value = format;
+        $('#rows').dispatchEvent(new Event('input', { bubbles: true }));
+      },
+    ];
   }
 
   const size = text.match(/(\d+(?:\.\d+)?)\s*(mib|[kmg]?b)\b/);
@@ -278,8 +300,8 @@ function quickCommand(input) {
       return;
     }
   }
-  const label = [isBoundary && '경계값', size && size[1] + ' ' + unit, format.toUpperCase(), resolution];
-  return ['즉시 적용: ' + label.filter(Boolean).join(' · '), () => {
+  const label = [isBoundary && t('경계값', 'Boundary'), size && size[1] + ' ' + unit, format.toUpperCase(), resolution];
+  return [t('즉시 적용: ', 'Quick apply: ') + label.filter(Boolean).join(' · '), () => {
     page('file');
     form.elements.format.value = format;
     if (size) {
@@ -297,7 +319,7 @@ function quickCommand(input) {
 
 function hits() {
   $('#hits').replaceChildren();
-  const matches = commands.filter(([s]) =>
+  const matches = getCommands().filter(([s]) =>
     s.toLowerCase().includes(query.value.trim().toLowerCase()),
   );
   const quick = quickCommand(query.value);
@@ -315,9 +337,16 @@ function hits() {
   }
   const count = $('#hits').children.length;
   const hitStatus = $('#hits-status');
-  if (hitStatus) hitStatus.textContent = count ? `결과 ${count}개` : '검색 결과가 없어요.';
+  if (hitStatus) {
+    hitStatus.textContent = count
+      ? (isEnglish() ? `${count} results` : `결과 ${count}개`)
+      : t('검색 결과가 없어요.', 'No results found.');
+  }
   if (!count)
-    $('#hits').textContent = '검색 결과가 없어요. 형식이나 도구 이름으로 찾아보세요.';
+    $('#hits').textContent = t(
+      '검색 결과가 없어요. 형식이나 도구 이름으로 찾아보세요.',
+      'No results found. Try a file format or tool name.',
+    );
 }
 $('#find').onclick = () => {
   if ($('dialog[open]') || form.getAttribute('aria-busy') === 'true') return;

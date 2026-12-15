@@ -45,8 +45,13 @@ export const DATA_PRESETS = {
   blank: { label: '빈 데이터', table: 'sample_data', cols: [] },
 };
 
-const koreanLastNames = ['김', '이', '박', '최', '정', '강', '조', '윤', '장', '임'];
-const koreanFirstNames = ['민준', '서연', '도윤', '지우', '하준', '수빈', '예은', '서준', '하윤', '지호'];
+const koreanDummyNames = [
+  '흥부', '까치', '김철수', '이영희', '심청이', '임꺽정', '전우치', '춘향이', '이몽룡', '홍길동',
+  '놀부', '아무개', '토끼', '거북이', '여우', '다람쥐', '고양이', '강아지', '곰돌이', '부엉이',
+  '너구리', '돌고래', '독수리', '코알라', '햄스터', '펭귄', '판다', '호랑이', '수달', '고래',
+];
+const dummyPhoneMid = ['0000', '1111'];
+const dummyPhoneLast = ['0000', '1111', '2222', '3333', '4444', '5555', '6666', '7777', '8888', '9999'];
 const englishFirstNames = ['Avery', 'Chris', 'Dana', 'Emma', 'Jamie', 'Jordan', 'Lee', 'Morgan', 'Noah', 'Taylor'];
 const englishLastNames = ['Brooks', 'Chen', 'Davis', 'Evans', 'Garcia', 'Jones', 'Kim', 'Patel', 'Reed', 'Wilson'];
 const millisecondsPerDay = 86_400_000;
@@ -211,13 +216,10 @@ function valueGenerator(type, opt, random) {
   switch (type.id) {
     case 'seq': return sequence(opt);
     case 'uuid': return () => uuid(random);
-    case 'kr_name': return () => pick(random, koreanLastNames) + pick(random, koreanFirstNames);
+    case 'kr_name': return () => pick(random, koreanDummyNames);
     case 'en_name': return () => `${pick(random, englishFirstNames)} ${pick(random, englishLastNames)}`;
     case 'email': return (index) => `${pick(random, englishFirstNames).toLowerCase()}.${pick(random, englishLastNames).toLowerCase()}${index + 1}@${opt}`;
-    case 'phone': return () => {
-      const group = () => String(randomInt(random, 0, 9999)).padStart(4, '0');
-      return `${opt}-${group()}-${group()}`;
-    };
+    case 'phone': return () => `${opt}-${pick(random, dummyPhoneMid)}-${pick(random, dummyPhoneLast)}`;
     case 'int': {
       const bounds = parseRange(opt, parseInteger);
       const [min, max] = bounds?.every(Number.isSafeInteger) ? bounds : parseRange(type.def, Number);

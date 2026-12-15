@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { IMAGE_SIZES, coverRect, renderImageSample } from '../dist/image-samples.mjs';
 import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from '../dist/core.mjs';
+import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from '../dist/i18n.mjs';
 
 test('only the four approved output sizes are offered', () => {
   assert.deepEqual(IMAGE_SIZES.map(({ value, width, height }) => [value, width, height]), [
@@ -89,6 +90,11 @@ function appFixture(render = async bytes => bytes) {
       this.children.push(...items);
       if (this === nodes.get('image-size') && !this.value) this.value = items[0].value;
     },
+    replaceChildren(...items) {
+      this.children = [...items];
+      if (this === nodes.get('image-size') && items[0]?.value && !this.value) this.value = items[0].value;
+    },
+    querySelector(sel) { return sel === 'span' ? this.children.at(-1) : null; },
     addEventListener() {}, querySelectorAll: () => [], pause() {},
     setAttribute(name, value) { this[name] = value; },
     getAttribute(name) { return this[name] ?? null; },
@@ -107,6 +113,7 @@ function appFixture(render = async bytes => bytes) {
     IMAGE_SIZES, renderImageSample: render,
     SAMPLES: [{ id: 'coast', label: '바다', category: '자연' }],
     parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE,
+    categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError,
     Uint8Array, Blob, Intl, AbortController, URLSearchParams, location: { hash: '' },
     document: { getElementById: id => nodes.get(id), createElement: node, querySelectorAll: () => [] },
     window: { addEventListener(name, callback) { events.set(name, callback); } },

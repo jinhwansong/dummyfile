@@ -1,9 +1,11 @@
-import { save } from './save.mjs?v=sampledeck-3';
-import * as engine from './data-engine.mjs?v=sampledeck-3';
+import { save } from './save.mjs?v=sampledeck-4';
+import * as engine from './data-engine.mjs?v=sampledeck-4';
+import { dataTypeLabel, formatNumber, isEnglish, onLocaleChange, t, translateError } from './i18n.mjs?v=sampledeck-4';
 const { DATA_TYPES, DATA_PRESETS, generateDataset, serializeDataset, formatDownloadPayload, validateColumnOption } = engine;
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
-const copyLabel = $('#copy').innerHTML;
+const copyIcon = $('#copy svg')?.outerHTML || '';
+const copyDefaultHtml = () => copyIcon + t('문구 복사', 'Copy text');
 const sentences = [
   [
     '아침 햇살이 창가에 길게 드리웠습니다.',
@@ -30,7 +32,7 @@ function prose() {
   if (!input.value || !input.checkValidity()) {
     $('#prose').value = '';
     measure();
-    $('#length').textContent = '1~500 사이의 정수를 입력하세요.';
+    $('#length').textContent = t('1~500 사이의 정수를 입력하세요.', 'Enter an integer between 1 and 500.');
     return;
   }
   const pool = sentences[$('#language').selectedIndex];
@@ -46,8 +48,11 @@ function prose() {
 }
 function measure() {
   const value = $('#prose').value;
-  $('#length').textContent =
-    Array.from(value).length + '자 (공백 포함) · ' + new Blob([value]).size.toLocaleString('ko-KR') + ' B';
+  const chars = Array.from(value).length;
+  const bytes = formatNumber(new Blob([value]).size);
+  $('#length').textContent = isEnglish()
+    ? `${formatNumber(chars)} chars (incl. spaces) · ${bytes} B`
+    : `${chars}자 (공백 포함) · ${bytes} B`;
   $('#copy').disabled = $('#txtSave').disabled = !value;
 }
 $('#text').oninput = (e) => (e.target.id === 'prose' ? measure() : prose());
@@ -59,13 +64,14 @@ $('#txtSave').onclick = () => save($('#prose').value, 'sample.txt');
 $('#copy').onclick = async () => {
   try {
     await navigator.clipboard.writeText($('#prose').value);
-    $('#copy').textContent = '복사했어요';
-    setTimeout(() => ($('#copy').innerHTML = copyLabel), 1500);
+    $('#copy').textContent = t('복사했어요', 'Copied');
+    setTimeout(() => ($('#copy').innerHTML = copyDefaultHtml()), 1500);
   } catch {
     $('#prose').select();
-    $('#length').textContent = '선택한 문구를 복사해 주세요.';
+    $('#length').textContent = t('선택한 문구를 복사해 주세요.', 'Please copy the selected text.');
   }
 };
+if (isEnglish()) $('#language').selectedIndex = 1;
 prose();
 
 const rows = $('#rows');
@@ -81,19 +87,25 @@ const optionInput = $('#column-option');
 const optionHelp = $('#column-option-help');
 const nullInput = $('#column-null');
 const types = new Map(DATA_TYPES.map((type) => [type.id, type]));
-const optionLabels = {
-  seq: '시작 번호 또는 접두사와 번호',
-  email: '이메일 도메인',
-  phone: '전화번호 앞자리',
-  int: '정수 범위 (최솟값..최댓값)',
-  float: '소수 범위 (최솟값..최댓값, 자릿수)',
-  enum: '선택지 (쉼표로 구분)',
-  date: '날짜 범위 (시작일..종료일)',
-  datetime: '날짜+시간 범위 (시작일..종료일)',
-  bool: 'true 비율 %',
-  pattern: '패턴 (# 숫자, A 대문자, a 소문자)',
-};
-for (const type of DATA_TYPES) typeInput.add(new Option(type.label, type.id));
+const optionLabels = () => ({
+  seq: t('시작 번호 또는 접두사와 번호', 'Start number or prefix + number'),
+  email: t('이메일 도메인', 'Email domain'),
+  phone: t('전화번호 앞자리', 'Phone prefix'),
+  int: t('정수 범위 (최솟값..최댓값)', 'Integer range (min..max)'),
+  float: t('소수 범위 (최솟값..최댓값, 자릿수)', 'Decimal range (min..max, decimals)'),
+  enum: t('선택지 (쉼표로 구분)', 'Choices (comma-separated)'),
+  date: t('날짜 범위 (시작일..종료일)', 'Date range (start..end)'),
+  datetime: t('날짜+시간 범위 (시작일..종료일)', 'Date + time range (start..end)'),
+  bool: t('true 비율 %', 'True percentage (%)'),
+  pattern: t('패턴 (# 숫자, A 대문자, a 소문자)', 'Pattern (# digit, A upper, a lower)'),
+});
+function syncTypeOptions() {
+  const prev = typeInput.value;
+  typeInput.replaceChildren();
+  for (const type of DATA_TYPES) typeInput.add(new Option(dataTypeLabel(type), type.id));
+  if (prev) typeInput.value = prev;
+}
+syncTypeOptions();
 
 let cols, presetKey, selected, lastSchema;
 function readSchema() {
@@ -180,24 +192,30 @@ function renderSheet({ records, names }) {
 function preview() {
   $('#sql-table-field').hidden = format.value !== 'SQL';
   $('#csv-bom-field').hidden = format.value !== 'CSV' && format.value !== 'TSV';
-  const warning = validateColumnOption?.(typeInput.value, optionInput.value);
-  const hint = optionInput.placeholder ? '예시 ' + optionInput.placeholder : '';
+  const rawWarning = validateColumnOption?.(typeInput.value, optionInput.value);
+  const warning = translateError(rawWarning);
+  const hint = optionInput.placeholder ? t('예시 ', 'e.g. ') + optionInput.placeholder : '';
   const help = warning || hint;
   if (optionHelp.textContent !== help) optionHelp.textContent = help;
   optionHelp.classList.toggle('is-warning', Boolean(warning));
   optionInput.setAttribute('aria-invalid', String(Boolean(warning)));
   const invalidCol = cols.find((col) => validateColumnOption?.(col.type, col.opt));
   const invalidMsg = invalidCol
-    ? `${invalidCol.name || '열'} 옵션 오류: ${validateColumnOption(invalidCol.type, invalidCol.opt)}`
+    ? isEnglish()
+      ? `${invalidCol.name || 'Column'} option error: ${translateError(validateColumnOption(invalidCol.type, invalidCol.opt))}`
+      : `${invalidCol.name || '열'} 옵션 오류: ${validateColumnOption(invalidCol.type, invalidCol.opt)}`
     : '';
-  const error = !rows.validity.valid ? '행 수는 1~5,000 사이의 정수로 입력하세요.'
-    : !nullInput.validity.valid ? '빈값 비율은 0~100 사이로 입력하세요.' : '';
+  const error = !rows.validity.valid
+    ? t('행 수는 1~5,000 사이의 정수로 입력하세요.', 'Enter row count between 1 and 5,000.')
+    : !nullInput.validity.valid
+      ? t('빈값 비율은 0~100 사이로 입력하세요.', 'Enter null rate between 0 and 100.')
+      : '';
   status.textContent = error || invalidMsg;
-  $('#export span').textContent = format.value + ' 저장';
+  $('#export span').textContent = isEnglish() ? 'Export ' + format.value : format.value + ' 저장';
   $('#export').disabled = $('#data-copy').disabled = Boolean(error || invalidMsg);
   $('#raw').hidden = Boolean(error || invalidMsg);
   if (error) {
-    $('#stat').textContent = '입력값을 확인하세요';
+    $('#stat').textContent = t('입력값을 확인하세요', 'Check your inputs');
     $('.live-sheet thead tr').replaceChildren();
     $('.live-sheet tbody').replaceChildren();
     $('#raw pre').textContent = '';
@@ -208,7 +226,7 @@ function preview() {
     const { names } = dataset(0);
     renderSheet({ records: [], names });
     nameInput.placeholder = names[selected];
-    $('#stat').textContent = '옵션 오류를 수정하면 미리보기가 갱신됩니다';
+    $('#stat').textContent = t('옵션 오류를 수정하면 미리보기가 갱신됩니다', 'Fix the option error to update preview');
     $('#raw pre').textContent = '';
     return;
   }
@@ -216,8 +234,12 @@ function preview() {
   renderSheet(result);
   const { total, records, names } = result;
   nameInput.placeholder = names[selected];
-  $('#stat').textContent = total.toLocaleString('ko-KR') + '행 × ' + names.length + '열 · 첫 ' + records.length + '행';
-  $('#raw summary').textContent = format.value + ' 원본 미리보기 · 첫 ' + Math.min(6, total) + '행';
+  $('#stat').textContent = isEnglish()
+    ? `${formatNumber(total)} rows × ${names.length} cols · first ${records.length} rows`
+    : `${formatNumber(total)}행 × ${names.length}열 · 첫 ${records.length}행`;
+  $('#raw summary').textContent = isEnglish()
+    ? `${format.value} raw preview · first ${Math.min(6, total)} rows`
+    : `${format.value} 원본 미리보기 · 첫 ${Math.min(6, total)}행`;
   $('#raw pre').textContent = serialize({ records: records.slice(0, 6), names });
 }
 
@@ -229,8 +251,8 @@ function selectColumn(index) {
   nameInput.value = col.name;
   typeInput.value = col.type;
   $('#column-options').hidden = !type.hasOpt;
-  $('#column-options label').textContent = optionLabels[col.type] ?? '옵션';
-  optionInput.placeholder = type.placeholder;
+  $('#column-options label').textContent = optionLabels()[col.type] ?? t('옵션', 'Options');
+  optionInput.placeholder = type.id === 'seq' ? t('1 또는 USR-1001', '1 or USR-1001') : type.placeholder;
   optionInput.value = col.opt;
   nullInput.value = col.nullRate;
   $('#column-up').disabled = index === 0;
@@ -252,7 +274,9 @@ function applyPreset(key, saved) {
   const preset = DATA_PRESETS[key];
   table.placeholder = preset.table;
   table.value = saved?.table ?? preset.table;
-  cols = saved?.cols ?? preset.cols.map((col) => ({ ...col }));
+  cols = saved?.cols ?? preset.cols.map((col) => (
+    isEnglish() && key === 'users' && col.type === 'kr_name' ? { ...col, type: 'en_name' } : { ...col }
+  ));
   if (saved) {
     rows.value = saved.rows;
     format.value = saved.format;
@@ -305,16 +329,21 @@ $('#data-copy').onclick = async () => {
   const text = serialize(dataset());
   try {
     await navigator.clipboard.writeText(text);
-    status.textContent = '전체 데이터를 복사했어요.';
+    status.textContent = t('전체 데이터를 복사했어요.', 'Copied full dataset to clipboard.');
   } catch {
     const fallback = document.createElement('textarea');
     fallback.readOnly = true;
     fallback.value = text;
-    fallback.setAttribute('aria-label', '전체 데이터');
-    status.textContent = '선택한 데이터를 직접 복사해 주세요.';
+    fallback.setAttribute('aria-label', t('전체 데이터', 'Full dataset'));
+    status.textContent = t('선택한 데이터를 직접 복사해 주세요.', 'Please copy the selected dataset.');
     status.append(fallback);
     fallback.select();
   }
 };
 const saved = readSchema();
 applyPreset(saved?.preset ?? 'users', saved);
+onLocaleChange(() => {
+  syncTypeOptions();
+  measure();
+  selectColumn(selected);
+});

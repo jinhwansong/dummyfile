@@ -1852,6 +1852,7 @@ legend,
   .site-header #find kbd {
     display: inline-flex;
   }
+  .site-header #lang,
   .site-header #tone,
   .site-header #support {
     width: 100%;
@@ -1915,6 +1916,15 @@ legend,
   .site-header #find kbd {
     display: none;
   }
+  .site-header #lang {
+    padding: 0 8px;
+    min-width: 44px;
+    white-space: nowrap;
+  }
+  .site-header #lang svg {
+    width: 16px;
+    height: 16px;
+  }
   main,
   footer,
   .ad-space {
@@ -1924,6 +1934,7 @@ legend,
 
 /* Header Buttons */
 #find,
+#lang,
 #support,
 #tone {
   border-radius: 8px;
