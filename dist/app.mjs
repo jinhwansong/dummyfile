@@ -1,8 +1,8 @@
-import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-8';
-import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-8';
-import { SAMPLES } from './samples.mjs?v=sampledeck-8';
-import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-8';
-import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-8';
+import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-9';
+import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-9';
+import { SAMPLES } from './samples.mjs?v=sampledeck-9';
+import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-9';
+import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-9';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');

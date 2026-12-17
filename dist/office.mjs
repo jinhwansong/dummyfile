@@ -1,5 +1,5 @@
 // Browser-side OOXML fixtures. Package entries use ZIP store, so the selected byte count is exact.
-import { archiveSize } from './zip.mjs?v=sampledeck-8';
+import { archiveSize } from './zip.mjs?v=sampledeck-9';
 const ns = 'http://schemas.openxmlformats.org/';
 const rel = ns + 'officeDocument/2006/relationships';
 const type = 'application/vnd.openxmlformats-officedocument.';
