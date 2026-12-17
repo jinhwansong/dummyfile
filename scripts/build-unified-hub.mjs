@@ -153,7 +153,7 @@ function renderGuideSection(copy) {
 function renderFooter(lang) {
   const isEn = lang === 'en';
   const p = isEn ? '/en' : '';
-  return `<footer><span>© SampleDeck · ${isEn ? '100% browser-local processing' : '100% 브라우저 로컬 처리'}</span><div class="footer-links"><a href="${p}/">${isEn ? 'All 13 Tools' : '전체 13종 도구'}</a><a href="${p}/privacy/">${isEn ? 'Privacy Policy' : '개인정보처리방침'}</a><a href="${p}/about/#support">${isEn ? 'About & Support' : '소개 · 후원하기'}</a><a href="https://github.com/jinhwansong/dummyfile" target="_blank" rel="noopener noreferrer">★ GitHub</a></div></footer>`;
+  return `<footer><span>© SampleDeck · ${isEn ? '100% Browser-Local' : '100% 브라우저 로컬'}</span><div class="footer-links"><a href="${p}/privacy/">${isEn ? 'Privacy' : '개인정보처리방침'}</a><a href="${p}/about/#support">${isEn ? 'About & Support' : '소개 · 후원'}</a><a href="/licenses.txt">${isEn ? 'Licenses' : '라이선스'}</a><a href="https://github.com/jinhwansong/dummyfile" target="_blank" rel="noopener noreferrer">★ GitHub</a></div></footer>`;
 }
 
 function buildSampleDeckPage(template, tool, lang) {

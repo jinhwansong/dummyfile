@@ -11,15 +11,15 @@
     />
     <title>Exact-Byte Dummy File Generator (1B–5GB · ±1B Boundary ZIP) | SampleDeck</title>
 
-    <link rel="icon" href="/favicon.ico?v=sampledeck-10" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg?v=sampledeck-10" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-48x48.png?v=sampledeck-10" type="image/png" sizes="48x48" />
-    <link rel="icon" href="/icon-192.png?v=sampledeck-10" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=sampledeck-10" sizes="180x180" />
+    <link rel="icon" href="/favicon.ico?v=sampledeck-11" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=sampledeck-11" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48x48.png?v=sampledeck-11" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png?v=sampledeck-11" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=sampledeck-11" sizes="180x180" />
 
     <link rel="preload" href="/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=sampledeck-10" />
-    <script type="module" src="/workspace.mjs?v=sampledeck-10"></script>
+    <link rel="stylesheet" href="/style.css?v=sampledeck-11" />
+    <script type="module" src="/workspace.mjs?v=sampledeck-11"></script>
     <link rel="canonical" href="https://sampledeck.me/en/tools/dummy-file/" />
     <link rel="alternate" hreflang="ko" href="https://sampledeck.me/tools/dummy-file/" />
     <link rel="alternate" hreflang="en" href="https://sampledeck.me/en/tools/dummy-file/" />
@@ -58,7 +58,7 @@
     <header class="site-header">
       <div class="title-bar">
         <a class="brand" href="/en/" aria-label="SampleDeck Home"
-          ><img width="20" height="20" src="/favicon.svg?v=sampledeck-10" alt="" />SampleDeck</a
+          ><img width="20" height="20" src="/favicon.svg?v=sampledeck-11" alt="" />SampleDeck</a
         >
         <div class="tools">
           <button id="find" aria-label="도구 검색 및 빠른 설정" aria-haspopup="dialog" aria-controls="palette">
@@ -630,7 +630,7 @@
       <p>When testing upload size limits (10 MB, 50 MB, 100 MB), random zero-filled blobs fail MIME and parser validation. SampleDeck writes structurally valid headers and internal chunks so every generated JPG, PNG, PDF, MP4, and Office file opens cleanly while matching your exact byte count.</p>
       <dl><div><dt>Why do 10 MB and 10 MiB differ?</dt><dd>Decimal 10 MB is 10,000,000 bytes whereas binary 10 MiB is 10,485,760 bytes — a 485,760-byte gap that frequently causes upload limit mismatches between frontend and backend checks.</dd></div><div><dt>What is the ±1 B boundary 3-file ZIP?</dt><dd>Given a limit N, SampleDeck bundles N-1 B (pass), N B (exact boundary), and N+1 B (reject) valid files into one ZIP so QA teams can verify off-by-one upload checks immediately.</dd></div><div><dt>Are any files uploaded to a server?</dt><dd>Never. Every file is synthesized locally inside your browser with zero network upload.</dd></div></dl>
     </section>
-    <footer><span>© SampleDeck · 100% browser-local processing</span><div class="footer-links"><a href="/en/">All 13 Tools</a><a href="/en/privacy/">Privacy Policy</a><a href="/en/about/#support">About & Support</a><a href="https://github.com/jinhwansong/dummyfile" target="_blank" rel="noopener noreferrer">★ GitHub</a></div></footer>
+    <footer><span>© SampleDeck · 100% Browser-Local</span><div class="footer-links"><a href="/en/privacy/">Privacy</a><a href="/en/about/#support">About & Support</a><a href="/licenses.txt">Licenses</a><a href="https://github.com/jinhwansong/dummyfile" target="_blank" rel="noopener noreferrer">★ GitHub</a></div></footer>
     </div>
     <dialog id="enlarged" aria-labelledby="photo-title">
       <form class="bar" method="dialog"><h2 id="photo-title">미리보기</h2><button>닫기</button></form>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nuri-static-686de5bb';
+const CACHE_NAME = 'nuri-static-26991ba2';
 const CACHE_PREFIX = 'nuri-static-';
 const CORE_URLS = [
   '/',
@@ -22,17 +22,17 @@ const ASSET_URLS = [
   "/nuri-assets/_commonjsHelpers-CqkleIqs.js",
   "/nuri-assets/archive-BqNx_FyI.js",
   "/nuri-assets/browser-Bkc5LjcN.js",
-  "/nuri-assets/browser-DyZQnETE.js",
+  "/nuri-assets/browser-CrwS1WvK.js",
   "/nuri-assets/browser-_UCOGylI.js",
   "/nuri-assets/documents-BcTKTeDr.js",
   "/nuri-assets/es-BwyUARoY.js",
   "/nuri-assets/es-DesrPCap.js",
-  "/nuri-assets/index-CFsLpvCU.css",
-  "/nuri-assets/index-DR8bzic4.js",
-  "/nuri-assets/jsQR-DxYjEHlK.js",
+  "/nuri-assets/index-BV_iNbY9.css",
+  "/nuri-assets/index-BborICzi.js",
+  "/nuri-assets/jsQR-nxKAKQAZ.js",
   "/nuri-assets/nuri-ui-tBwD_p6X.woff2",
   "/nuri-assets/pdf-AVAxhmeW.js",
-  "/nuri-assets/pdf-thumbs-bG55NhZv.js",
+  "/nuri-assets/pdf-thumbs-hi-3-Qz6.js",
   "/nuri-assets/pdf-worker-B9iW-Sun.js",
   "/nuri-assets/worker-DhbhqIC9.js"
 ];
