@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; background: #0c0e11; color: #e8eef2; font-family: "Segoe UI", system-ui, sans-serif; }
+  .frame {
+    width: 1120px; height: 550px; margin: 40px;
+    border: 2px solid #2a333c; background: #101419;
+    display: flex; flex-direction: column; justify-content: space-between;
+    padding: 44px 52px;
+    background-image: radial-gradient(#1f2933 1.2px, transparent 1.2px);
+    background-size: 16px 16px;
+  }
+  .top { display: flex; align-items: center; justify-content: space-between; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand-name { font-family: Consolas, monospace; font-size: 34px; font-weight: 800; letter-spacing: 0.04em; color: #f8fafc; }
+  .badge { border: 1px solid #22c55e; color: #4ade80; background: #0a1b12; font-family: Consolas, monospace; font-size: 18px; font-weight: 700; padding: 8px 16px; letter-spacing: 0.08em; }
+  .hero h1 { font-size: 56px; line-height: 1.15; font-weight: 800; color: #ffffff; margin-bottom: 18px; letter-spacing: -0.02em; }
+  .hero h1 span { color: #4ade80; }
+  .hero p { font-size: 24px; line-height: 1.5; color: #94a3b8; max-width: 920px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .pill { border: 1px solid #2a333c; background: #0c0e11; padding: 14px 16px; font-family: Consolas, monospace; }
+  .pill strong { display: block; color: #4ade80; font-size: 17px; margin-bottom: 4px; }
+  .pill span { color: #cbd5e1; font-size: 14px; }
+  .foot { display: flex; justify-content: space-between; font-family: Consolas, monospace; font-size: 18px; color: #64748b; border-top: 1px solid #232c34; padding-top: 18px; }
+  .foot b { color: #e2e8f0; }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <div class="top">
+      <div class="brand">
+        <svg width="48" height="48" viewBox="0 0 16 16" shape-rendering="crispEdges">
+          <rect width="16" height="16" fill="#0d1117" stroke="#22c55e" stroke-width="0.6"/>
+          <rect x="2" y="2" width="3" height="3" fill="#4ade80"/>
+          <rect x="6" y="2" width="3" height="3" fill="#4ade80"/>
+          <rect x="10" y="2" width="4" height="3" fill="#22c55e"/>
+          <rect x="2" y="6" width="3" height="3" fill="#4ade80"/>
+          <rect x="6" y="6" width="3" height="3" fill="#86efac"/>
+          <rect x="2" y="10" width="3" height="4" fill="#22c55e"/>
+          <rect x="6" y="10" width="3" height="4" fill="#4ade80"/>
+          <rect x="10" y="10" width="4" height="4" fill="#4ade80"/>
+        </svg>
+        <div class="brand-name">SAMPLEDECK.ME</div>
+      </div>
+      <div class="badge">100% LOCAL · 0% SERVER UPLOAD</div>
+    </div>
+    <div class="hero">
+      <h1>13 Free Local <span>File, Privacy &amp; QA</span> Tools</h1>
+      <p>Exact-byte dummy files (1B–5GB), ±1B boundary ZIPs, PDF merge/split, photo EXIF &amp; document metadata removal, Korean ZIP fix, and synthetic CSV/JSON data.</p>
+    </div>
+    <div class="grid">
+      <div class="pill"><strong>DUMMY FILES</strong><span>1 B–5 GB · ±1 B ZIP</span></div>
+      <div class="pill"><strong>PRIVACY CLEAN</strong><span>EXIF · HEIC · Docs</span></div>
+      <div class="pill"><strong>PDF &amp; ARCHIVE</strong><span>Merge · Split · ZIP</span></div>
+      <div class="pill"><strong>TEST DATA</strong><span>CSV · JSON · 576 Samples</span></div>
+    </div>
+    <div class="foot">
+      <span><b>sampledeck.me</b> · Korean &amp; English</span>
+      <span>OPEN SOURCE · BROWSER-LOCAL ENGINE</span>
+    </div>
+  </div>
+</body>
+</html>

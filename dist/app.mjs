@@ -1,8 +1,8 @@
-import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-6';
-import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-6';
-import { SAMPLES } from './samples.mjs?v=sampledeck-6';
-import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-6';
-import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-6';
+import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-7';
+import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-7';
+import { SAMPLES } from './samples.mjs?v=sampledeck-7';
+import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-7';
+import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-7';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');
@@ -25,7 +25,7 @@ const sampleThemes = [...SAMPLES, { id: 'basic', label: '기본', category: '테
 const sampleById = Object.fromEntries(sampleThemes.map(sample => [sample.id, sample]));
 const themeLabel = id => sampleById[id] ? sampleLabel(sampleById[id]) : id;
 const mediaFormats = ['png', 'jpg', 'mp4'];
-const mediaUrl = (theme, format) => `./assets/${theme === 'basic' ? 'sample' : theme}.${format}`;
+const mediaUrl = (theme, format) => `/assets/${theme === 'basic' ? 'sample' : theme}.${format}`;
 const currentTheme = () => form.elements.theme.value;
 const currentResolution = (format, theme) => ['png', 'jpg'].includes(format) && theme !== 'basic' ? $('image-size').value : '640x400';
 const sampleKey = (theme, format, resolution) => `${theme}.${format}.${resolution}`;

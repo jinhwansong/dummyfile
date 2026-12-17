@@ -1,9 +1,9 @@
-import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-6';
-import './app.mjs?v=sampledeck-6';
-import './generators.mjs?v=sampledeck-6';
-import './library.mjs?v=sampledeck-6';
-import './support.mjs?v=sampledeck-6';
-import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-6';
+import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-7';
+import './app.mjs?v=sampledeck-7';
+import './generators.mjs?v=sampledeck-7';
+import './library.mjs?v=sampledeck-7';
+import './support.mjs?v=sampledeck-7';
+import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-7';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement,
@@ -153,7 +153,16 @@ $('#tone').onclick = () => {
 };
 if ($('#lang')) {
   $('#lang').onclick = () => {
-    setLocale(isEnglish() ? 'ko' : 'en');
+    const nextLocale = isEnglish() ? 'ko' : 'en';
+    const altHref = root.dataset.altLangHref;
+    if (altHref) {
+      try {
+        localStorage.setItem('sampledeck-lang', nextLocale);
+      } catch {}
+      location.assign(altHref);
+      return;
+    }
+    setLocale(nextLocale);
   };
 }
 onLocaleChange(() => {
@@ -317,6 +326,27 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+const TAB_ROUTES = {
+  file: '/tools/dummy-file/',
+  text: '/tools/dummy-text/',
+  data: '/tools/test-data/',
+  list: '/tools/sample-files/',
+};
+const ROUTE_TO_TAB = {
+  '/tools/dummy-file/': 'file',
+  '/tools/dummy-text/': 'text',
+  '/tools/test-data/': 'data',
+  '/tools/sample-files/': 'list',
+};
+function tabFromLocation() {
+  const fromQuery = new URLSearchParams(location.search).get('tab');
+  if (fromQuery && Object.hasOwn(getPageNames(), fromQuery)) return fromQuery;
+  const cleanPath = location.pathname.replace(/^\/en(?=\/)/, '').replace(/\/?index\.html$/, '/').replace(/\/?$/, '/');
+  if (ROUTE_TO_TAB[cleanPath]) return ROUTE_TO_TAB[cleanPath];
+  const fromAttr = root.dataset.defaultTab;
+  if (fromAttr && Object.hasOwn(getPageNames(), fromAttr)) return fromAttr;
+  return 'file';
+}
 function page(key, write = true) {
   currentPage = key;
   for (const el of all('[data-page]'))
@@ -328,20 +358,28 @@ function page(key, write = true) {
   syncDotBanner();
   if (write) {
     const url = new URL(location.href);
-    if (key === 'file') url.searchParams.delete('tab');
-    else url.searchParams.set('tab', key);
+    const onToolRoute = /^(\/en)?\/tools\/(dummy-file|dummy-text|test-data|sample-files)\b/.test(url.pathname);
+    if (onToolRoute && TAB_ROUTES[key]) {
+      const prefix = url.pathname.startsWith('/en/') ? '/en' : '';
+      url.pathname = prefix + TAB_ROUTES[key];
+      url.searchParams.delete('tab');
+      const altPrefix = prefix ? '' : '/en';
+      root.dataset.altLangHref = altPrefix + TAB_ROUTES[key];
+    } else if (key === 'file') {
+      url.searchParams.delete('tab');
+    } else {
+      url.searchParams.set('tab', key);
+    }
     if (url.href !== location.href) history.pushState({ tab: key }, '', url);
   }
   scrollTo(0, 0);
 }
 window.addEventListener('popstate', () => {
-  const tab = new URLSearchParams(location.search).get('tab');
-  page(Object.hasOwn(getPageNames(), tab) ? tab : 'file', false);
+  page(tabFromLocation(), false);
 });
 for (const btn of all('[data-page]')) btn.onclick = () => page(btn.dataset.page);
 $('#browse').onclick = () => page('list');
-const firstTab = new URLSearchParams(location.search).get('tab');
-page(Object.hasOwn(getPageNames(), firstTab) ? firstTab : 'file', false);
+page(tabFromLocation(), false);
 new MutationObserver(() => {
   for (const el of all('[data-page],#find,#browse')) el.disabled = form.getAttribute('aria-busy') === 'true';
 }).observe(form, { attributes: true, attributeFilter: ['aria-busy'] });

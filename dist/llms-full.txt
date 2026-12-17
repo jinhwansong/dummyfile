@@ -1,26 +1,85 @@
-# SampleDeck (샘플덱) — Full Technical Overview
+# SampleDeck (https://sampledeck.me/) — 13 Free Local File, Privacy & QA Web Tools
 
-URL: https://sampledeck.me/
-Privacy: 100% client-side execution with strict CSP (`default-src 'self'; connect-src 'self'; form-action 'none'`). Zero server uploads.
+> 100% browser-local execution with zero server file uploads. Combines SampleDeck exact-byte dummy files & synthetic test data generators with NuriTools local privacy, PDF, EXIF, and archive utilities.
 
-## 1. Test File Generator (`/`)
-- Supported exact-byte formats: `JPG`, `PNG`, `PDF`, `MP4`, `TXT`, `XLSX`, `DOCX`, `PPTX`.
-- Size units: `B`, `KB`, `MB`, `MiB`, `GB` (exact `BigInt` calculation, 1 B up to 5 GB with File System Access streaming for large files).
-- Generation modes:
-  - Single file (`single`)
-  - Boundary triplet ZIP (`boundary`: `-1 B`, exact limit, `+1 B`)
-  - Multi-file batch ZIP (`batch`: per-format counts, shared or Korean+space filenames)
-- Image samples: 24 real photographs + 24 public art works + basic test patterns; resolutions `640x400`, `1280x800`, `800x800`, `800x1280`.
-- Quick command palette (`Ctrl+K` / `⌘K`): supports natural queries such as `50MB PDF`, `경계값 10MB`, `800x800 PNG 2MB`, `데이터 100행 JSON`.
+## Dev & QA Generators (SampleDeck)
+### Exact-Byte Dummy File Generator / 바이트 정밀 더미 파일 생성기
+- KO: https://sampledeck.me/tools/dummy-file/
+- EN: https://sampledeck.me/en/tools/dummy-file/
+- Summary: Generate valid JPG, PNG, PDF, MP4, TXT, XLSX, DOCX, and PPTX files from 1 B to 5 GB plus ±1 B boundary ZIPs locally.
 
-## 2. Custom Test Data Live Sheet (`/?tab=data`)
-- 5 presets: `users`, `orders`, `products`, `logs`, `blank`.
-- 13 column types: `seq`, `uuid`, `kr_name`, `en_name`, `email`, `phone`, `int`, `float`, `enum`, `date`, `datetime` (ISO-8601 UTC), `bool`, `pattern` (`#` digit, `A` upper, `a` lower).
-- Per-column `nullRate` (0–100%), deterministic `mulberry32` seed, 1–5,000 rows, custom SQL table name, optional Excel UTF-8 BOM toggle, and automatic `localStorage` schema persistence.
-- Export formats: `CSV`, `JSON`, `NDJSON`, `TSV`, `SQL INSERT`.
+### Korean & English Dummy Text Generator / 한국어·영어 더미 문구 생성기
+- KO: https://sampledeck.me/tools/dummy-text/
+- EN: https://sampledeck.me/en/tools/dummy-text/
+- Summary: Generate natural Korean or English placeholder paragraphs, sentences, and character-counted text locally.
 
-## 3. Dummy Prose Generator (`/?tab=text`)
-- Korean and English text by sentence, paragraph, or exact character count (1–500) with byte/character counter, clipboard copy, and TXT download.
+### Synthetic Test Data Generator / 합성 테스트 데이터 생성기
+- KO: https://sampledeck.me/tools/test-data/
+- EN: https://sampledeck.me/en/tools/test-data/
+- Summary: Build seedable synthetic tables up to 5,000 rows with safe fictional names and export CSV, JSON, NDJSON, TSV, or SQL.
 
-## 4. Sample Library (`/?tab=list`)
-- 22 file formats and 576 ready-to-download samples including real photos, public art, Office documents, PCM WAV audio, SVG vectors, and structured data fixtures.
+### 576 Sample Files Library / 576 샘플 파일 라이브러리
+- KO: https://sampledeck.me/tools/sample-files/
+- EN: https://sampledeck.me/en/tools/sample-files/
+- Summary: Download 576 ready-made samples across 22 formats including real photos, artworks, Office files, audio, and QA fixtures.
+
+## Privacy, PDF & File Utilities (NuriTools)
+### Remove Photo EXIF Metadata & Convert HEIC / 사진 정보 지우기
+- KO: https://sampledeck.me/tools/meta-cleaner/
+- EN: https://sampledeck.me/en/tools/meta-cleaner/
+- Summary: Inspect and strip GPS location, camera EXIF metadata, and convert iPhone HEIC photos to clean JPG copies locally with zero server upload.
+- License: MIT AND LGPL-3.0
+
+### Remove Document Metadata (PDF, DOCX, XLSX, PPTX, HWPX) / 문서 정보 지우기
+- KO: https://sampledeck.me/tools/document-cleaner/
+- EN: https://sampledeck.me/en/tools/document-cleaner/
+- Summary: Inspect and clear author, company, and app properties from Office, PDF, and HWPX documents locally in your browser.
+- License: MIT
+
+### Merge, Split & Rotate PDFs Locally / PDF 합치기·나누기
+- KO: https://sampledeck.me/tools/safe-pdf/
+- EN: https://sampledeck.me/en/tools/safe-pdf/
+- Summary: Merge multiple PDFs, reorder or delete pages, rotate 90 degrees, and split selected pages into a ZIP locally with zero upload.
+- License: MIT AND Apache-2.0
+
+### WCAG Color Contrast Checker / 색상 명암비 검사
+- KO: https://sampledeck.me/tools/color-access-guard/
+- EN: https://sampledeck.me/en/tools/color-access-guard/
+- Summary: Check HEX, RGB, and HSL text-to-background contrast ratios against WCAG AA and AAA with instant hue-preserving AA suggestions.
+- License: MIT
+
+### FaceShield Local Photo Blur & Mosaic / 초상권 안심 모자이크
+- KO: https://sampledeck.me/tools/faceshield-local/
+- EN: https://sampledeck.me/en/tools/faceshield-local/
+- Summary: Blur or mosaic faces and sensitive regions in group photos locally in your browser and toggle consenting people individually.
+- License: MIT
+
+### Offline QR Code Generator & Phishing Link Inspector / 안심 QR·링크 검사기
+- KO: https://sampledeck.me/tools/safe-qr-linkcheck/
+- EN: https://sampledeck.me/en/tools/safe-qr-linkcheck/
+- Summary: Inspect suspicious URLs and QR images offline for Punycode spoofing or dangerous downloads, and generate permanent SVG/PNG QR codes.
+- License: MIT AND Apache-2.0
+
+### CleanArchive ZIP Tool (Korean NFD/CP949 Repair) / 한글 안심 압축기
+- KO: https://sampledeck.me/tools/clean-archive/
+- EN: https://sampledeck.me/en/tools/clean-archive/
+- Summary: Fix broken Korean ZIP filenames (macOS NFD / Windows CP949), detect disguised executables, and create clean UTF-8 ZIP archives locally.
+- License: MIT
+
+### Local Duplicate File & Similar Photo Finder / 중복 사진·파일 정리기
+- KO: https://sampledeck.me/tools/cleanspace-finder/
+- EN: https://sampledeck.me/en/tools/cleanspace-finder/
+- Summary: Find exact duplicate files via SHA-256 and burst-similar photos via perceptual dHash locally and export cleanup checklists.
+- License: MIT
+
+### EasyRead Large Print & Local Voice Reader / 큰글씨·낭독 도우미
+- KO: https://sampledeck.me/tools/easyread-companion/
+- EN: https://sampledeck.me/en/tools/easyread-companion/
+- Summary: Read long articles or local TXT/MD/HTML files in clutter-free large print with a focus ruler and local OS speech synthesis.
+- License: MIT
+
+## Policies & Documentation
+- Privacy Policy: https://sampledeck.me/privacy/ | https://sampledeck.me/en/privacy/
+- User Guide: https://sampledeck.me/guide/ | https://sampledeck.me/en/guide/
+- About & Support: https://sampledeck.me/about/ | https://sampledeck.me/en/about/
+- Open-Source Licenses: https://sampledeck.me/licenses.txt

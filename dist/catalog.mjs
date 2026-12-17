@@ -1,5 +1,5 @@
-import { SAMPLES } from './samples.mjs?v=sampledeck-6';
-import { generate, OFFICE } from './core.mjs?v=sampledeck-6';
+import { SAMPLES } from './samples.mjs?v=sampledeck-7';
+import { generate, OFFICE } from './core.mjs?v=sampledeck-7';
 
 const generated = (format, label, mb, id = '', category = '문서', tag = '') => ({
   format,
@@ -9,7 +9,7 @@ const generated = (format, label, mb, id = '', category = '문서', tag = '') =>
   mb,
   id,
   filename: 'dummy' + (id ? '-' + id : '') + '-' + mb + 'mb.' + format,
-  thumbnail: id ? 'assets/' + (id === 'sample' ? 'sample.jpg' : id + '.thumb.jpg') : null,
+  thumbnail: id ? '/assets/' + (id === 'sample' ? 'sample.jpg' : id + '.thumb.jpg') : null,
   size: mb + ' MB',
 });
 
@@ -235,7 +235,7 @@ export async function createSample(row) {
     let response;
     try {
       const fetchInit = typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' ? { signal: AbortSignal.timeout(15000) } : undefined;
-      response = await fetch('./assets/' + row.id + '.' + row.format, fetchInit);
+      response = await fetch('/assets/' + row.id + '.' + row.format, fetchInit);
     } catch {
       throw Error('샘플을 불러오지 못했어요. 네트워크 상태를 확인하고 다시 시도해 주세요.');
     }

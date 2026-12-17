@@ -5,11 +5,11 @@ import { catalog, createSample } from '../dist/catalog.mjs';
 import { SAMPLES } from '../dist/samples.mjs';
 import { prepare } from '../scripts/adsense.mjs';
 
-const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+const html = readFileSync(new URL('../dist/tools/dummy-file/index.html', import.meta.url), 'utf8');
 const publisher = 'ca-pub-1234567890123456';
 
 test('the stylesheet, icons and all imported browser modules share the entry version', () => {
-  const version = html.match(/src="workspace\.mjs\?v=([^"]+)"/)?.[1];
+  const version = html.match(/src="\/?workspace\.mjs\?v=([^"]+)"/)?.[1];
   assert.ok(version);
   for (const file of ['style.css', 'favicon.svg', 'favicon.ico', 'favicon-48x48.png', 'icon-192.png', 'apple-touch-icon.png']) {
     assert.ok(html.includes(file + '?v=' + version), 'missing versioned link for ' + file);
@@ -44,7 +44,7 @@ test('each library download has a unique name, an available template and a match
     assert.ok(item.filename.endsWith('.' + item.format));
     if (item.id) {
       assert.ok(existsSync(new URL('../dist/assets/' + item.id + '.' + item.format, import.meta.url)));
-      assert.ok(existsSync(new URL('../dist/' + item.thumbnail, import.meta.url)));
+      assert.ok(existsSync(new URL('../dist/' + item.thumbnail.replace(/^\//, ''), import.meta.url)));
     }
   }
   for (const { id } of SAMPLES)
@@ -103,7 +103,7 @@ test('only display build emits one manual ad below the tools and rejects invalid
   assert.equal(result.html.match(/adsbygoogle\.js/g).length, 1);
   assert.equal(result.html.match(/data-ad-slot="0012345678"/g).length, 1);
   assert.ok(result.html.indexOf('data-ad-slot') > result.html.indexOf('</main>'));
-  assert.match(result.html, /src="ad-slot.js"/);
+  assert.match(result.html, /src="\/?ad-slot\.js"/);
   assert.throws(() => prepare(html, publisher, '1" onclick="'));
   assert.throws(() => prepare(html, 'pub-1234', '12'));
   assert.throws(() => prepare(html, publisher, ''));

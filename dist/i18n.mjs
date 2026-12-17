@@ -29,6 +29,8 @@ export function detectLocale({ search = '', stored = null, country = '', languag
 
 function browserLocale() {
   if (typeof document === 'undefined' || typeof window === 'undefined') return 'ko';
+  const fixed = normalizeLocale(document.documentElement.dataset.fixedLang || '');
+  if (fixed) return fixed;
   let stored = null;
   try {
     stored = localStorage.getItem(LANG_KEY);

@@ -6,11 +6,12 @@ export async function onRequest(context) {
   const country = String(context.request.cf?.country || '').toUpperCase();
   if (!/^[A-Z]{2}$/.test(country) || country === 'XX') return response;
 
+  // Never override static <html lang="ko|en"> on fixed bilingual URLs (/ vs /en/).
+  // Only expose CF-IPCountry via data-country for optional client hints.
   const rewritten = new HTMLRewriter()
     .on('html', {
       element(el) {
         el.setAttribute('data-country', country);
-        if (country !== 'KR') el.setAttribute('lang', 'en');
       },
     })
     .transform(response);

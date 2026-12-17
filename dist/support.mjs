@@ -1,8 +1,9 @@
-import { onLocaleChange, t } from './i18n.mjs?v=sampledeck-6';
+import { onLocaleChange, t } from './i18n.mjs?v=sampledeck-7';
 
 // Set only public project URLs. Empty entries never load external services.
 const providers = [
-  ['GitHub Sponsors', 'github.com', ''],
+  ['GitHub Sponsors', 'github.com', 'https://github.com/sponsors/jinhwansong'],
+  ['GitHub ★ Star (SampleDeck)', 'github.com', 'https://github.com/jinhwansong/dummyfile'],
   ['Buy Me a Coffee', 'buymeacoffee.com', ''],
   ['Fairy', 'fairy.hada.io', ''],
 ];

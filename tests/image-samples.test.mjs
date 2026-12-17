@@ -79,7 +79,7 @@ test('renderer encodes the centered crop and closes its bitmap on success and fa
 });
 
 function appFixture(render = async bytes => bytes) {
-  const html = readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+  const html = readFileSync(new URL('../dist/tools/dummy-file/index.html', import.meta.url), 'utf8');
   const source = readFileSync(new URL('../dist/app.mjs', import.meta.url), 'utf8').replace(/^import .*;$/gm, '');
   const jpeg = new Uint8Array(readFileSync(new URL('../dist/assets/coast.jpg', import.meta.url)));
   const nodes = new Map();
