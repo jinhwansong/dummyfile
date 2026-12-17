@@ -2070,3 +2070,100 @@ body {
   padding: 16px;
   border-style: dashed;
 }
+
+/* === 21st-Century Dot-Matrix Sync (Nothing OS / Teenage Engineering / Vercel) === */
+:root,
+[data-tone='dark'] {
+  --bg: #09090b;
+  --bg-dot: rgba(255, 255, 255, 0.065);
+  --panel: #111114;
+  --panel-2: #18181c;
+  --field: #09090b;
+  --ink: #fafafa;
+  --sub: #a1a1aa;
+  --muted: #71717a;
+  --border: rgba(255, 255, 255, 0.12);
+  --border-hi: rgba(255, 255, 255, 0.28);
+  --accent: #fafafa;
+  --accent-hover: #ffffff;
+  --accent-ink: #09090b;
+  --accent-soft: rgba(255, 255, 255, 0.08);
+  --signal: #ff4d2e;
+  --dot-off: #27272a;
+  --dot-on: #fafafa;
+  --dot-hi: #ff4d2e;
+  --dither: rgba(255, 255, 255, 0.03);
+}
+[data-tone='light'] {
+  --bg: #f5f5f3;
+  --bg-dot: rgba(9, 9, 11, 0.09);
+  --panel: #ffffff;
+  --panel-2: #ecece8;
+  --field: #ffffff;
+  --ink: #09090b;
+  --sub: #52525b;
+  --muted: #71717a;
+  --border: rgba(9, 9, 11, 0.14);
+  --border-hi: rgba(9, 9, 11, 0.32);
+  --accent: #09090b;
+  --accent-hover: #27272a;
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(9, 9, 11, 0.06);
+  --signal: #e63917;
+  --dot-off: #e4e4e7;
+  --dot-on: #09090b;
+  --dot-hi: #e63917;
+  --dither: rgba(9, 9, 11, 0.03);
+}
+*,
+*::before,
+*::after {
+  border-radius: 3px;
+}
+body {
+  background-size: 16px 16px;
+}
+.hub-bar {
+  border-bottom-style: solid;
+  border-bottom-color: var(--border);
+}
+#dot-state::after {
+  content: ' ';
+  display: inline-block;
+  width: 6px;
+  height: 11px;
+  margin-left: 5px;
+  vertical-align: middle;
+  background: var(--signal);
+  animation: sd-term-blink 1s steps(1) infinite;
+}
+.tool-guide {
+  border-top-style: solid;
+}
+.tool-guide dl > div {
+  border-style: solid;
+}
+.pixel-robot-bubble {
+  background: var(--panel);
+  border: 1px solid var(--border-hi);
+  font-weight: 500;
+  padding: 8px 12px;
+}
+.pixel-robot-btn {
+  background: var(--panel);
+  border: 1px solid var(--border-hi);
+}
+.pixel-robot-btn:hover {
+  border-color: var(--signal);
+}
+.pixel-robot-svg .bot-eye { fill: var(--ink); }
+.pixel-robot-svg .bot-mouth { fill: var(--sub); }
+.pixel-robot-svg .bot-antenna { fill: var(--signal); }
+.pixel-robot-svg .bot-heart { fill: var(--signal); }
+
+.pixel-robot-svg .bot-antenna { fill: var(--signal); animation: none; }
+.pixel-robot-svg .bot-frame { fill: #fbbf24; }
+.pixel-robot-svg .bot-screen { fill: #18181c; }
+.pixel-robot-svg .bot-eye { fill: #38bdf8; }
+.pixel-robot-svg .bot-mouth { fill: #71717a; }
+.pixel-robot-svg .bot-heart { fill: #38bdf8; animation: sd-bot-pulse 1.8s steps(2) infinite; }
