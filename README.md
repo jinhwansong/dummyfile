@@ -1,37 +1,220 @@
-# SampleDeck · 샘플덱
+<p align="center">
+  <a href="https://sampledeck.me/">
+    <img src="dist/favicon.svg" width="76" alt="SampleDeck Pixel Logo" />
+  </a>
+</p>
 
-개발·QA용 파일, 문구, 합성 데이터를 브라우저에서 만듭니다. 기본 배포본은 외부 광고와 결제를 호출하지 않습니다. [후원과 AdSense 연결 안내](docs/monetization.md)를 참고하세요.
+<h1 align="center">SampleDeck</h1>
 
-- 파일 하나, 제한 용량 전후 3개 ZIP, 다중 업로드 ZIP을 지원합니다. MB와 MiB를 구분하며 설정 링크와 출력 사양 JSON을 복사할 수 있습니다.
-- 더미 문구는 한국어와 영어, 글자·문장·문단 단위를 제공합니다. 테스트 데이터는 최대 1,000행까지 CSV·JSON으로 내보냅니다.
-- 샘플 목록은 22개 형식, 다운로드 576개입니다. 실사 사진 24종, AI 사진 120종, 미술 작품 24종, 기본 패턴의 JPG·PNG·MP4와 테스트 패턴 12종의 PNG·SVG·WebP, Office 문서, 데이터, WAV 등을 포함합니다. 형식과 크기별로 각각 셉니다.
-- Ctrl/⌘ + K로 검색합니다. Ctrl/⌘ + Enter는 현재 도구에 따라 다운로드·문구 복사·데이터 저장을 실행합니다. 샘플 목록은 `/?tab=list`, 문구와 데이터는 `/?tab=text`, `/?tab=data`입니다.
+<p align="center">
+  <strong>13 Free, 100% Browser-Local File, Privacy &amp; QA Tools — 0% Server Upload</strong><br />
+  <sub>업로드 없이 브라우저 안에서 즉시 처리하는 13종 파일·개인정보·테스트 도구 허브</sub>
+</p>
 
-## 파일 생성기
+<p align="center">
+  <a href="https://sampledeck.me/">
+    <img alt="Live Demo" src="https://img.shields.io/badge/LIVE_DEMO-sampledeck.me-22c55e?style=for-the-badge&logo=cloudflarepages&logoColor=052e16&labelColor=0c0e11" />
+  </a>
+  <a href="https://github.com/jinhwansong/dummyfile/stargazers">
+    <img alt="GitHub Stars" src="https://img.shields.io/github/stars/jinhwansong/dummyfile?style=for-the-badge&color=4ade80&labelColor=0c0e11" />
+  </a>
+  <a href="https://github.com/sponsors/jinhwansong">
+    <img alt="Become a Sponsor" src="https://img.shields.io/badge/Sponsor-%E2%99%A5-f87171?style=for-the-badge&labelColor=0c0e11" />
+  </a>
+  <img alt="Zero Upload" src="https://img.shields.io/badge/Server_Upload-0_Bytes-22c55e?style=for-the-badge&labelColor=0c0e11" />
+  <img alt="Languages" src="https://img.shields.io/badge/Bilingual-KO_%2F_EN-60a5fa?style=for-the-badge&labelColor=0c0e11" />
+</p>
 
-정확한 바이트 수의 PDF·PNG·JPG·MP4·TXT·XLSX·DOCX·PPTX를 만드는 공개 웹 도구입니다. 브라우저에서 생성하며 사용자 파일 업로드, 계정, 방문자별 AI 호출, 런타임 외부 라이브러리가 없습니다.
+<p align="center">
+  <a href="https://sampledeck.me/">🇰🇷 Korean Live</a> ·
+  <a href="https://sampledeck.me/en/">🇺🇸 English Live</a> ·
+  <a href="https://sampledeck.me/tools/dummy-file/">📦 Dummy File Generator</a> ·
+  <a href="https://sampledeck.me/tools/safe-pdf/">📄 Local PDF Tool</a> ·
+  <a href="https://sampledeck.me/privacy/">🛡️ Privacy Policy</a>
+</p>
 
-## 실행
+<p align="center">
+  <img src="docs/previews/hub-home.png" alt="SampleDeck Unified 13-Tool Dot-Matrix Hub" width="100%" />
+</p>
 
-저장소 루트에서 `python scripts/serve.py`를 실행하고 [로컬 미리보기](http://127.0.0.1:8010/)를 엽니다. HTML, CSS, 모듈과 SVG는 로컬에서 캐시하지 않습니다. 배포할 때는 `.openai/hosting.json`에 설정된 `dist/`를 정적 HTTP 서버에 올립니다. 변경한 리소스를 배포할 때 `index.html`과 모듈 import의 `?v=sampledeck-3` 값을 함께 갱신하고 HTML은 재검증하도록 설정하세요. 모듈을 사용하므로 로컬 파일을 직접 열면 작동하지 않습니다.
+---
 
-## 파일과 샘플
+## Table of Contents
 
-- 십진 B·KB·MB·GB와 이진 MiB를 지원합니다. 형식별 최소 크기부터 단일 파일 최대 5 GB, Office와 ZIP은 4 GiB 미만입니다. 일반 다운로드는 128 MB까지이며, 초과하면 HTTPS와 대용량 저장 API를 지원하는 브라우저·저장 권한이 필요합니다. 약 1 MiB씩 씁니다.
-- [실사 사진 24종과 촬영 출처](docs/photo-sources.json), 기존 AI 사진 120종, [메트로폴리탄 미술관 공개 작품 24종](docs/art-sources.json), 기본 테스트 패턴을 제공합니다. 작품은 [The Met Open Access](https://www.metmuseum.org/hubs/open-access)의 CC0 공개 이미지입니다.
-- Excel 통합 문서, Word 문서, PowerPoint 슬라이드는 각각 1·5·10 MB로 바로 받거나 원하는 용량을 입력해 생성합니다. ZIP 내부의 별도 데이터로 크기를 맞추며 편집 후 다시 저장하면 용량이 달라질 수 있습니다.
-- PNG/JPG: 기본640×400, 가로1280×800, 정사각800×800, 세로800×1280. 큰JPEG 원본을 선택할 때 불러와 브라우저에서 변환합니다. 비율이 달라지면 중앙을 기준으로 자르며 실제 결과를 미리 봅니다. 기본 패턴은640×400만 지원합니다.
-- MP4: 사진120종 각각을 확대하는640×400 약3초 무음 클립. 실사 사진과 미술 작품은 640×400, 3초 정지 영상입니다. 기본 패턴은640×360 약1.85초입니다. 큰 파일 크기가 긴 영상으로 바뀌지는 않습니다.
-- PDF: 한 페이지 문서와 길이를 명시한 추가 데이터 스트림. PNG는CRC를 포함한 ancillary chunk, JPG는COM segment, MP4는free box로 용량을 맞춥니다. TXT는ASCII 문장 반복 또는 무작위 텍스트입니다.
+- [Why SampleDeck?](#-why-sampledeck)
+- [13 Included Local Tools](#-13-included-local-tools)
+  - [Dev & QA Generators (4 Tools)](#dev--qa-generators-4-tools)
+  - [Privacy & Security (4 Tools)](#privacy--security-4-tools)
+  - [Docs, PDF & Archive Cleanup (3 Tools)](#docs-pdf--archive-cleanup-3-tools)
+  - [Accessibility & Reading (2 Tools)](#accessibility--reading-2-tools)
+- [Screenshots](#-screenshots)
+- [How Exact-Byte Generation Works](#-how-exact-byte-generation-works)
+- [Quick Start & Self-Hosting](#-quick-start--self-hosting)
+- [Testing & Verification](#-testing--verification)
+- [Support & Sponsors](#-support--sponsors)
+- [Star History](#-star-history)
 
-고해상도PNG는 원본 이미지 자체가1MB를 넘을 수 있습니다. 형식·샘플·해상도에 맞는 최소 크기를 안내합니다. 재저장·최적화·재인코딩하면 부가 데이터가 제거될 수 있어, 복잡한 문서나 긴 영상의 처리 부하를 재현하는 용도와는 다릅니다.
+---
 
-dist/samples.mjs가 샘플 목록입니다. assets/<id>.png, .jpg, .mp4, .thumb.jpg, .large.jpg를 사용합니다. 이미지 생성 프롬프트와 제작 방식은 ASSET-PROMPTS.json에 있습니다. 원본사진·작업 도구는 상위work 폴더에 보존합니다.
+## ⚡ Why SampleDeck?
 
-## 검증
+Most online file and sample utilities force server uploads, inject broken zero-byte blobs that fail real parsers, or lock basic tools behind logins and paywalls. **SampleDeck** unites developer QA generators and everyday privacy/file tools in a single, zero-backend, Developer Dot-Matrix web workspace.
 
-Node.js 22 이상에서 node --test tests/*.test.mjs. 입력과 파일명, 청크 경계, 취소·쓰기 실패, PDF xref, PNG CRC, JPG COM, MP4 free box, 샘플 수·고유성·정확한1MB 생성, 이미지 크기·중앙 자르기·변환 오류를 검사합니다.
+| Feature | SampleDeck (`sampledeck.me`) | Typical Online File / Sample Sites |
+| :--- | :--- | :--- |
+| **Server File Uploads** | **0 bytes** — 100% browser memory & WebAssembly | Files uploaded to third-party servers |
+| **Dummy File Accuracy** | **Exact byte (1 B – 5 GB)** + valid headers + **±1 B boundary 3-file ZIP** | Fixed presets only (1 MB / 5 MB / 10 MB) |
+| **Korean & Global File Fixes** | **HWPX** metadata removal, **macOS NFD / CP949 Korean ZIP repair**, safe synthetic KR/EN data | English-only, broken CJK filenames |
+| **Account / Login** | **None** — open URL and run immediately | Frequent signup walls & daily limits |
+| **UI System** | Unified **0px Dot-Matrix** (Dark CRT Phosphor Green + 1-Bit Paper Light toggle) | Inconsistent templates & heavy bloat |
+| **Hosting Cost** | Pure static output on Cloudflare Pages / any static CDN | Heavy backend storage & compute |
 
-화면은 형식·크기·다운로드 중심이며 샘플과 고급 설정은 펼쳐서 사용합니다. 분류·검색 필터는 선택된 샘플을 바꾸지 않습니다. 리사이즈 결과 캐시는 제한하며 이미지 미리보기URL과 디코더 자원을 회수합니다.
+---
 
-실제5GB 디스크 저장 및 모든 브라우저·업로드 서비스 호환성은 별도로 확인해야 합니다.
+## 🧰 13 Included Local Tools
+
+Every tool is statically prerendered in both **Korean (`/tools/...`)** and **English (`/en/tools/...`)** with zero server-side processing.
+
+### Dev & QA Generators (4 Tools)
+
+| Tool | What It Does | Live Links |
+| :--- | :--- | :--- |
+| **Exact-Byte Dummy File Generator** | Valid **JPG, PNG, PDF, MP4, TXT, XLSX, DOCX, PPTX** from `1 B` to `5 GB` (decimal MB & binary MiB), **±1 B boundary 3-file ZIP**, batch upload ZIP, shareable hash presets | [KO](https://sampledeck.me/tools/dummy-file/) · [EN](https://sampledeck.me/en/tools/dummy-file/) |
+| **Korean & English Dummy Text** | Natural Korean & English placeholder paragraphs, sentences, and exact character-count copy | [KO](https://sampledeck.me/tools/dummy-text/) · [EN](https://sampledeck.me/en/tools/dummy-text/) |
+| **Synthetic Test Data Generator** | 13 column types, up to **5,000 rows**, deterministic seeds, safe fictional Korean names & unassigned phone blocks (`CSV`, `JSON`, `NDJSON`, `TSV`, `SQL`) | [KO](https://sampledeck.me/tools/test-data/) · [EN](https://sampledeck.me/en/tools/test-data/) |
+| **576 Sample Files Library** | Instant download across **22 formats** (real photos, Met CC0 artworks, Office, audio, SVG/PNG/WebP patterns, QA fixtures) | [KO](https://sampledeck.me/tools/sample-files/) · [EN](https://sampledeck.me/en/tools/sample-files/) |
+
+### Privacy & Security (4 Tools)
+
+| Tool | What It Does | Live Links |
+| :--- | :--- | :--- |
+| **Photo EXIF Cleaner & HEIC Converter** | Inspect & strip GPS/camera metadata from JPG/PNG/WebP (preserving orientation) and convert iPhone HEIC to clean JPG locally | [KO](https://sampledeck.me/tools/meta-cleaner/) · [EN](https://sampledeck.me/en/tools/meta-cleaner/) |
+| **Document Metadata Cleaner** | Strip author, company, and app properties from **PDF, DOCX, XLSX, PPTX, HWPX** locally | [KO](https://sampledeck.me/tools/document-cleaner/) · [EN](https://sampledeck.me/en/tools/document-cleaner/) |
+| **FaceShield Privacy Blur** | Local drag-to-mosaic / Gaussian blur / solid redaction for group photos with one-click per-region toggle | [KO](https://sampledeck.me/tools/faceshield-local/) · [EN](https://sampledeck.me/en/tools/faceshield-local/) |
+| **SafeQR & Phishing Link Inspector** | Inspect suspicious URLs & QR images offline (Punycode, homograph spoofing, APK/EXE links) and generate permanent static SVG/PNG QR codes | [KO](https://sampledeck.me/tools/safe-qr-linkcheck/) · [EN](https://sampledeck.me/en/tools/safe-qr-linkcheck/) |
+
+### Docs, PDF & Archive Cleanup (3 Tools)
+
+| Tool | What It Does | Live Links |
+| :--- | :--- | :--- |
+| **SafePDF Merge, Split & Rotate** | Merge up to 20 PDFs, preview thumbnails, reorder/delete/rotate 90°, and split selected pages into a ZIP locally | [KO](https://sampledeck.me/tools/safe-pdf/) · [EN](https://sampledeck.me/en/tools/safe-pdf/) |
+| **CleanArchive ZIP Tool** | Repair broken Korean ZIP filenames (**macOS NFD → NFC**, **Windows CP949/EUC-KR**), flag disguised executables & ZIP Slip, and pack clean UTF-8 ZIPs | [KO](https://sampledeck.me/tools/clean-archive/) · [EN](https://sampledeck.me/en/tools/clean-archive/) |
+| **CleanSpace Duplicate Finder** | Find exact duplicates (`SHA-256`) and burst-similar photos (`64-bit dHash`) locally and export safe cleanup checklists | [KO](https://sampledeck.me/tools/cleanspace-finder/) · [EN](https://sampledeck.me/en/tools/cleanspace-finder/) |
+
+### Accessibility & Reading (2 Tools)
+
+| Tool | What It Does | Live Links |
+| :--- | :--- | :--- |
+| **WCAG Color Contrast Checker** | Real-time WCAG AA/AAA luminance ratio for `HEX`, `rgb()`, and `hsl()` with hue-preserving AA color suggestions | [KO](https://sampledeck.me/tools/color-access-guard/) · [EN](https://sampledeck.me/en/tools/color-access-guard/) |
+| **EasyRead & Local Voice Reader** | Clutter-free large-print reader with focus ruler and local OS speech synthesis for articles, `.txt`, `.md`, and `.html` | [KO](https://sampledeck.me/tools/easyread-companion/) · [EN](https://sampledeck.me/en/tools/easyread-companion/) |
+
+---
+
+## 🖼️ Screenshots
+
+<table>
+  <tr>
+    <td width="50%">
+      <strong>Exact-Byte Dummy File Generator (5×7 Dot-Matrix Readout)</strong><br />
+      <img src="docs/previews/dummy-file.png" alt="SampleDeck Dummy File Generator" />
+    </td>
+    <td width="50%">
+      <strong>Local PDF Merge, Split &amp; Rotate (Unified Dot-Matrix UI)</strong><br />
+      <img src="docs/previews/safe-pdf.png" alt="SampleDeck Local PDF Tool" />
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🔬 How Exact-Byte Generation Works
+
+Unlike naive `dd` / zero-padding generators, SampleDeck writes spec-compliant container structures directly in client-side ESM (`dist/core.mjs`, `dist/office.mjs`, `dist/zip.mjs`):
+
+- **PDF**: Valid single-page document with exact xref offsets and length-declared data stream (up to `5 GB`).
+- **PNG**: Valid signature + image chunks + CRC-verified ancillary padding chunk + final `IEND`.
+- **JPG**: Preserves `JFIF` and decoded image payload while padding via valid `COM` segments (including awkward boundary sizes).
+- **MP4**: Preserves playable video tracks while inserting valid exact-size `free` boxes.
+- **XLSX / DOCX / PPTX**: Valid OOXML ZIP packages padded with exact internal payload entries (up to `< 4 GiB`).
+- **Large File Streaming**: Files up to `128 MB` download directly via Blob; larger outputs up to `5 GB` stream ~1 MiB chunks via the File System Access API on HTTPS.
+
+> Media provenance: 24 real photos ([`docs/photo-sources.json`](docs/photo-sources.json)), 24 public-domain artworks from The Met Open Access CC0 ([`docs/art-sources.json`](docs/art-sources.json)), and 120 generated sample assets.
+
+---
+
+## 🚀 Quick Start & Self-Hosting
+
+### 1. Run Locally (Zero Dependencies)
+
+```bash
+git clone https://github.com/jinhwansong/dummyfile.git
+cd dummyfile
+python scripts/serve.py
+# Open http://127.0.0.1:8010/
+```
+
+### 2. Static Hosting (Cloudflare Pages / Netlify / Nginx)
+
+Deploy the `dist/` directory directly as a static site — no backend database, no build step required on the host. Cloudflare Pages automatically loads `functions/_middleware.js` for `CF-IPCountry` metadata.
+
+### 3. Rebuild Unified Hub (from NuriTools + SampleDeck sources)
+
+```bash
+# Rebuilds the unified 13-tool bilingual static hub into dist/
+node scripts/build-unified-hub.mjs
+```
+
+### 4. Optional AdSense Deployment Build
+
+Default builds include zero third-party ad scripts. See [`docs/monetization.md`](docs/monetization.md) or run:
+
+```bash
+node scripts/adsense.mjs verify ca-pub-XXXXXXXXXXXXXXXX
+node scripts/adsense.mjs display ca-pub-XXXXXXXXXXXXXXXX 0000000000
+```
+
+---
+
+## ✅ Testing & Verification
+
+Requires **Node.js 22+**:
+
+```bash
+node --test tests/*.test.mjs
+```
+
+Covers **77 automated tests** across:
+- Exact-byte binary generation (`PDF` xref, `PNG` CRC, `JPG` COM, `MP4` free box, `XLSX/DOCX/PPTX` OOXML)
+- Synthetic data determinism, CSV/TSV/JSON/NDJSON/SQL escaping, safe fictional Korean names & unassigned phone ranges
+- Image center-crop resizing, 576 catalog uniqueness & exact 1 MB outputs
+- Unified 34-URL bilingual sitemap, `canonical`, `hreflang`, `/privacy/`, `/about/`, OG card, and `_middleware.js` language integrity
+
+---
+
+## 💖 Support & Sponsors
+
+SampleDeck is built and maintained independently so all 13 local tools stay free with zero server upload limits. If it saved you time during QA, document cleanup, or daily work:
+
+<p align="center">
+  <a href="https://github.com/sponsors/jinhwansong">
+    <img alt="Sponsor on GitHub" src="https://img.shields.io/badge/GitHub_Sponsors-%E2%99%A5-f87171?style=for-the-badge&logo=githubsponsors&logoColor=white&labelColor=0c0e11" />
+  </a>
+  &nbsp;
+  <a href="https://github.com/jinhwansong/dummyfile">
+    <img alt="Star on GitHub" src="https://img.shields.io/badge/Star_on_GitHub-%E2%98%85-22c55e?style=for-the-badge&logo=github&logoColor=white&labelColor=0c0e11" />
+  </a>
+</p>
+
+Related companion repository for the Windows desktop app (`NuriClean`) & core packages: [`jinhwansong/NuriTools`](https://github.com/jinhwansong/NuriTools).
+
+---
+
+## 📈 Star History
+
+<a href="https://www.star-history.com/#jinhwansong/dummyfile&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=jinhwansong/dummyfile&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=jinhwansong/dummyfile&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=jinhwansong/dummyfile&type=Date" />
+  </picture>
+</a>

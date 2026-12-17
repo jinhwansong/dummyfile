@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
 Sitemap: https://sampledeck.me/sitemap.xml
-Sitemap: https://sampledeck.me/sitemap.xml
