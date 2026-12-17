@@ -1,4 +1,4 @@
-import { onLocaleChange, t } from './i18n.mjs?v=sampledeck-7';
+import { onLocaleChange, t } from './i18n.mjs?v=sampledeck-8';
 
 // Set only public project URLs. Empty entries never load external services.
 const providers = [
@@ -38,7 +38,31 @@ function renderSupport() {
   document.querySelector('#support-description').textContent = enabled
     ? t('원하는 후원처를 선택하세요. 후원은 해당 서비스에서 진행됩니다.', 'Choose a platform to support the developer.')
     : t('후원 페이지를 준비하고 있어요. 아직 결제는 진행되지 않습니다.', 'Support links are not enabled yet.');
+  const robotSay = document.querySelector('#robot-say');
+  if (robotSay) {
+    robotSay.textContent = t('삐빅! 커피 한 잔 후원해줘 ♥', 'BEEP! Fuel this free deck ♥');
+  }
+  const robotBtn = document.querySelector('#robot-btn');
+  if (robotBtn) {
+    const label = t('개발자 후원하기', 'Support developer');
+    robotBtn.setAttribute('aria-label', label);
+    robotBtn.title = label;
+  }
 }
 renderSupport();
 onLocaleChange(renderSupport);
-document.querySelector('#support').onclick = () => document.querySelector('#donate').showModal();
+const openDonate = () => document.querySelector('#donate')?.showModal();
+document.querySelector('#support').onclick = openDonate;
+if (document.querySelector('#robot-btn')) document.querySelector('#robot-btn').onclick = openDonate;
+if (document.querySelector('#robot-say')) document.querySelector('#robot-say').onclick = openDonate;
+if (document.querySelector('#robot-dismiss') && document.querySelector('#robot-bubble')) {
+  try {
+    if (sessionStorage.getItem('sd-bot-bubble') === 'closed') document.querySelector('#robot-bubble').hidden = true;
+  } catch {}
+  document.querySelector('#robot-dismiss').onclick = () => {
+    document.querySelector('#robot-bubble').hidden = true;
+    try {
+      sessionStorage.setItem('sd-bot-bubble', 'closed');
+    } catch {}
+  };
+}

@@ -1,6 +1,6 @@
-import { save } from './save.mjs?v=sampledeck-7';
-import * as engine from './data-engine.mjs?v=sampledeck-7';
-import { dataTypeLabel, formatNumber, isEnglish, onLocaleChange, t, translateError } from './i18n.mjs?v=sampledeck-7';
+import { save } from './save.mjs?v=sampledeck-8';
+import * as engine from './data-engine.mjs?v=sampledeck-8';
+import { dataTypeLabel, formatNumber, isEnglish, onLocaleChange, t, translateError } from './i18n.mjs?v=sampledeck-8';
 const { DATA_TYPES, DATA_PRESETS, generateDataset, serializeDataset, formatDownloadPayload, validateColumnOption } = engine;
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];

@@ -1,6 +1,6 @@
 # SampleDeck
 
-- [SampleDeck — 13종 무료 로컬 파일·개인정보·테스트 도구](https://sampledeck.me/) 사진 EXIF 제거, PDF 합치기·나누기, 문서 작성자 삭제, 한글 ZIP 복원부터 1 B~5 GB 더미 파일과 CSV 테스트 데이터 생성까지 업로드 없이 브라우저에서 즉시 처리하세요.
+- [SampleDeck — 13종 무료 로컬 파일·개인정보·테스트 도구](https://sampledeck.me/) 업로드 없이 브라우저에서 PDF 편집, 사진 EXIF·문서 정보 제거, 더미 파일과 CSV 테스트 데이터를 무료 처리하세요.
 - [사용 가이드](https://sampledeck.me/guide/) 무료 로컬 웹 도구의 사용 방법, 큰 글씨·다크·고대비 설정과 지원 한계를 안내합니다.
 - [데스크톱 앱](https://sampledeck.me/desktop/) 누리클린과 선택형 런처 개발 현황, 그리고 개발자용 CLI·MCP 자동화 기능을 확인합니다.
 - [개인정보처리방침](https://sampledeck.me/privacy/) SampleDeck 100% 브라우저 로컬 파일 처리 원칙, 비개인화 로컬 설정 저장, Google AdSense 광고·쿠키 안내입니다.

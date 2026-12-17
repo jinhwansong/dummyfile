@@ -1,5 +1,5 @@
-import { SAMPLES } from './samples.mjs?v=sampledeck-7';
-import { generate, OFFICE } from './core.mjs?v=sampledeck-7';
+import { SAMPLES } from './samples.mjs?v=sampledeck-8';
+import { generate, OFFICE } from './core.mjs?v=sampledeck-8';
 
 const generated = (format, label, mb, id = '', category = '문서', tag = '') => ({
   format,

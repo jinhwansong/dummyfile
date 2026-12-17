@@ -1,5 +1,5 @@
-import { officeLayout } from './office.mjs?v=sampledeck-7';
-import { writeZip } from './zip.mjs?v=sampledeck-7';
+import { officeLayout } from './office.mjs?v=sampledeck-8';
+import { writeZip } from './zip.mjs?v=sampledeck-8';
 
 export const MAX_BYTES = 5_000_000_000;
 export const DOWNLOAD_LIMIT = 128_000_000;

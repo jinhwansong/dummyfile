@@ -1,9 +1,9 @@
-import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-7';
-import './app.mjs?v=sampledeck-7';
-import './generators.mjs?v=sampledeck-7';
-import './library.mjs?v=sampledeck-7';
-import './support.mjs?v=sampledeck-7';
-import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-7';
+import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-8';
+import './app.mjs?v=sampledeck-8';
+import './generators.mjs?v=sampledeck-8';
+import './library.mjs?v=sampledeck-8';
+import './support.mjs?v=sampledeck-8';
+import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-8';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement,
@@ -149,6 +149,8 @@ $('#tone').onclick = () => {
   theme(root.dataset.tone === 'light' ? 'dark' : 'light');
   try {
     localStorage.setItem('sampledeck-theme', root.dataset.tone);
+    const nuri = JSON.parse(localStorage.getItem('nuri-access') || '{}');
+    localStorage.setItem('nuri-access', JSON.stringify({ ...nuri, theme: root.dataset.tone }));
   } catch {}
 };
 if ($('#lang')) {
