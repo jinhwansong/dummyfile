@@ -241,16 +241,18 @@ export function applyStaticLocale(doc = document) {
   const $ = (s) => doc.querySelector(s);
   doc.documentElement.lang = currentLocale;
 
-  doc.title = t(
-    'SampleDeck 샘플덱 — 더미 파일·문구·테스트 데이터 생성기',
-    'SampleDeck — Dummy File, Text & Test Data Generator',
-  );
-  const desc = $('meta[name="description"]');
-  if (desc) {
-    desc.content = t(
-      '업로드 테스트용 파일을 원하는 바이트 수로 만들고, 샘플 이미지·문서·영상·데이터를 내려받으세요. 한국어 더미 문구와 CSV, JSON 테스트 데이터도 브라우저에서 생성합니다.',
-      'Generate exact-byte dummy files for upload testing, download real sample media and Office docs, and create custom CSV/JSON/SQL test datasets locally in your browser.',
+  if (!doc.documentElement.dataset.fixedLang) {
+    doc.title = t(
+      'SampleDeck 샘플덱 — 더미 파일·문구·테스트 데이터 생성기',
+      'SampleDeck — Dummy File, Text & Test Data Generator',
     );
+    const desc = $('meta[name="description"]');
+    if (desc) {
+      desc.content = t(
+        '업로드 테스트용 파일을 원하는 바이트 수로 만들고, 샘플 이미지·문서·영상·데이터를 내려받으세요. 한국어 더미 문구와 CSV, JSON 테스트 데이터도 브라우저에서 생성합니다.',
+        'Generate exact-byte dummy files for upload testing, download real sample media and Office docs, and create custom CSV/JSON/SQL test datasets locally in your browser.',
+      );
+    }
   }
 
   const skip = $('.skip-link');
