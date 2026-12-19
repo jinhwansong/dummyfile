@@ -479,6 +479,14 @@ h2 {
   gap: 16px;
 }
 
+.settings .upload-help {
+  align-self: flex-start;
+  color: var(--ink);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  text-underline-offset: 4px;
+}
+
 .settings {
   display: flex;
   flex-direction: column;

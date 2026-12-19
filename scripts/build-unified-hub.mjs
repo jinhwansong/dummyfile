@@ -213,10 +213,17 @@ function buildSampleDeckPage(template, tool, lang) {
     `<script type="application/ld+json">${JSON.stringify(webAppSchema).replaceAll('<', '\\u003c')}</script>\n    <script type="application/ld+json">${JSON.stringify(faqSchema).replaceAll('<', '\\u003c')}</script>`,
   );
   html = html.replace('<!--HUB_BAR-->', renderHubBar(lang));
+  const uploadLink = `<a class="upload-help" href="${isEn ? '/en' : ''}/guide/#upload-limits">${isEn ? '10 MB vs 10 MiB · Test guide' : '10 MB와 10 MiB · 업로드 테스트 가이드'}</a>`;
+  html = html.replace('<!--UPLOAD_HELP-->', uploadLink);
+  if (tool.tab === 'file') html = addStudyScript(html);
   html = html.replace('<!--TOOL_GUIDE-->', renderGuideSection(copy));
   html = html.replace('<!--UNIFIED_FOOTER-->', renderFooter(lang));
   html = html.replace('href="./" aria-label="SampleDeck 홈"', `href="${isEn ? '/en/' : '/'}" aria-label="${isEn ? 'SampleDeck Home' : 'SampleDeck 홈'}"`);
   return html;
+}
+
+function addStudyScript(html) {
+  return html.replace('</body>', '<script type="module" src="/guide-study.mjs"></script></body>');
 }
 
 async function copyNuriHub() {
@@ -254,6 +261,12 @@ async function main() {
   await stat(path.join(nuriWebDist, 'index.html'));
   console.log('Syncing NuriTools hub into dummyfile-site/dist...');
   await copyNuriHub();
+  for (const locale of ['', 'en']) {
+    const guide = path.join(distDir, locale, 'guide/index.html');
+    const html = await readFile(guide, 'utf8');
+    if (!html.includes('id="upload-limits"')) throw new Error('Rebuild the SampleDeck web guide with UploadGuide before syncing.');
+    await writeFile(guide, addStudyScript(html));
+  }
 
   console.log('Generating 8 static KO/EN SampleDeck generator pages...');
   const template = await readFile(templatePath, 'utf8');

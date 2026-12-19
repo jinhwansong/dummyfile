@@ -538,6 +538,7 @@ async function downloadBundle(){
       const link=$('retry');link.href=downloadUrl;link.download=name;link.hidden=false;link.click();
     }
     $('progress-label').textContent=t('ZIP 생성 완료','ZIP complete');showResult(isEnglish()?`${name} · ${entries.length} files ready`:`${name} · ${entries.length}개 파일 생성 완료`,'success');
+    if ($('task').value === 'boundary') document.dispatchEvent(new Event('sampledeck:boundary-ready'));
   }catch(error){
     if(writer)try{await writer.abort();}catch{}
     $('progress-label').textContent=t('생성 중단','Stopped');showResult(error.name==='AbortError'?t('생성을 취소했어요.','Generation cancelled.'):translateError(error.message),'error');
