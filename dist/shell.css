@@ -124,7 +124,7 @@ body .tool-header .top-inner {
   body .pixel-robot-dock { display: none; }
 }
 @media (max-width: 980px) {
-  body .tool-header .top-inner { flex-wrap: wrap; gap: 6px; padding: 6px 16px 10px; }
+  body .tool-header .top-inner { flex-wrap: wrap; gap: 6px; padding: 6px 16px 10px; min-height: 104px; }
   body .tool-header .top-inner nav { order: 3; width: 100%; overflow-x: auto; }
   .dot-shell .tool-header { position: static; }
   .dot-shell .preferences { z-index: 2; }

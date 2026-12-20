@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nuri-static-6faa61c8ede9-f70ddac1';
+const CACHE_NAME = 'nuri-static-1eaf7b5948af-f70ddac1';
 const CACHE_PREFIX = 'nuri-static-';
 const CORE_URLS = [
   '/',
@@ -19,7 +19,7 @@ const CORE_URLS = [
   '/nuriclean-windows-en.webp',
 ];
 const ASSET_URLS = [
-  "/shell.css?v=6faa61c8ede9",
+  "/shell.css?v=1eaf7b5948af",
   "/nuri-assets/_commonjsHelpers-CqkleIqs.js",
   "/nuri-assets/archive-BqNx_FyI.js",
   "/nuri-assets/browser-BR9AN3N3.js",
