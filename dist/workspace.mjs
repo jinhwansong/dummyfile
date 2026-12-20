@@ -1,9 +1,9 @@
-import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-13';
-import './app.mjs?v=sampledeck-13';
-import './generators.mjs?v=sampledeck-13';
-import './library.mjs?v=sampledeck-13';
-import './support.mjs?v=sampledeck-13';
-import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-13';
+import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-14';
+import './app.mjs?v=sampledeck-14';
+import './generators.mjs?v=sampledeck-14';
+import './library.mjs?v=sampledeck-14';
+import './support.mjs?v=sampledeck-14';
+import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-14';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement,

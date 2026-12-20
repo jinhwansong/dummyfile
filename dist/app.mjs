@@ -1,8 +1,8 @@
-import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-13';
-import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-13';
-import { SAMPLES } from './samples.mjs?v=sampledeck-13';
-import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-13';
-import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-13';
+import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-14';
+import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-14';
+import { SAMPLES } from './samples.mjs?v=sampledeck-14';
+import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-14';
+import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-14';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');
@@ -549,7 +549,8 @@ async function downloadBundle(){
 function linkControls(){return ['task','size','unit','image-size','filename','naming',...formats.map(f=>'count-'+f)];}
 function restoreLink(){
   const params=new URLSearchParams(location.hash.slice(1));if(params.get('v')!=='1')return;
-  const tab = new URLSearchParams(location.search).get('tab') || document.documentElement.dataset.defaultTab;
+  const tab = new URLSearchParams(location.search).get('tab') ||
+    (location.pathname.endsWith('/tools/dummy-file/') ? 'file' : document.documentElement.dataset.defaultTab);
   if (tab && tab !== 'file') return;
   for(const id of linkControls()){
     if(!params.has(id))continue;
@@ -576,6 +577,13 @@ $('sample-search').addEventListener('keydown',e=>{if(e.key==='Enter')e.preventDe
 renderSamples();
 restoreLink();
 update();
+// Following a second preset in the same tab only changes the fragment.
+window.addEventListener('hashchange', () => {
+  if (!location.pathname.endsWith('/tools/dummy-file/') || form.getAttribute('aria-busy') === 'true') return;
+  if (new URLSearchParams(location.hash.slice(1)).get('v') !== '1') return;
+  restoreLink();
+  form.dispatchEvent(new Event('input', { bubbles: true }));
+});
 onLocaleChange(() => {
   syncStaticNotes();
   syncSampleLabels();
