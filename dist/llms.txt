@@ -5,13 +5,13 @@
 - [데스크톱 앱](https://sampledeck.me/desktop/) 누리클린과 선택형 런처 개발 현황, 그리고 개발자용 CLI·MCP 자동화 기능을 확인합니다.
 - [개인정보처리방침](https://sampledeck.me/privacy/) SampleDeck 100% 브라우저 로컬 파일 처리 원칙, 비개인화 로컬 설정 저장, Google AdSense 광고·쿠키 안내입니다.
 - [소개 및 후원하기](https://sampledeck.me/about/) SampleDeck + 누리도구 13종 무료 로컬 웹 도구 소개, GitHub 오픈소스 저장소 및 개발자 후원 안내입니다.
-- [사진 정보 지우기](https://sampledeck.me/tools/meta-cleaner/) 사진에 숨은 촬영 위치·카메라 정보를 지우고 아이폰 사진도 깨끗한 JPG 사본으로 저장하세요.
+- [사진 GPS 위치정보·EXIF 삭제와 HEIC JPG 변환](https://sampledeck.me/tools/meta-cleaner/) 사진에 숨은 촬영 위치·카메라 정보를 지우고 아이폰 사진도 깨끗한 JPG 사본으로 저장하세요.
 - [문서 정보 지우기](https://sampledeck.me/tools/document-cleaner/) PDF·워드·엑셀·파워포인트·한글 문서의 작성자와 회사 이름 등 숨은 속성을 지우세요.
 - [PDF 합치기·나누기](https://sampledeck.me/tools/safe-pdf/) 여러 PDF를 합치거나 원하는 쪽만 골라 회전·삭제·개별 ZIP 나누기까지 브라우저에서 바로 처리하세요.
 - [색상 명암비 검사](https://sampledeck.me/tools/color-access-guard/) 글자색과 배경색이 누구나 읽기 쉬운 조합인지 WCAG 명암비 기준으로 바로 확인하세요.
 - [초상권 안심 모자이크](https://sampledeck.me/tools/faceshield-local/) 단체 사진 속 얼굴이나 민감 영역을 기기 안에서 모자이크·블러 처리하고 동의자만 클릭 해제하세요.
 - [안심 QR·링크 검사기](https://sampledeck.me/tools/safe-qr-linkcheck/) 링크를 열지 않고 사칭 도메인·위험 설치 파일 여부를 오프라인 검사하고 만료 없는 QR을 만드세요.
-- [한글 안심 압축기](https://sampledeck.me/tools/clean-archive/) ZIP 파일의 깨진 한글 이름을 복원하고 위장 실행파일을 사전 경고하며 깨끗한 ZIP을 만드세요.
+- [ZIP 한글 파일명 깨짐 복구 · 맥 자소 분리와 윈도우 CP949](https://sampledeck.me/tools/clean-archive/) ZIP 파일의 깨진 한글 이름을 복원하고 위장 실행파일을 사전 경고하며 깨끗한 ZIP을 만드세요.
 - [중복 사진·파일 정리기](https://sampledeck.me/tools/cleanspace-finder/) 폴더 속 완전 중복 파일과 유사한 연사 사진을 브라우저 안에서 비교하고 정리 목록을 만드세요.
 - [큰글씨·낭독 도우미](https://sampledeck.me/tools/easyread-companion/) 복잡한 공지사항이나 긴 글을 큰 글씨·읽기 자 화면으로 정돈하고 기기 음성으로 편안하게 들으세요.
 - [SampleDeck — 13 Free Local File, Privacy & QA Web Tools](https://sampledeck.me/en/) Remove photo EXIF, merge/split PDFs, strip document authors, repair Korean ZIP names, and generate exact-byte dummy files or CSV test data — 100% locally in your browser.
@@ -19,13 +19,13 @@
 - [Desktop Apps & CLI](https://sampledeck.me/en/desktop/) NuriClean Windows desktop app, local JSON CLI, and stdio MCP automation overview.
 - [Privacy Policy & Local Processing](https://sampledeck.me/en/privacy/) How SampleDeck processes files 100% locally in your browser with zero file uploads, plus cookie and advertising disclosure.
 - [About SampleDeck & Support](https://sampledeck.me/en/about/) Open-source local-first file, privacy, and QA toolkit. Support the developer or star on GitHub.
-- [Remove Photo EXIF Metadata & Convert HEIC](https://sampledeck.me/en/tools/meta-cleaner/) Inspect and strip GPS location, camera EXIF metadata, and convert iPhone HEIC photos to clean JPG copies locally with zero server upload.
+- [Remove GPS Location and EXIF from Photos | HEIC to JPG](https://sampledeck.me/en/tools/meta-cleaner/) Inspect and strip GPS location, camera EXIF metadata, and convert iPhone HEIC photos to clean JPG copies locally with zero server upload.
 - [Remove Document Metadata (PDF, DOCX, XLSX, PPTX, HWPX)](https://sampledeck.me/en/tools/document-cleaner/) Inspect and clear author, company, and app properties from Office, PDF, and HWPX documents locally in your browser.
 - [Merge, Split & Rotate PDFs Locally](https://sampledeck.me/en/tools/safe-pdf/) Merge multiple PDFs, reorder or delete pages, rotate 90 degrees, and split selected pages into a ZIP locally with zero upload.
 - [WCAG Color Contrast Checker](https://sampledeck.me/en/tools/color-access-guard/) Check HEX, RGB, and HSL text-to-background contrast ratios against WCAG AA and AAA with instant hue-preserving AA suggestions.
 - [FaceShield Local Photo Blur & Mosaic](https://sampledeck.me/en/tools/faceshield-local/) Blur or mosaic faces and sensitive regions in group photos locally in your browser and toggle consenting people individually.
 - [Offline QR Code Generator & Phishing Link Inspector](https://sampledeck.me/en/tools/safe-qr-linkcheck/) Inspect suspicious URLs and QR images offline for Punycode spoofing or dangerous downloads, and generate permanent SVG/PNG QR codes.
-- [CleanArchive ZIP Tool (Korean NFD/CP949 Repair)](https://sampledeck.me/en/tools/clean-archive/) Fix broken Korean ZIP filenames (macOS NFD / Windows CP949), detect disguised executables, and create clean UTF-8 ZIP archives locally.
+- [Fix Korean ZIP Filenames on Mac and Windows (NFC, CP949)](https://sampledeck.me/en/tools/clean-archive/) Fix broken Korean ZIP filenames (macOS NFD / Windows CP949), detect disguised executables, and create clean UTF-8 ZIP archives locally.
 - [Local Duplicate File & Similar Photo Finder](https://sampledeck.me/en/tools/cleanspace-finder/) Find exact duplicate files via SHA-256 and burst-similar photos via perceptual dHash locally and export cleanup checklists.
 - [EasyRead Large Print & Local Voice Reader](https://sampledeck.me/en/tools/easyread-companion/) Read long articles or local TXT/MD/HTML files in clutter-free large print with a focus ruler and local OS speech synthesis.
 - [바이트 정밀 더미 파일 생성기](https://sampledeck.me/tools/dummy-file/) 1 B부터 5 GB까지 바이트 단위로 정확히 맞고 실제로 열리는 파일 8종과 ±1B 경계값 3종 ZIP을 로컬에서 생성해요.

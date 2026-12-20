@@ -3,8 +3,35 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { applyStaticLocale, setLocale } from '../dist/i18n.mjs';
 import { onRequest } from '../functions/_middleware.js';
+import { classify } from '../scripts/check-index-urls.mjs';
 
 const origin = 'https://sampledeck.me';
+test('offline URL review separates canonical variants, legacy redirects and unknown pages', async () => {
+  for (const [url, expected] of [
+    [origin + '/en/guide/', 'sitemap-check-in-console'],
+    [origin + '/en/guide/?utm_source=qa', 'canonical-variant'],
+    [origin + '/en/tools/clean-archive/&ct=ga&cd=test', 'known-redirect'],
+    [origin + '/?tab=text', 'known-redirect'],
+    [origin + '/not-found/', 'review-path'],
+    ['https://sampledeck.me.example/', 'review-host'],
+  ]) assert.equal(await classify(url), expected);
+});
+
+test('bilingual example links open the right file formats, sizes and CSV filter', () => {
+  for (const prefix of ['', 'en/']) {
+    const html = read(prefix + 'tools/sample-files/index.html').split('<template data-guide=')[0];
+    const links = [...html.matchAll(/href="([^"]+dummy-file\/#v=1[^"]+)"/g)]
+      .map(m => new URL(m[1].replaceAll('&amp;', '&'), origin));
+    assert.equal(links.length, 3);
+    assert.deepEqual(links.map(url => {
+      assert.equal(url.pathname, '/' + prefix + 'tools/dummy-file/');
+      const params = new URLSearchParams(url.hash.slice(1));
+      return ['task', 'size', 'unit', 'format'].map(k => params.get(k));
+    }), [['single','10','MB','pdf'], ['single','100','MB','txt'], ['single','1','GB','txt']]);
+    const data = read(prefix + 'tools/test-data/index.html').split('<template data-guide=')[0];
+    assert.ok(data.includes(`href="/${prefix}tools/sample-files/#csv"`));
+  }
+});
 const read = path => readFileSync(new URL('../dist/' + path, import.meta.url), 'utf8');
 const request = (path, method = 'GET') => onRequest({
   request: new Request(origin + path, { method }),

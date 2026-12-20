@@ -1,9 +1,9 @@
-import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-12';
-import './app.mjs?v=sampledeck-12';
-import './generators.mjs?v=sampledeck-12';
-import './library.mjs?v=sampledeck-12';
-import './support.mjs?v=sampledeck-12';
-import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-12';
+import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-13';
+import './app.mjs?v=sampledeck-13';
+import './generators.mjs?v=sampledeck-13';
+import './library.mjs?v=sampledeck-13';
+import './support.mjs?v=sampledeck-13';
+import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-13';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement,
@@ -192,7 +192,8 @@ if ($('#lang')) {
       try {
         localStorage.setItem('sampledeck-lang', nextLocale);
       } catch {}
-      location.assign(altHref + (currentPage === 'file' ? location.hash : ''));
+      const keepHash = currentPage === 'file' || (currentPage === 'list' && location.hash === '#csv');
+      location.assign(altHref + (keepHash ? location.hash : ''));
       return;
     }
     setLocale(nextLocale);
@@ -381,6 +382,25 @@ function tabFromLocation() {
   return 'file';
 }
 const guides = new Map([[root.dataset.defaultTab, $('#tool-guide')]]);
+function syncToolMetadata(guide, canonical) {
+  const description = guide.dataset.description;
+  for (const el of all('meta[name="description"],meta[property="og:description"],meta[name="twitter:description"]'))
+    el.content = description;
+  for (const el of all('meta[property="og:title"],meta[name="twitter:title"]')) el.content = document.title;
+  $('meta[property="og:url"]').content = canonical;
+  const [app, faq] = all('script[type="application/ld+json"]');
+  const schema = JSON.parse(app.textContent);
+  schema.url = canonical;
+  schema.name = document.title.replace(/\s*\|\s*SampleDeck$/, '');
+  schema.description = description;
+  app.textContent = JSON.stringify(schema);
+  const questions = JSON.parse(faq.textContent);
+  questions.mainEntity = [...guide.querySelectorAll('dt')].map(dt => ({
+    '@type': 'Question', name: dt.textContent,
+    acceptedAnswer: { '@type': 'Answer', text: dt.nextElementSibling.textContent },
+  }));
+  faq.textContent = JSON.stringify(questions);
+}
 for (const template of all('template[data-guide]')) {
   guides.set(template.dataset.guide, template.content.firstElementChild);
 }
@@ -407,6 +427,7 @@ function page(key, write = true) {
     const guide = guides.get(key);
     if (guide && guide !== $('#tool-guide')) $('#tool-guide').replaceWith(guide);
     $('link[rel="canonical"]').href = 'https://sampledeck.me' + url.pathname;
+    if (guide) syncToolMetadata(guide, $('link[rel="canonical"]').href);
     for (const link of all('link[hreflang]')) {
       link.href = 'https://sampledeck.me' + (link.hreflang === 'ko' ? '' : '/en') + route;
     }
@@ -420,6 +441,7 @@ function page(key, write = true) {
     url.searchParams.set('tab', key);
   }
   if (key !== 'file' && url.hash.startsWith('#v=1&')) url.hash = '';
+  if (key !== 'list' && url.hash === '#csv') url.hash = '';
   if (url.href !== location.href) {
     if (write) history.pushState({ tab: key }, '', url);
     else history.replaceState(history.state, '', url);

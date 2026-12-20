@@ -21,7 +21,7 @@ const TOOL_PAGES = [
       title: '바이트 정밀 더미 파일 생성기 (1B~5GB · ±1B 경계값 ZIP) | SampleDeck',
       desc: '1 B부터 5 GB까지 정확히 일치하고 실제로 열리는 JPG, PNG, PDF, MP4, TXT, XLSX, DOCX, PPTX 더미 파일과 ±1 B 경계값 3종 ZIP을 100% 브라우저 로컬에서 즉시 생성하세요.',
       heading: '바이트 정밀 더미 파일 생성기 사용 방법과 기술 원리',
-      intro: '업로드 용량 제한(예: 10 MB, 50 MB, 100 MB)을 테스트할 때 빈 0바이트 패딩 파일은 실제 이미지·PDF 파서 검증에서 통과하지 못합니다. SampleDeck은 각 포맷의 표준 헤더와 구조를 유지한 채 정확한 정수 바이트로 채워 넣으므로 실제 뷰어에서 정상적으로 열립니다.',
+      intro: '10 MB PDF 한 개가 필요하면 PDF와 10 MB를 선택하세요. 업로드 제한을 검증하려면 경계값 ZIP을 풀어 PDF를 하나씩 올리세요. 10,000,000바이트 파일은 규칙이 10 MB 이하면 통과하고 미만이면 거절됩니다. 파일 형식별 최소 크기가 다릅니다.',
       faqs: [
         ['10 MB와 10 MiB는 왜 바이트 수가 다른가요?', '십진 기준 10 MB는 정확히 10,000,000 B이고, 이진 기준 10 MiB는 10,485,760 B로 485,760 B 차이가 납니다. SampleDeck은 두 단위를 모두 지원해 서버 업로드 검증 버그를 정확히 재현할 수 있습니다.'],
         ['±1 B 경계값 3종 ZIP은 무엇인가요?', '설정한 제한 용량 N에 대해 N-1 B(통과), N B(경계), N+1 B(차단) 세 파일을 ZIP 한 개로 묶어 생성합니다. < 와 <= 조건 실수를 한 번에 잡아내는 QA 전용 기능입니다.'],
@@ -32,7 +32,7 @@ const TOOL_PAGES = [
       title: 'Exact-Byte Dummy File Generator (1B–5GB · ±1B Boundary ZIP) | SampleDeck',
       desc: 'Generate valid JPG, PNG, PDF, MP4, TXT, XLSX, DOCX, and PPTX test files from 1 B to 5 GB plus ±1 B boundary 3-file ZIPs 100% locally in your browser.',
       heading: 'How Exact-Byte Dummy File Generation Works',
-      intro: 'When testing upload size limits (10 MB, 50 MB, 100 MB), random zero-filled blobs fail MIME and parser validation. SampleDeck writes structurally valid headers and internal chunks so every generated JPG, PNG, PDF, MP4, and Office file opens cleanly while matching your exact byte count.',
+      intro: 'For one 10 MB test file, select PDF and 10 MB. To check a limit, extract the boundary ZIP and upload each PDF separately. A 10,000,000-byte PDF should pass a ≤ 10 MB rule and fail a < 10 MB rule. Minimum file size depends on the format.',
       faqs: [
         ['Why do 10 MB and 10 MiB differ?', 'Decimal 10 MB is 10,000,000 bytes whereas binary 10 MiB is 10,485,760 bytes — a 485,760-byte gap that frequently causes upload limit mismatches between frontend and backend checks.'],
         ['What is the ±1 B boundary 3-file ZIP?', 'Given a limit N, SampleDeck bundles N-1 B (pass), N B (exact boundary), and N+1 B (reject) valid files into one ZIP so QA teams can verify off-by-one upload checks immediately.'],
@@ -99,7 +99,7 @@ const TOOL_PAGES = [
       title: '576개 무료 샘플 파일 라이브러리 (22종 포맷 즉시 다운로드) | SampleDeck',
       desc: '실사 사진, 메트로폴리탄 명화, 오피스 문서(XLSX/DOCX/PPTX), PDF, 오디오(MP3/WAV), SVG/PNG/WebP 패턴 등 22종 포맷 576개 테스트 샘플을 가입 없이 바로 내려받으세요.',
       heading: '22종 포맷 576개 샘플 파일 라이브러리 안내',
-      intro: '미디어 업로더, 썸네일 생성기, 문서 미리보기, 오디오 플레이어를 테스트할 때마다 샘플 파일을 찾아 헤맬 필요가 없습니다. SampleDeck 라이브러리는 사진·명화·오피스·오디오·벡터·QA 픽스처까지 576개 검증된 파일을 포맷별·분류별로 즉시 검색해 내려받을 수 있습니다.',
+      intro: '형식 필터로 사진, 문서, 오디오, 데이터 파일을 골라 내려받으세요. 파일을 업로드하기 전에 미리보기나 가져오기 기능이 예상대로 작동하는지 확인할 수 있어요.',
       faqs: [
         ['회원가입이나 다운로드 횟수 제한이 있나요?', '없습니다. 모든 576개 샘플 파일을 로그인 없이 바로 다운로드할 수 있습니다.'],
         ['어떤 포맷이 포함되어 있나요?', 'JPG, PNG, WebP, SVG, PDF, DOCX, XLSX, PPTX, MP3, WAV, CSV, JSON, XML, HTML 등 총 22가지 실무 포맷을 제공합니다.'],
@@ -107,10 +107,10 @@ const TOOL_PAGES = [
       ],
     },
     en: {
-      title: '576 Free Sample Files Library (22 Formats Instant Download) | SampleDeck',
+      title: 'Download Sample CSV, PDF, JSON and Office Files · 576 Samples | SampleDeck',
       desc: 'Download 576 ready-made test files across 22 formats — real photos, Met artworks, Office documents, PDFs, audio, SVG/PNG/WebP patterns, and QA fixtures with no signup.',
       heading: 'Browse 576 Ready-to-Use Test Files Across 22 Formats',
-      intro: 'Stop hunting across ad-heavy file sites every time you test an uploader, thumbnail pipeline, or document previewer. Filter 576 verified sample files by category or extension and download immediately.',
+      intro: 'Filter by file type to try an importer or a document preview. For CSV, start with users.csv to check UTF-8 handling, then try quotes.csv to see whether commas, line breaks and quotation marks stay inside a single field.',
       faqs: [
         ['Do I need an account to download sample files?', 'No. All 576 sample files are directly downloadable with zero login or rate limits.'],
         ['What file formats are included?', '22 practical formats including JPG, PNG, WebP, SVG, PDF, DOCX, XLSX, PPTX, MP3, WAV, CSV, JSON, XML, and HTML fixtures.'],
@@ -177,13 +177,30 @@ function renderToolMenu13(lang, activeTab) {
   return `<nav class="tool-menu-13" aria-label="${isEn ? 'All 13 tools' : '전체 13종 도구'}">${devButtons}${hubLinks}</nav>`;
 }
 
-function renderGuideSection(copy) {
+function guideExamples(tab, lang) {
+  const en = lang === 'en';
+  const tools = en ? '/en/tools/' : '/tools/';
+  const link = (path, label) => `<a href="${escapeHtml(tools + path)}">${label}</a>`;
+  const csv = link('sample-files/#csv', en ? 'Download CSV samples' : 'CSV 샘플 다운로드');
+  const data = link('test-data/', en ? 'Generate custom rows' : '원하는 행 수로 테스트 데이터 만들기');
+  if (tab === 'data') return `<p>${en
+    ? 'Import users.csv to check the header and text encoding. Try quotes.csv next. A quoted line break should stay in its field. For repeatable synthetic data, keep the same seed, columns and row count.'
+    : 'users.csv로 열 이름과 한글 인코딩을 확인하고 quotes.csv로 쉼표와 줄바꿈을 시험하세요. 따옴표 안의 줄바꿈은 같은 칸에 남아야 합니다. 같은 합성 데이터가 필요하면 시드와 열 구성, 행 수를 유지하세요.'}</p><p>${csv}</p>`;
+  if (tab === 'file') return `<p>${csv} · ${data}</p>`;
+  if (tab !== 'list') return '';
+  const preset = (size, unit, format) => link(`dummy-file/#v=1&task=single&size=${size}&unit=${unit}&format=${format}`, `${size} ${unit} ${format.toUpperCase()}`);
+  return `<p>${en ? 'Open an exact-size preset. For 1 GB, use a browser that can stream to disk and check free space first.' : 'CSV 형식에서 users.csv로 한글을, quotes.csv로 쉼표와 줄바꿈 처리를 확인하세요. 정확한 용량이 필요하면 아래 설정을 여세요. 1 GB는 디스크에 직접 저장할 수 있는 브라우저와 여유 공간이 필요합니다.'}</p>
+    <p class="example-links">${preset(10,'MB','pdf')} ${preset(100,'MB','txt')} ${preset(1,'GB','txt')} ${data}</p>`;
+}
+
+function renderGuideSection(page, lang) {
+  const copy = page[lang];
   const faqHtml = copy.faqs
     .map(([q, a]) => `<div><dt>${escapeHtml(q)}</dt><dd>${escapeHtml(a)}</dd></div>`)
     .join('');
-  return `<section class="tool-guide" id="tool-guide" aria-labelledby="tool-guide-heading">
+  return `<section class="tool-guide" id="tool-guide" aria-labelledby="tool-guide-heading" data-description="${escapeHtml(copy.desc)}">
       <h2 id="tool-guide-heading">${escapeHtml(copy.heading)}</h2>
-      <p>${escapeHtml(copy.intro)}</p>
+      <p>${escapeHtml(copy.intro)}</p>${guideExamples(page.tab, lang)}
       <dl>${faqHtml}</dl>
     </section>`;
 }
@@ -267,8 +284,8 @@ function buildSampleDeckPage(template, tool, lang, header) {
   html = html.replace('<!--UPLOAD_HELP-->', uploadLink);
   if (tool.tab === 'file') html = addStudyScript(html);
   const otherGuides = TOOL_PAGES.filter(page => page !== tool)
-    .map(page => `<template data-guide="${page.tab}">${renderGuideSection(page[lang])}</template>`);
-  html = html.replace('<!--TOOL_GUIDE-->', [renderGuideSection(copy), ...otherGuides].join('\n'));
+    .map(page => `<template data-guide="${page.tab}">${renderGuideSection(page, lang)}</template>`);
+  html = html.replace('<!--TOOL_GUIDE-->', [renderGuideSection(tool, lang), ...otherGuides].join('\n'));
   html = html.replace('<!--UNIFIED_FOOTER-->', renderFooter(lang));
   return html;
 }

@@ -1,8 +1,8 @@
-import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-12';
-import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-12';
-import { SAMPLES } from './samples.mjs?v=sampledeck-12';
-import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-12';
-import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-12';
+import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-13';
+import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-13';
+import { SAMPLES } from './samples.mjs?v=sampledeck-13';
+import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-13';
+import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-13';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');
@@ -464,7 +464,9 @@ function updateTask(){
   $('batch-fields').hidden=task!=='batch';$('format-field').hidden=task==='batch';
   $('size-title').textContent=task==='batch'?t('파일 하나당 용량','Size per file'):task==='boundary'?t('테스트할 제한 용량','Limit size to test'):t('파일 크기','File size');
   $('bundle-info').hidden=task==='single';$('bundle-info').textContent='';
-  $('size-help').textContent=$('unit').value==='MiB'?t('1 MiB = 1,048,576바이트','1 MiB = 1,048,576 bytes'):t('1 MB = 1,000,000바이트','1 MB = 1,000,000 bytes');
+  const unit = $('unit').value;
+  const bytes = parseSize('1', unit).toLocaleString('en-US');
+  $('size-help').textContent = `1 ${unit} = ${bytes}${t('바이트', unit === 'B' ? ' byte' : ' bytes')}`;
 }
 function entriesFor(selected){
   const base=makeFilename($('filename').value||'dummy',selected.format).split('.').slice(0,-1).join('.').slice(0,64);

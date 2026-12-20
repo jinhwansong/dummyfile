@@ -118,6 +118,10 @@ body .tool-header .top-inner {
 .dot-shell .live-summary { margin-bottom: 12px; }
 .dot-shell .live-summary summary { cursor: pointer; font-size: .875rem; color: var(--sub); padding: 6px 0; }
 .dot-shell #tool-guide { scroll-margin-top: 80px; }
+.dot-shell .tool-guide a { color: var(--ink); text-underline-offset: 4px; }
+.dot-shell .tool-guide a:hover { text-decoration-color: var(--signal); }
+.dot-shell .example-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.dot-shell .example-links a { display: inline-flex; align-items: center; min-height: 44px; }
 [data-contrast=true] .dot-shell { --sub: var(--ink); --border: var(--ink); --muted: var(--ink); }
 [data-reduce-motion=true] .dot-shell * { animation: none !important; transition: none !important; }
 @media (max-width: 1340px) {

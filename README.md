@@ -42,6 +42,7 @@
 ## Table of Contents
 
 - [Why SampleDeck?](#-why-sampledeck)
+- [Reproduce a 10 MB upload limit](#reproduce-a-10-mb-upload-limit)
 - [13 Included Local Tools](#-13-included-local-tools)
   - [Dev & QA Generators (4 Tools)](#dev--qa-generators-4-tools)
   - [Privacy & Security (4 Tools)](#privacy--security-4-tools)
@@ -70,6 +71,20 @@ Most online file and sample utilities force server uploads, inject broken zero-b
 | **Hosting Cost** | Pure static output on Cloudflare Pages / any static CDN | Heavy backend storage & compute |
 
 ---
+
+## Reproduce a 10 MB upload limit
+
+Suppose your app accepts one PDF up to **10,000,000 bytes**. [Open the interactive upload guide](https://sampledeck.me/en/guide/?utm_source=github&utm_medium=readme&utm_campaign=upload_limits#upload-limits), or choose a preset below. Generate the ZIP, extract it and upload each PDF separately to your test environment.
+
+| PDF size | At most 10 MB | Less than 10 MB |
+| ---: | --- | --- |
+| 9,999,999 bytes | Accept | Accept |
+| 10,000,000 bytes | Accept | Reject |
+| 10,000,001 bytes | Reject | Reject |
+
+[10 MB PDF preset](https://sampledeck.me/en/tools/dummy-file/?utm_source=github&utm_medium=readme&utm_campaign=upload_limits#v=1&task=boundary&size=10&unit=MB&format=pdf) · [10 MiB PDF preset](https://sampledeck.me/en/tools/dummy-file/?utm_source=github&utm_medium=readme&utm_campaign=upload_limits#v=1&task=boundary&size=10&unit=MiB&format=pdf)
+
+If all three files pass, check whether the app uses 10 MiB (10,485,760 bytes). If all fail, check whether the server limits the entire multipart request. Record the build, browser, exact byte count, expected result and observed response for each attempt. Use a test environment you control.
 
 ## 🧰 13 Included Local Tools
 

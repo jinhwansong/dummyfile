@@ -1,4 +1,4 @@
-import { onLocaleChange, t } from './i18n.mjs?v=sampledeck-12';
+import { onLocaleChange, t } from './i18n.mjs?v=sampledeck-13';
 
 // Set only public project URLs. Empty entries never load external services.
 const providers = [

@@ -24,7 +24,7 @@
 - Summary: Download 576 ready-made samples across 22 formats including real photos, artworks, Office files, audio, and QA fixtures.
 
 ## Privacy, PDF & File Utilities (NuriTools)
-### Remove Photo EXIF Metadata & Convert HEIC / 사진 정보 지우기
+### Remove GPS Location and EXIF from Photos | HEIC to JPG / 사진 정보 지우기
 - KO: https://sampledeck.me/tools/meta-cleaner/
 - EN: https://sampledeck.me/en/tools/meta-cleaner/
 - Summary: Inspect and strip GPS location, camera EXIF metadata, and convert iPhone HEIC photos to clean JPG copies locally with zero server upload.
@@ -60,7 +60,7 @@
 - Summary: Inspect suspicious URLs and QR images offline for Punycode spoofing or dangerous downloads, and generate permanent SVG/PNG QR codes.
 - License: MIT AND Apache-2.0
 
-### CleanArchive ZIP Tool (Korean NFD/CP949 Repair) / 한글 안심 압축기
+### Fix Korean ZIP Filenames on Mac and Windows (NFC, CP949) / 한글 안심 압축기
 - KO: https://sampledeck.me/tools/clean-archive/
 - EN: https://sampledeck.me/en/tools/clean-archive/
 - Summary: Fix broken Korean ZIP filenames (macOS NFD / Windows CP949), detect disguised executables, and create clean UTF-8 ZIP archives locally.

@@ -1,8 +1,8 @@
-import { catalog, createSample } from './catalog.mjs?v=sampledeck-12';
-import { save } from './save.mjs?v=sampledeck-12';
+import { catalog, createSample } from './catalog.mjs?v=sampledeck-13';
+import { save } from './save.mjs?v=sampledeck-13';
 import {
   catalogLabel, catalogSize, categoryLabel, formatNumber, isEnglish, onLocaleChange, t, translateError,
-} from './i18n.mjs?v=sampledeck-12';
+} from './i18n.mjs?v=sampledeck-13';
 
 const $ = (selector) => document.querySelector(selector);
 const categories = ['전체', '이미지', '실사 사진', '동영상', '문서', '데이터', '오디오'];
@@ -42,7 +42,7 @@ function fileRow(row, status) {
     thumb.src = row.thumbnail;
   }
   const label = document.createElement('strong');
-  label.textContent = catalogLabel(row);
+  label.textContent = row.format === 'csv' ? row.filename : catalogLabel(row);
   const name = document.createElement('span');
   name.textContent = row.filename;
   const ext = document.createElement('b');
@@ -161,6 +161,7 @@ search.oninput = reset;
 renderCategories();
 renderFeatured();
 resetType();
+if (location.pathname.endsWith('/tools/sample-files/') && location.hash === '#csv') type.value = 'csv';
 render();
 onLocaleChange(() => {
   renderCategories();
