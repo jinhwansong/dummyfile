@@ -260,16 +260,21 @@ export function applyStaticLocale(doc = document) {
   $('a.brand')?.setAttribute('aria-label', t('SampleDeck 홈', 'SampleDeck Home'));
   $('.site-header nav')?.setAttribute('aria-label', t('도구', 'Tools'));
 
-  setTextKeepFirstChild($('[data-page="file"]'), t('더미 파일', 'Dummy Files'));
-  setTextKeepFirstChild($('[data-page="text"]'), t('더미 문구', 'Dummy Text'));
-  setTextKeepFirstChild($('[data-page="data"]'), t('테스트 데이터', 'Test Data'));
-  setTextKeepFirstChild($('[data-page="list"]'), t('샘플 목록', 'Sample Library'));
+  const setTabLabel = (el, text) => {
+    if (!el) return;
+    if (el.firstElementChild) setTextKeepFirstChild(el, text);
+    else el.textContent = text;
+  };
+  setTabLabel($('[data-page="file"]'), t('더미 파일', 'Dummy File'));
+  setTabLabel($('[data-page="text"]'), t('더미 문구', 'Dummy Text'));
+  setTabLabel($('[data-page="data"]'), t('테스트 데이터', 'Test Data'));
+  setTabLabel($('[data-page="list"]'), t('576 샘플', '576 Samples'));
 
   const findBtn = $('#find');
   if (findBtn) {
     findBtn.setAttribute('aria-label', t('도구 검색 및 빠른 설정', 'Search tools & quick actions'));
     const span = findBtn.querySelector('span');
-    if (span) span.textContent = t('도구 검색', 'Quick search');
+    if (span) span.textContent = t('검색', 'Search');
   }
   const langBtn = $('#lang');
   if (langBtn) {
@@ -287,7 +292,7 @@ export function applyStaticLocale(doc = document) {
 
   // File generator
   $('#settings')?.setAttribute('aria-label', t('더미파일 생성기', 'Dummy file generator'));
-  const workH1 = $('.work-head h1');
+  const workH1 = $('.work-head h2');
   if (workH1) workH1.textContent = t('테스트 파일 생성기', 'Dummy File Generator');
   setTextKeepFirstChild($('.work-head .local'), t('브라우저에서만 생성', '100% browser-local'));
 
@@ -296,13 +301,13 @@ export function applyStaticLocale(doc = document) {
     taskSelect.setAttribute('aria-label', t('생성 방식', 'Generation mode'));
     if (taskSelect.options[0]) taskSelect.options[0].textContent = t('파일 하나', 'Single file');
     if (taskSelect.options[1]) taskSelect.options[1].textContent = t('용량 제한 전후 3개', 'Boundary (±1 B)');
-    if (taskSelect.options[2]) taskSelect.options[2].textContent = t('다중 업로드 묶음', 'Batch upload');
+    if (taskSelect.options[2]) taskSelect.options[2].textContent = t('테스트 파일 여러 개 만들기', 'Create multiple test files');
   }
   $('#modes')?.setAttribute('aria-label', t('생성 방식', 'Generation mode'));
   const modeLabels = {
     single: t('파일 하나', 'Single file'),
     boundary: t('용량 제한 전후 3개', 'Boundary (±1 B)'),
-    batch: t('다중 업로드', 'Batch upload'),
+    batch: t('테스트 파일 여러 개 만들기', 'Create multiple test files'),
   };
   for (const [mode, label] of Object.entries(modeLabels)) {
     const btn = $(`[data-mode="${mode}"]`);
@@ -388,7 +393,7 @@ export function applyStaticLocale(doc = document) {
   $('#share-url')?.setAttribute('aria-label', t('복사할 설정 링크', 'Shareable settings URL'));
 
   // Dummy Text
-  const textH1 = $('#text h1');
+  const textH1 = $('#text h2');
   if (textH1) textH1.textContent = t('더미 문구 만들기', 'Dummy Text Generator');
   setLabelLeadText($('#language')?.parentElement, t('언어', 'Language'));
   setLabelLeadText($('#measure')?.parentElement, t('단위', 'Unit'));
@@ -458,7 +463,7 @@ export function applyStaticLocale(doc = document) {
   // Featured & Library
   const popular = $('#popular');
   if (popular) popular.textContent = t('바로 다운로드', 'Quick Downloads');
-  const listH1 = $('#list h1');
+  const listH1 = $('#list h2');
   if (listH1) listH1.textContent = t('샘플 라이브러리', 'Sample Library');
   const libSearch = $('#library-search');
   if (libSearch) {

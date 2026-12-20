@@ -415,7 +415,7 @@ main {
 /* Shared Section Title Bars (Unified Across All 4 Screens) */
 .work-head,
 .sheet-head,
-#text > h1,
+#text > h2,
 #list > .bar,
 #featured > .bar {
   display: flex;
@@ -1787,13 +1787,8 @@ dialog::backdrop {
   .site-header nav button:nth-child(2n) {
     border-right: 0;
   }
-  #find span,
-  #find kbd {
+  .unified-prefs #find kbd {
     display: none;
-  }
-  #find {
-    width: 36px;
-    padding: 0;
   }
   .format-options {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2175,3 +2170,34 @@ body {
 .pixel-robot-svg .bot-eye { fill: #38bdf8; }
 .pixel-robot-svg .bot-mouth { fill: #71717a; }
 .pixel-robot-svg .bot-heart { fill: #38bdf8; animation: sd-bot-pulse 1.8s steps(2) infinite; }
+
+/* === Pixel-for-Pixel Unified Top Header & 13-Tool Bar matching Home & 9 Hub Tools === */
+body.dot-shell {
+  padding: 0 0 64px;
+}
+.deck-frame {
+  max-width: 1224px;
+  margin: 28px auto 0;
+  padding: 0 20px;
+  border: none;
+  background: transparent;
+}
+.deck-frame > main {
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+.tool-guide {
+  margin-top: 22px;
+  border: 1px solid var(--border);
+}
+.deck-frame > footer {
+  margin-top: 28px;
+  padding: 16px 4px;
+  border-top: 1px solid var(--border);
+  background: transparent;
+  font-family: var(--mono);
+  font-size: 12px;
+}
+@media (max-width: 640px) {
+  .deck-frame { padding: 0 16px; margin-top: 20px; }
+}

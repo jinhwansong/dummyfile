@@ -1,0 +1,143 @@
+/* Shared geometry for the hub and the standalone generators. */
+body .tool-header .top-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1224px;
+  margin: auto;
+  padding: 10px 20px;
+  min-height: 62px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+.dot-shell .tool-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+.dot-shell {
+  --shell-mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+}
+.dot-shell .tool-header :is(nav,.preferences,.wordmark) {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.dot-shell .tool-header .wordmark {
+  font: 800 17px var(--shell-mono);
+  letter-spacing: .02em;
+  gap: 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.dot-shell .preferences { margin-left: auto; position: relative; }
+.dot-shell .tool-header :is(nav a,button,summary) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 6px 11px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: transparent;
+  text-decoration: none;
+  color: var(--sub);
+  font: 600 .9125rem Geist, SUIT, sans-serif;
+  letter-spacing: -.014em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.dot-shell .tool-header :is(nav a,button,summary):hover,
+.dot-shell .tool-header nav [aria-current] { color: var(--ink); background: var(--panel-2); }
+.dot-shell .tool-header .nav-support-pill {
+  border-color: var(--signal);
+  color: var(--ink);
+  background: color-mix(in srgb, var(--signal) 14%, transparent);
+}
+.dot-shell .tool-header .nav-github-pill { border-color: var(--border); }
+.dot-shell .preferences fieldset {
+  position: absolute;
+  right: 0;
+  top: 100%;
+  background: var(--panel);
+  padding: 16px;
+  width: 260px;
+  border: 1px solid var(--border);
+  display: grid;
+  gap: 12px;
+}
+.dot-shell .preferences legend { display: none; }
+.dot-shell .preferences label { display: flex; align-items: center; gap: 8px; }
+.dot-shell .preferences select { width: auto; flex: 1; }
+.dot-shell .preferences input { width: 18px; height: 18px; }
+.dot-shell .tool-menu-13 {
+  display: flex;
+  overflow-x: auto;
+  justify-content: safe center;
+  gap: 5px;
+  padding: 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  scrollbar-width: thin;
+}
+.dot-shell .tool-menu-13 > * {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  padding: 0 6px;
+  min-height: 40px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--bg);
+  color: var(--sub);
+  font: 600 .75rem var(--shell-mono);
+  letter-spacing: -.014rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.dot-shell .tool-menu-13 > :hover { border-color: var(--ink); color: var(--ink); }
+.dot-shell .tool-menu-13 [aria-current=page] { background: var(--ink); color: var(--bg); }
+.dot-shell .work-heading { text-align: center; margin: 36px auto 24px; word-break: keep-all; }
+.dot-shell .work-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: .875rem;
+}
+.dot-shell .work-links a { color: var(--ink); text-decoration: none; font-weight: 700; }
+.dot-shell .work-links a:hover { text-decoration: underline; }
+.dot-shell .work-heading h1 { font: 740 2.35rem/1.25 Geist, SUIT, sans-serif; letter-spacing: -.035em; margin: 14px 0 6px; }
+.dot-shell .work-heading p { color: var(--sub); margin: auto; max-width: 704px; font-weight: 400; }
+.dot-shell .work-links #find { min-height: 32px; padding: 0 8px; }
+.dot-shell .live-summary { margin-bottom: 12px; }
+.dot-shell .live-summary summary { cursor: pointer; font-size: .875rem; color: var(--sub); padding: 6px 0; }
+.dot-shell #tool-guide { scroll-margin-top: 80px; }
+[data-contrast=true] .dot-shell { --sub: var(--ink); --border: var(--ink); --muted: var(--ink); }
+[data-reduce-motion=true] .dot-shell * { animation: none !important; transition: none !important; }
+@media (max-width: 1340px) {
+  body .pixel-robot-dock { display: none; }
+}
+@media (max-width: 980px) {
+  body .tool-header .top-inner { flex-wrap: wrap; gap: 6px; padding: 6px 16px 10px; }
+  body .tool-header .top-inner nav { order: 3; width: 100%; overflow-x: auto; }
+  .dot-shell .tool-header { position: static; }
+  .dot-shell .preferences { z-index: 2; }
+  .dot-shell .tool-header :is(nav a,button,summary) { min-height: 40px; font-size: .8125rem; padding: 0 8px; }
+  .dot-shell .tool-menu-13 { padding: 8px; }
+  .dot-shell .work-heading h1 { font-size: 1.75rem; }
+  .dot-shell .work-links #find kbd { display: none; }
+}
+@media (max-width: 760px) {
+  body .tool-header nav .nav-github-pill { display: none; }
+}
+@media (max-width: 480px) {
+  .dot-shell .tool-header .wordmark { font-size: 16px; }
+  body .tool-header .preferences summary span { display: none; }
+  .dot-shell .work-links { gap: 6px; font-size: .8125rem; }
+}

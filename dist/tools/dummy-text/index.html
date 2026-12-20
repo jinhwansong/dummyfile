@@ -11,15 +11,15 @@
     />
     <title>한국어·영어 더미 문구 생성기 (글자수·문단 제어) | SampleDeck</title>
 
-    <link rel="icon" href="/favicon.ico?v=sampledeck-11" sizes="48x48" />
-    <link rel="icon" href="/favicon.svg?v=sampledeck-11" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-48x48.png?v=sampledeck-11" type="image/png" sizes="48x48" />
-    <link rel="icon" href="/icon-192.png?v=sampledeck-11" type="image/png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=sampledeck-11" sizes="180x180" />
+    <link rel="icon" href="/favicon.ico?v=sampledeck-12" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=sampledeck-12" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-48x48.png?v=sampledeck-12" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/icon-192.png?v=sampledeck-12" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=sampledeck-12" sizes="180x180" />
 
     <link rel="preload" href="/fonts/SUIT-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/style.css?v=sampledeck-11" />
-    <script type="module" src="/workspace.mjs?v=sampledeck-11"></script>
+    <link rel="stylesheet" href="/style.css?v=sampledeck-12" />
+    <script type="module" src="/workspace.mjs?v=sampledeck-12"></script>
     <link rel="canonical" href="https://sampledeck.me/tools/dummy-text/" />
     <link rel="alternate" hreflang="ko" href="https://sampledeck.me/tools/dummy-text/" />
     <link rel="alternate" hreflang="en" href="https://sampledeck.me/en/tools/dummy-text/" />
@@ -38,69 +38,23 @@
     <meta name="twitter:image" content="https://sampledeck.me/og-sampledeck.png" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"한국어·영어 더미 문구 생성기 (글자수·문단 제어)","url":"https://sampledeck.me/tools/dummy-text/","applicationCategory":"DeveloperApplication","operatingSystem":"All","inLanguage":"ko-KR","description":"UI 시안, 반응형 줄바꿈, 입력 필드 최대 길이 제한 테스트를 위한 자연스러운 한국어·영어 더미 문구를 브라우저에서 즉시 생성하고 복사하세요.","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"한글 입력 제한(예: 100자, 500자) 테스트에 쓸 수 있나요?","acceptedAnswer":{"@type":"Answer","text":"네. 글자수 기준 생성과 실시간 글자수 카운터를 제공해 DB VARCHAR 길이 제한이나 말줄임표(ellipsis) 동작을 정확히 확인할 수 있습니다."}},{"@type":"Question","name":"생성한 텍스트는 저작권 문제가 없나요?","acceptedAnswer":{"@type":"Answer","text":"테스트·시안·개발 용도로 자유롭게 복사·사용할 수 있는 합성 문구입니다."}},{"@type":"Question","name":"오프라인에서도 동작하나요?","acceptedAnswer":{"@type":"Answer","text":"모든 문구 생성 로직이 브라우저 내부에서 실행되므로 네트워크 전송 없이 즉시 동작합니다."}}]}</script>
+  <link rel="stylesheet" href="/shell.css?v=6faa61c8ede9" />
   </head>
   <body class="dot-shell">
     <a class="skip-link" href="#content">본문으로 이동</a>
+    <header class="tool-header"><div class="top-inner"><a href="/" class="wordmark"><svg class="brand-mark brand-mark--sampledeck" width="24" height="24" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true"><rect width="16" height="16" fill="#111114"></rect><rect x="2" y="2" width="3" height="3" fill="#fafafa"></rect><rect x="6" y="2" width="3" height="3" fill="#fafafa"></rect><rect x="10" y="2" width="4" height="3" fill="#ff4d2e"></rect><rect x="2" y="6" width="3" height="3" fill="#fafafa"></rect><rect x="6" y="6" width="3" height="3" fill="#a1a1aa"></rect><rect x="2" y="10" width="3" height="4" fill="#a1a1aa"></rect><rect x="6" y="10" width="3" height="4" fill="#fafafa"></rect><rect x="10" y="10" width="4" height="4" fill="#fafafa"></rect></svg><span translate="no">SampleDeck</span></a><nav aria-label="주 메뉴"><a href="/">홈</a><a href="/#web-tools" aria-current="page">13종 도구</a><a href="/guide/">사용 가이드</a><a href="/about/#support" class="nav-support-pill" id="support">♥ 후원하기</a><a href="https://github.com/jinhwansong/dummyfile" target="_blank" rel="noopener noreferrer" class="nav-github-pill" id="github-star">★ GitHub</a></nav><div class="preferences"><button class="theme-toggle" id="tone" type="button" aria-pressed="true" aria-label="라이트 모드로 전환" title="라이트 모드"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg></button><button class="language" id="lang" type="button" lang="en"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-globe" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg><span>EN</span></button><details><summary aria-label="화면 설정"><svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings2 lucide-settings-2" aria-hidden="true" focusable="false"><path d="M14 17H5"></path><path d="M19 7h-9"></path><circle cx="17" cy="17" r="3"></circle><circle cx="7" cy="7" r="3"></circle></svg><span>화면 설정</span></summary><fieldset class="nuri-toolbar nuri-toolbar--compact"><legend>접근성 설정</legend><div class="nuri-toolbar__group" role="group" aria-label="글자 크기 조절"><label class="nuri-toolbar__select-label"><span>글자 크기</span><select aria-label="글자 크기"><option value="100" selected="">기본<!-- --> (100%)</option><option value="115">크게<!-- --> (115%)</option><option value="130">아주 크게<!-- --> (130%)</option></select></label></div><label class="nuri-toolbar__check"><input type="checkbox"/><span>고대비 모드</span></label><label class="nuri-toolbar__check"><input type="checkbox"/><span>움직임 줄이기</span></label></fieldset></details></div></div></header>
     <div class="deck-frame">
-    <div class="hub-bar" aria-label="SampleDeck 13종 도구 허브 바로가기">
-      <div class="hub-bar-links">
-        <a class="hub-bar-home" href="/">← 전체 13종 로컬 도구</a>
-        <a href="/tools/safe-pdf/">PDF 합치기·나누기</a>
-        <a href="/tools/meta-cleaner/">사진 EXIF 제거</a>
-        <a href="/tools/document-cleaner/">문서 작성자 제거</a>
-        <a href="/tools/clean-archive/">한글 ZIP 복원</a>
+    <nav class="tool-menu-13" aria-label="전체 13종 도구"><button type="button" data-page="file" data-title="바이트 정밀 더미 파일 생성기 (1B~5GB · ±1B 경계값 ZIP) | SampleDeck" data-heading="더미 파일 생성기" data-summary="형식과 용량을 지정해 테스트 파일을 만들거나 업로드 제한 전후 1바이트를 확인하세요." aria-current="false">더미 파일</button><button type="button" data-page="text" data-title="한국어·영어 더미 문구 생성기 (글자수·문단 제어) | SampleDeck" data-heading="더미 문구 생성기" data-summary="언어와 글자 수를 정해 화면이나 입력창을 테스트할 문구를 만드세요." aria-current="page">더미 문구</button><button type="button" data-page="data" data-title="합성 테스트 데이터 생성기 (CSV·JSON·NDJSON·TSV·SQL) | SampleDeck" data-heading="테스트 데이터 생성기" data-summary="열과 행을 설정해 가상 데이터를 CSV, JSON 또는 SQL로 저장하세요." aria-current="false">테스트 데이터</button><button type="button" data-page="list" data-title="576개 무료 샘플 파일 라이브러리 (22종 포맷 즉시 다운로드) | SampleDeck" data-heading="샘플 파일 라이브러리" data-summary="22개 형식의 샘플 576개를 검색하고 필요한 파일을 내려받으세요." aria-current="false">576 샘플</button><a href="/tools/meta-cleaner/">사진 EXIF</a><a href="/tools/document-cleaner/">문서 속성</a><a href="/tools/safe-pdf/">PDF 편집</a><a href="/tools/safe-qr-linkcheck/">QR·링크</a><a href="/tools/faceshield-local/">얼굴 블러</a><a href="/tools/clean-archive/">한글 ZIP</a><a href="/tools/cleanspace-finder/">중복 정리</a><a href="/tools/easyread-companion/">음성 읽기</a><a href="/tools/color-access-guard/">명암비</a></nav>
+    <div class="work-heading">
+      <div class="work-links">
+        <a href="/#web-tools">전체 웹 도구</a>
+        <span aria-hidden="true">·</span>
+        <a href="#tool-guide">자세한 가이드·지원 한계</a>
+        <button id="find" type="button" aria-haspopup="dialog" aria-controls="palette"><span>검색</span><kbd>Ctrl K</kbd></button>
       </div>
-      <div class="hub-bar-links">
-        <a href="/privacy/">개인정보처리방침</a>
-        <a href="/about/#support">♥ 후원하기</a>
-      </div>
+      <h1>더미 문구 생성기</h1><p>언어와 글자 수를 정해 화면이나 입력창을 테스트할 문구를 만드세요.</p>
     </div>
-    <header class="site-header">
-      <div class="title-bar">
-        <a class="brand" href="/" aria-label="SampleDeck 홈"
-          ><img width="20" height="20" src="/favicon.svg?v=sampledeck-11" alt="" />SampleDeck</a
-        >
-        <div class="tools">
-          <button id="find" aria-label="도구 검색 및 빠른 설정" aria-haspopup="dialog" aria-controls="palette">
-            <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
-              <path d="M3 1h5v2H3V1zM1 3h2v5H1V3zm7 0h2v5H8V3zM3 8h5v2H3V8zm6 1h2v2H9V9zm2 2h2v2h-2v-2z"/>
-            </svg><span>도구 검색</span><kbd>Ctrl K</kbd></button
-          ><button id="lang" type="button" aria-label="English" title="Switch to English">
-            <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
-              <path d="M4 1h6v2H4V1zM2 3h2v2H2V3zm8 0h2v2h-2V3zM1 5h12v4H1V5zm2 1v2h2V6H3zm4 0v2h2V6H7zm4 0v2h1V6h-1zM2 9h2v2H2V9zm8 0h2v2h-2V9zM4 11h6v2H4v-2z"/>
-            </svg><span>EN</span></button
-          ><button id="tone" aria-label="라이트 모드">
-            <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
-              <path d="M6 1h2v2H6V1zm0 10h2v2H6v-2zM1 6h2v2H1V6zm10 0h2v2h-2V6zM3 3h2v2H3V3zm6 6h2v2H9V9zm0-6h2v2H9V3zM3 9h2v2H3V9zm2-4h4v4H5V5z"/>
-            </svg>
-          </button>
-          <a class="github-star-btn" id="github-star" href="https://github.com/jinhwansong/dummyfile" target="_blank" rel="noopener noreferrer" aria-label="GitHub 스타">★ GitHub</a>
-          <button id="support" aria-label="개발자 후원하기" aria-haspopup="dialog">
-            <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
-              <path d="M2 3h3v1h1v1h2V4h1V3h3v4h-1v2H9v1H8v1H6v-1H5V9H3V7H2V3z"/>
-            </svg><span>개발자 후원하기</span>
-          </button>
-        </div>
-      </div>
-      <nav aria-label="도구">
-        <button data-page="file" aria-current="page">
-          <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
-            <path d="M2 1h7v3h3v9H2V1zm2 2v8h6V5H8V3H4z"/>
-          </svg>더미 파일</button
-        ><button data-page="text" aria-current="false">
-          <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
-            <path d="M2 2h10v2H8v8H6V4H2V2z"/>
-          </svg>더미 문구</button
-        ><button data-page="data" aria-current="false">
-          <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
-            <path d="M1 2h12v10H1V2zm2 2v2h3V4H3zm5 0v2h3V4H8zM3 8v2h3V8H3zm5 0v2h3V8H8z"/>
-          </svg>테스트 데이터</button
-        ><button data-page="list" aria-current="false">
-          <svg class="px" aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" shape-rendering="crispEdges" fill="currentColor">
-            <path d="M1 2h4v4H1V2zm6 0h6v2H7V2zm0 4h4v2H7V6zM1 8h4v4H1V8zm6 2h6v2H7v-2z"/>
-          </svg>샘플 목록</button>
-      </nav>
-    </header>
+    <details class="live-summary"><summary>실시간 출력 요약</summary>
     <section class="dot-banner" id="dot-banner" aria-label="실시간 출력 요약">
       <div class="dot-display" id="dot-matrix" aria-hidden="true"></div>
       <div class="dot-mid">
@@ -112,10 +66,11 @@
         <span id="dot-bytes">10,000,000 B</span>
       </div>
     </section>
+    </details>
     <main id="content" tabindex="-1">
       <form class="workspace" id="settings" novalidate aria-label="더미파일 생성기">
         <div class="work-head">
-          <h1>테스트 파일 생성기</h1>
+          <h2>테스트 파일 생성기</h2>
           <span class="local"
             ><svg
               aria-hidden="true"
@@ -137,12 +92,12 @@
             <select id="task" class="sr-only" tabindex="-1" aria-hidden="true" hidden aria-label="생성 방식">
               <option value="single">파일 하나</option>
               <option value="boundary">용량 제한 전후 3개</option>
-              <option value="batch">다중 업로드 묶음</option>
+              <option value="batch">테스트 파일 여러 개 만들기</option>
             </select>
             <div id="modes" role="group" aria-label="생성 방식">
               <button type="button" data-mode="single" aria-pressed="true">파일 하나</button
               ><button type="button" data-mode="boundary" aria-pressed="false">용량 제한 전후 3개</button
-              ><button type="button" data-mode="batch" aria-pressed="false">다중 업로드</button>
+              ><button type="button" data-mode="batch" aria-pressed="false">테스트 파일 여러 개 만들기</button>
             </div>
           </div>
           <a class="upload-help" href="/guide/#upload-limits">10 MB와 10 MiB · 업로드 테스트 가이드</a>
@@ -434,7 +389,7 @@
         </aside>
       </form>
       <section class="extra" id="text" hidden>
-        <h1>더미 문구 만들기</h1>
+        <h2>더미 문구 만들기</h2>
         <div class="split">
           <div>
             <label
@@ -493,7 +448,7 @@
       <section class="extra" id="data" hidden aria-labelledby="data-title">
         <div class="sheet-head">
           <div>
-            <h1 id="data-title">테스트 데이터 만들기</h1>
+            <h2 id="data-title">테스트 데이터 만들기</h2>
             <p>표에서 열 이름을 선택해 데이터 타입과 옵션을 바꾸세요.</p>
           </div>
           <div class="sheet-presets" role="group" aria-label="데이터 구성">
@@ -606,7 +561,7 @@
       </section>
       <section id="list" hidden>
         <div class="bar">
-          <h1>샘플 라이브러리</h1>
+          <h2>샘플 라이브러리</h2>
           <input
             type="search"
             id="library-search"
@@ -631,6 +586,21 @@
       <p>영문 로렘 입숨(Lorem Ipsum)은 한글 음절 폭과 줄바꿈 특성을 반영하지 못합니다. SampleDeck 더미 문구 생성기는 자연스러운 한국어와 영어 문장을 문단 수, 문장 수, 정확한 글자 수 단위로 생성해 디자인 시안과 QA 입력 검증에 바로 붙여넣을 수 있습니다.</p>
       <dl><div><dt>한글 입력 제한(예: 100자, 500자) 테스트에 쓸 수 있나요?</dt><dd>네. 글자수 기준 생성과 실시간 글자수 카운터를 제공해 DB VARCHAR 길이 제한이나 말줄임표(ellipsis) 동작을 정확히 확인할 수 있습니다.</dd></div><div><dt>생성한 텍스트는 저작권 문제가 없나요?</dt><dd>테스트·시안·개발 용도로 자유롭게 복사·사용할 수 있는 합성 문구입니다.</dd></div><div><dt>오프라인에서도 동작하나요?</dt><dd>모든 문구 생성 로직이 브라우저 내부에서 실행되므로 네트워크 전송 없이 즉시 동작합니다.</dd></div></dl>
     </section>
+<template data-guide="file"><section class="tool-guide" id="tool-guide" aria-labelledby="tool-guide-heading">
+      <h2 id="tool-guide-heading">바이트 정밀 더미 파일 생성기 사용 방법과 기술 원리</h2>
+      <p>업로드 용량 제한(예: 10 MB, 50 MB, 100 MB)을 테스트할 때 빈 0바이트 패딩 파일은 실제 이미지·PDF 파서 검증에서 통과하지 못합니다. SampleDeck은 각 포맷의 표준 헤더와 구조를 유지한 채 정확한 정수 바이트로 채워 넣으므로 실제 뷰어에서 정상적으로 열립니다.</p>
+      <dl><div><dt>10 MB와 10 MiB는 왜 바이트 수가 다른가요?</dt><dd>십진 기준 10 MB는 정확히 10,000,000 B이고, 이진 기준 10 MiB는 10,485,760 B로 485,760 B 차이가 납니다. SampleDeck은 두 단위를 모두 지원해 서버 업로드 검증 버그를 정확히 재현할 수 있습니다.</dd></div><div><dt>±1 B 경계값 3종 ZIP은 무엇인가요?</dt><dd>설정한 제한 용량 N에 대해 N-1 B(통과), N B(경계), N+1 B(차단) 세 파일을 ZIP 한 개로 묶어 생성합니다. &lt; 와 &lt;= 조건 실수를 한 번에 잡아내는 QA 전용 기능입니다.</dd></div><div><dt>파일이 서버로 전송되나요?</dt><dd>아니요. 100% 브라우저 메모리(Stream / File System Access API)에서 직접 생성되며 서버 업로드는 0바이트입니다.</dd></div></dl>
+    </section></template>
+<template data-guide="data"><section class="tool-guide" id="tool-guide" aria-labelledby="tool-guide-heading">
+      <h2 id="tool-guide-heading">안전한 합성 테스트 데이터 생성 가이드</h2>
+      <p>운영 DB 덤프나 실제 전화번호를 테스트 환경에 넣으면 개인정보 보호 위반 위험이 큽니다. SampleDeck은 홍길동·호랑이 등 가상 이름과 미할당 국번(010-1111-xxxx)만 사용해 안전하며, 시드(Seed) 번호를 고정하면 팀원 누구나 완전히 동일한 데이터셋을 재현할 수 있습니다.</p>
+      <dl><div><dt>전화번호와 이름이 실제 인물과 겹치지 않나요?</dt><dd>이름은 가상·동물 캐릭터 풀만 사용하고, 휴대폰 번호는 한국 미할당 국번과 반복 뒷자리 조합만 생성해 실존 개인정보와 충돌하지 않습니다.</dd></div><div><dt>어떤 포맷으로 내보낼 수 있나요?</dt><dd>CSV, JSON, NDJSON, TSV, SQL INSERT 문 5가지 포맷을 지원하며 최대 5,000행까지 브라우저에서 즉시 생성·다운로드합니다.</dd></div><div><dt>같은 데이터를 팀원과 똑같이 재현할 수 있나요?</dt><dd>네. Seed 값을 공유하면 동일한 컬럼 구성과 동일한 행 데이터가 결정론적으로 재생성됩니다.</dd></div></dl>
+    </section></template>
+<template data-guide="list"><section class="tool-guide" id="tool-guide" aria-labelledby="tool-guide-heading">
+      <h2 id="tool-guide-heading">22종 포맷 576개 샘플 파일 라이브러리 안내</h2>
+      <p>미디어 업로더, 썸네일 생성기, 문서 미리보기, 오디오 플레이어를 테스트할 때마다 샘플 파일을 찾아 헤맬 필요가 없습니다. SampleDeck 라이브러리는 사진·명화·오피스·오디오·벡터·QA 픽스처까지 576개 검증된 파일을 포맷별·분류별로 즉시 검색해 내려받을 수 있습니다.</p>
+      <dl><div><dt>회원가입이나 다운로드 횟수 제한이 있나요?</dt><dd>없습니다. 모든 576개 샘플 파일을 로그인 없이 바로 다운로드할 수 있습니다.</dd></div><div><dt>어떤 포맷이 포함되어 있나요?</dt><dd>JPG, PNG, WebP, SVG, PDF, DOCX, XLSX, PPTX, MP3, WAV, CSV, JSON, XML, HTML 등 총 22가지 실무 포맷을 제공합니다.</dd></div><div><dt>원하는 정확한 바이트 크기의 파일이 필요하면 어떻게 하나요?</dt><dd>상단 [더미 파일] 탭으로 이동하면 1 B부터 5 GB까지 원하는 정확한 바이트 크기로 실시간 생성할 수 있습니다.</dd></div></dl>
+    </section></template>
     <footer><span>© SampleDeck · 100% 브라우저 로컬</span><div class="footer-links"><a href="/privacy/">개인정보처리방침</a><a href="/about/#support">소개 · 후원</a><a href="/licenses.txt">라이선스</a><a href="https://github.com/jinhwansong/dummyfile" target="_blank" rel="noopener noreferrer">★ GitHub</a></div></footer>
     </div>
     <dialog id="enlarged" aria-labelledby="photo-title">
@@ -672,10 +642,6 @@
       <div id="hits" role="listbox" aria-label="검색 결과"></div>
     </dialog>
     <aside class="pixel-robot-dock" id="robot-dock" aria-label="SampleDeck 후원 도우미">
-      <div class="pixel-robot-bubble" id="robot-bubble" role="note">
-        <button type="button" class="pixel-robot-say" id="robot-say">삐빅! 커피 한 잔 후원해줘 ♥</button>
-        <button type="button" class="pixel-robot-dismiss" id="robot-dismiss" aria-label="말풍선 닫기">×</button>
-      </div>
       <button type="button" class="pixel-robot-btn" id="robot-btn" aria-label="개발자 후원하기" title="개발자 후원하기">
         <svg class="pixel-robot-svg" width="34" height="34" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
           <rect x="4" y="1" width="8" height="1" class="bot-antenna" />

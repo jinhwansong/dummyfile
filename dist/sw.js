@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nuri-static-26991ba2';
+const CACHE_NAME = 'nuri-static-6faa61c8ede9-f70ddac1';
 const CACHE_PREFIX = 'nuri-static-';
 const CORE_URLS = [
   '/',
@@ -19,20 +19,21 @@ const CORE_URLS = [
   '/nuriclean-windows-en.webp',
 ];
 const ASSET_URLS = [
+  "/shell.css?v=6faa61c8ede9",
   "/nuri-assets/_commonjsHelpers-CqkleIqs.js",
   "/nuri-assets/archive-BqNx_FyI.js",
+  "/nuri-assets/browser-BR9AN3N3.js",
   "/nuri-assets/browser-Bkc5LjcN.js",
-  "/nuri-assets/browser-CrwS1WvK.js",
   "/nuri-assets/browser-_UCOGylI.js",
   "/nuri-assets/documents-BcTKTeDr.js",
   "/nuri-assets/es-BwyUARoY.js",
   "/nuri-assets/es-DesrPCap.js",
-  "/nuri-assets/index-BV_iNbY9.css",
-  "/nuri-assets/index-BborICzi.js",
-  "/nuri-assets/jsQR-nxKAKQAZ.js",
+  "/nuri-assets/index-Ban2GSST.css",
+  "/nuri-assets/index-Dau31Jcm.js",
+  "/nuri-assets/jsQR-BLcmots1.js",
   "/nuri-assets/nuri-ui-tBwD_p6X.woff2",
   "/nuri-assets/pdf-AVAxhmeW.js",
-  "/nuri-assets/pdf-thumbs-hi-3-Qz6.js",
+  "/nuri-assets/pdf-thumbs-B-okrtxN.js",
   "/nuri-assets/pdf-worker-B9iW-Sun.js",
   "/nuri-assets/worker-DhbhqIC9.js"
 ];

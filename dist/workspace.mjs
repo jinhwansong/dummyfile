@@ -1,9 +1,9 @@
-import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-11';
-import './app.mjs?v=sampledeck-11';
-import './generators.mjs?v=sampledeck-11';
-import './library.mjs?v=sampledeck-11';
-import './support.mjs?v=sampledeck-11';
-import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-11';
+import { applyStaticLocale, isEnglish, onLocaleChange, setLocale, t } from './i18n.mjs?v=sampledeck-12';
+import './app.mjs?v=sampledeck-12';
+import './generators.mjs?v=sampledeck-12';
+import './library.mjs?v=sampledeck-12';
+import './support.mjs?v=sampledeck-12';
+import { parseSize, FORMATS as formats } from './core.mjs?v=sampledeck-12';
 const $ = (s) => document.querySelector(s),
   all = (s) => [...document.querySelectorAll(s)];
 const root = document.documentElement,
@@ -134,6 +134,7 @@ const getPageNames = () => ({
 applyStaticLocale();
 function theme(tMode) {
   root.dataset.tone = tMode;
+  $('#tone').title = tMode === 'dark' ? t('라이트 모드', 'Light mode') : t('다크 모드', 'Dark mode');
   $('meta[name=theme-color]').content = tMode === 'dark' ? '#0c0e11' : '#ecebe4';
   $('#tone').innerHTML = icon(tMode === 'dark' ? 'sun' : 'moon');
   $('#tone').setAttribute('aria-label', tMode === 'dark' ? t('라이트 모드', 'Light mode') : t('다크 모드', 'Dark mode'));
@@ -145,6 +146,36 @@ try {
   if (saved === 'dark' || saved === 'light') tone = saved;
 } catch {}
 theme(tone);
+const display = $('.preferences details');
+const scale = display.querySelector('select');
+const [contrast, motion] = display.querySelectorAll('input');
+function applyDisplay() {
+  root.style.fontSize = scale.value + '%';
+  root.dataset.contrast = String(contrast.checked);
+  root.dataset.reduceMotion = String(motion.checked);
+}
+try {
+  const settings = JSON.parse(localStorage.getItem('nuri-access') || '{}');
+  if ([100, 115, 130].includes(settings.fontScale)) scale.value = String(settings.fontScale);
+  contrast.checked = settings.highContrast === true;
+  motion.checked = settings.reduceMotion === true;
+} catch {}
+applyDisplay();
+display.addEventListener('change', () => {
+  applyDisplay();
+  try {
+    const prev = JSON.parse(localStorage.getItem('nuri-access') || '{}');
+    localStorage.setItem('nuri-access', JSON.stringify({ ...prev, fontScale: Number(scale.value),
+      highContrast: contrast.checked, reduceMotion: motion.checked }));
+  } catch {}
+});
+document.addEventListener('click', e => { if (!display.contains(e.target)) display.open = false; });
+display.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    display.open = false;
+    display.querySelector('summary').focus();
+  }
+});
 $('#tone').onclick = () => {
   theme(root.dataset.tone === 'light' ? 'dark' : 'light');
   try {
@@ -161,7 +192,7 @@ if ($('#lang')) {
       try {
         localStorage.setItem('sampledeck-lang', nextLocale);
       } catch {}
-      location.assign(altHref);
+      location.assign(altHref + (currentPage === 'file' ? location.hash : ''));
       return;
     }
     setLocale(nextLocale);
@@ -349,6 +380,10 @@ function tabFromLocation() {
   if (fromAttr && Object.hasOwn(getPageNames(), fromAttr)) return fromAttr;
   return 'file';
 }
+const guides = new Map([[root.dataset.defaultTab, $('#tool-guide')]]);
+for (const template of all('template[data-guide]')) {
+  guides.set(template.dataset.guide, template.content.firstElementChild);
+}
 function page(key, write = true) {
   currentPage = key;
   for (const el of all('[data-page]'))
@@ -358,23 +393,39 @@ function page(key, write = true) {
   for (const id of ['text', 'data', 'list']) $('#' + id).hidden = key !== id;
   if (form.hidden) $('#sample-video').pause();
   syncDotBanner();
-  if (write) {
-    const url = new URL(location.href);
-    const onToolRoute = /^(\/en)?\/tools\/(dummy-file|dummy-text|test-data|sample-files)\b/.test(url.pathname);
-    if (onToolRoute && TAB_ROUTES[key]) {
-      const prefix = url.pathname.startsWith('/en/') ? '/en' : '';
-      url.pathname = prefix + TAB_ROUTES[key];
-      url.searchParams.delete('tab');
-      const altPrefix = prefix ? '' : '/en';
-      root.dataset.altLangHref = altPrefix + TAB_ROUTES[key];
-    } else if (key === 'file') {
-      url.searchParams.delete('tab');
-    } else {
-      url.searchParams.set('tab', key);
+  const url = new URL(location.href);
+  const route = TAB_ROUTES[key];
+  if (root.dataset.defaultTab && route) {
+    const prefix = isEnglish() ? '/en' : '';
+    url.pathname = prefix + route;
+    url.searchParams.delete('tab');
+    root.dataset.altLangHref = (prefix ? '' : '/en') + route;
+    const active = $('.tool-menu-13 [aria-current="page"]');
+    document.title = active.dataset.title;
+    $('.work-heading h1').textContent = active.dataset.heading;
+    $('.work-heading p').textContent = active.dataset.summary;
+    const guide = guides.get(key);
+    if (guide && guide !== $('#tool-guide')) $('#tool-guide').replaceWith(guide);
+    $('link[rel="canonical"]').href = 'https://sampledeck.me' + url.pathname;
+    for (const link of all('link[hreflang]')) {
+      link.href = 'https://sampledeck.me' + (link.hreflang === 'ko' ? '' : '/en') + route;
     }
-    if (url.href !== location.href) history.pushState({ tab: key }, '', url);
+    const menu = active.parentElement;
+    if (menu.scrollWidth > menu.clientWidth) {
+      menu.scrollLeft += active.getBoundingClientRect().left - menu.getBoundingClientRect().left - (menu.clientWidth - active.clientWidth) / 2;
+    }
+  } else if (key === 'file') {
+    url.searchParams.delete('tab');
+  } else {
+    url.searchParams.set('tab', key);
   }
-  scrollTo(0, 0);
+  if (key !== 'file' && url.hash.startsWith('#v=1&')) url.hash = '';
+  if (url.href !== location.href) {
+    if (write) history.pushState({ tab: key }, '', url);
+    else history.replaceState(history.state, '', url);
+  }
+  if (url.hash === '#tool-guide') $('#tool-guide').scrollIntoView();
+  else scrollTo(0, 0);
 }
 window.addEventListener('popstate', () => {
   page(tabFromLocation(), false);
@@ -489,6 +540,10 @@ function hits() {
     b.onclick = () => {
       dlg.close();
       act();
+      if (document.activeElement.closest('[hidden]') || document.activeElement === document.body) {
+        const panel = currentPage === 'file' ? form : $('#' + currentPage);
+        panel.querySelector('input:not([type="hidden"], :disabled), select, button')?.focus();
+      }
     };
     $('#hits').append(b);
   }

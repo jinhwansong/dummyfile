@@ -1,7 +1,7 @@
 # SampleDeck
 
 - [SampleDeck — 13종 무료 로컬 파일·개인정보·테스트 도구](https://sampledeck.me/) 업로드 없이 브라우저에서 PDF 편집, 사진 EXIF·문서 정보 제거, 더미 파일과 CSV 테스트 데이터를 무료 처리하세요.
-- [사용 가이드](https://sampledeck.me/guide/) 무료 로컬 웹 도구의 사용 방법, 큰 글씨·다크·고대비 설정과 지원 한계를 안내합니다.
+- [10 MB 업로드 테스트 파일과 도구 사용 가이드](https://sampledeck.me/guide/) 1바이트 차이의 PDF 3개로 10 MB와 10 MiB 업로드 제한을 비교하고 결과를 기록하세요. 브라우저 도구별 사용법과 지원 범위도 확인할 수 있습니다.
 - [데스크톱 앱](https://sampledeck.me/desktop/) 누리클린과 선택형 런처 개발 현황, 그리고 개발자용 CLI·MCP 자동화 기능을 확인합니다.
 - [개인정보처리방침](https://sampledeck.me/privacy/) SampleDeck 100% 브라우저 로컬 파일 처리 원칙, 비개인화 로컬 설정 저장, Google AdSense 광고·쿠키 안내입니다.
 - [소개 및 후원하기](https://sampledeck.me/about/) SampleDeck + 누리도구 13종 무료 로컬 웹 도구 소개, GitHub 오픈소스 저장소 및 개발자 후원 안내입니다.
@@ -15,7 +15,7 @@
 - [중복 사진·파일 정리기](https://sampledeck.me/tools/cleanspace-finder/) 폴더 속 완전 중복 파일과 유사한 연사 사진을 브라우저 안에서 비교하고 정리 목록을 만드세요.
 - [큰글씨·낭독 도우미](https://sampledeck.me/tools/easyread-companion/) 복잡한 공지사항이나 긴 글을 큰 글씨·읽기 자 화면으로 정돈하고 기기 음성으로 편안하게 들으세요.
 - [SampleDeck — 13 Free Local File, Privacy & QA Web Tools](https://sampledeck.me/en/) Remove photo EXIF, merge/split PDFs, strip document authors, repair Korean ZIP names, and generate exact-byte dummy files or CSV test data — 100% locally in your browser.
-- [User Guide](https://sampledeck.me/en/guide/) Step-by-step instructions, sample tryouts, supported formats, and honest limits for all local web tools.
+- [10 MB Upload Limit Test Files & User Guide](https://sampledeck.me/en/guide/) Generate three test PDFs one byte apart, compare 10 MB with 10 MiB and record upload results. Includes guides for local browser tools.
 - [Desktop Apps & CLI](https://sampledeck.me/en/desktop/) NuriClean Windows desktop app, local JSON CLI, and stdio MCP automation overview.
 - [Privacy Policy & Local Processing](https://sampledeck.me/en/privacy/) How SampleDeck processes files 100% locally in your browser with zero file uploads, plus cookie and advertising disclosure.
 - [About SampleDeck & Support](https://sampledeck.me/en/about/) Open-source local-first file, privacy, and QA toolkit. Support the developer or star on GitHub.

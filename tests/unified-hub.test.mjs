@@ -6,7 +6,42 @@ import { onRequest } from '../functions/_middleware.js';
 const distUrl = (rel) => new URL('../dist/' + rel, import.meta.url);
 const readDist = (rel) => readFileSync(distUrl(rel), 'utf8');
 
-test('unified SampleDeck hub publishes all 34 KO/EN routes in sitemap.xml with real files on disk', () => {
+test('each generator tab carries the localized title of its destination', () => {
+  const routes = { file: 'dummy-file', text: 'dummy-text', data: 'test-data', list: 'sample-files' };
+  for (const prefix of ['', 'en/']) {
+    const page = slug => readDist(prefix + 'tools/' + slug + '/index.html');
+    for (const slug of Object.values(routes)) {
+      const html = page(slug);
+      for (const [tab, target] of Object.entries(routes)) {
+        const title = page(target).match(/<title>(.*?)<\/title>/)[1];
+        assert.ok(html.includes(`data-page="${tab}" data-title="${title}"`));
+      }
+      assert.doesNotMatch(html, /id="robot-bubble"/);
+    }
+  }
+});
+
+test('all localized pages and 404 have a shared header and every tool has the full menu', () => {
+  assert.ok(existsSync(distUrl('shell.css')));
+  const routes = [...readDist('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)]
+    .map(m => new URL(m[1]).pathname.slice(1) + 'index.html');
+  for (const route of [...routes, '404.html']) {
+    const html = readDist(route);
+    const headers = html.match(/<header class="tool-header">[\s\S]*?<\/header>/g) || [];
+    assert.equal(headers.length, 1, route);
+    for (const name of ['wordmark', 'language', 'preferences', 'theme-toggle']) {
+      assert.ok(headers[0].includes(`class="${name}"`), route + ' ' + name);
+    }
+    assert.ok(html.includes('href="/shell.css?'), route);
+    assert.equal((html.match(/<h1\b/g) || []).length, 1, route);
+    if (!route.includes('tools/')) continue;
+    const menu = html.match(/<nav class="tool-menu(?:-13)?"[\s\S]*?<\/nav>/)?.[0];
+    assert.equal(menu?.match(/<(?:button|a) /g)?.length, 13, route);
+    assert.equal(menu?.match(/aria-current="page"/g)?.length, 1, route);
+  }
+});
+
+test('unified SampleDeck hub publishes all KO/EN routes in sitemap.xml with real files on disk', () => {
   const sitemap = readDist('sitemap.xml');
   const locs = [...sitemap.matchAll(/<loc>https:\/\/sampledeck\.me(\/[^<]*)<\/loc>/g)].map((m) => m[1]);
   assert.ok(locs.length >= 34, `expected at least 34 URLs in sitemap.xml, got ${locs.length}`);

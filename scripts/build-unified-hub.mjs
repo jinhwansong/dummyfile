@@ -1,5 +1,6 @@
 import { cp, mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { promisify } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -121,22 +122,59 @@ const TOOL_PAGES = [
 
 const escapeHtml = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 
-function renderHubBar(lang) {
+// Use the prerendered hub shell so labels, icons and menu destinations stay identical.
+function generatorHeader(html, lang) {
+  const header = html.match(/<header class="tool-header">[\s\S]*?<\/header>/)?.[0];
+  if (!header?.includes('class="preferences"')) throw new Error('Missing hub header');
+  const home = lang === 'en' ? '/en/' : '/';
+  return header.replace(' aria-current="page"', '')
+    .replace(`href="${home}#web-tools"`, `href="${home}#web-tools" aria-current="page"`)
+    .replace('class="nav-github-pill"', 'class="nav-github-pill" id="github-star"')
+    .replace('class="nav-support-pill"', 'class="nav-support-pill" id="support"')
+    .replace('class="language"', 'class="language" id="lang"')
+    .replace('class="theme-toggle"', 'class="theme-toggle" id="tone"');
+}
+
+const headings = {
+  ko: {
+    file: ['더미 파일 생성기', '형식과 용량을 지정해 테스트 파일을 만들거나 업로드 제한 전후 1바이트를 확인하세요.'],
+    text: ['더미 문구 생성기', '언어와 글자 수를 정해 화면이나 입력창을 테스트할 문구를 만드세요.'],
+    data: ['테스트 데이터 생성기', '열과 행을 설정해 가상 데이터를 CSV, JSON 또는 SQL로 저장하세요.'],
+    list: ['샘플 파일 라이브러리', '22개 형식의 샘플 576개를 검색하고 필요한 파일을 내려받으세요.'],
+  },
+  en: {
+    file: ['Dummy file generator', 'Choose a format and exact size, or test an upload limit one byte at a time.'],
+    text: ['Dummy text generator', 'Choose a language and length to test your layout or input fields.'],
+    data: ['Test data generator', 'Set up columns and rows, then export synthetic data as CSV, JSON or SQL.'],
+    list: ['Sample file library', 'Find and download any of 576 samples across 22 formats.'],
+  },
+};
+
+function renderToolMenu13(lang, activeTab) {
   const isEn = lang === 'en';
   const p = isEn ? '/en' : '';
-  return `<div class="hub-bar" aria-label="${isEn ? 'SampleDeck 13-tool hub navigation' : 'SampleDeck 13종 도구 허브 바로가기'}">
-      <div class="hub-bar-links">
-        <a class="hub-bar-home" href="${p}/">${isEn ? '← All 13 Local Tools' : '← 전체 13종 로컬 도구'}</a>
-        <a href="${p}/tools/safe-pdf/">${isEn ? 'PDF Merge/Split' : 'PDF 합치기·나누기'}</a>
-        <a href="${p}/tools/meta-cleaner/">${isEn ? 'Remove EXIF' : '사진 EXIF 제거'}</a>
-        <a href="${p}/tools/document-cleaner/">${isEn ? 'Clean Docs' : '문서 작성자 제거'}</a>
-        <a href="${p}/tools/clean-archive/">${isEn ? 'Korean ZIP Fix' : '한글 ZIP 복원'}</a>
-      </div>
-      <div class="hub-bar-links">
-        <a href="${p}/privacy/">${isEn ? 'Privacy' : '개인정보처리방침'}</a>
-        <a href="${p}/about/#support">${isEn ? '♥ Support' : '♥ 후원하기'}</a>
-      </div>
-    </div>`;
+  const devButtons = [
+    ['file', isEn ? 'Dummy File' : '더미 파일'],
+    ['text', isEn ? 'Dummy Text' : '더미 문구'],
+    ['data', isEn ? 'Test Data' : '테스트 데이터'],
+    ['list', isEn ? '576 Samples' : '576 샘플'],
+  ]
+    .map(([tab, label]) => `<button type="button" data-page="${tab}" data-title="${escapeHtml(TOOL_PAGES.find(page => page.tab === tab)[lang].title)}" data-heading="${headings[lang][tab][0]}" data-summary="${headings[lang][tab][1]}" aria-current="${tab === activeTab ? 'page' : 'false'}">${label}</button>`)
+    .join('');
+  const hubLinks = [
+    ['/tools/meta-cleaner/', isEn ? 'Photo EXIF' : '사진 EXIF'],
+    ['/tools/document-cleaner/', isEn ? 'Doc Meta' : '문서 속성'],
+    ['/tools/safe-pdf/', isEn ? 'PDF Tools' : 'PDF 편집'],
+    ['/tools/safe-qr-linkcheck/', isEn ? 'SafeQR' : 'QR·링크'],
+    ['/tools/faceshield-local/', isEn ? 'Face Blur' : '얼굴 블러'],
+    ['/tools/clean-archive/', isEn ? 'Korean ZIP' : '한글 ZIP'],
+    ['/tools/cleanspace-finder/', isEn ? 'Duplicates' : '중복 정리'],
+    ['/tools/easyread-companion/', isEn ? 'EasyRead' : '음성 읽기'],
+    ['/tools/color-access-guard/', isEn ? 'Contrast' : '명암비'],
+  ]
+    .map(([slug, label]) => `<a href="${p}${slug}">${label}</a>`)
+    .join('');
+  return `<nav class="tool-menu-13" aria-label="${isEn ? 'All 13 tools' : '전체 13종 도구'}">${devButtons}${hubLinks}</nav>`;
 }
 
 function renderGuideSection(copy) {
@@ -156,7 +194,7 @@ function renderFooter(lang) {
   return `<footer><span>© SampleDeck · ${isEn ? '100% Browser-Local' : '100% 브라우저 로컬'}</span><div class="footer-links"><a href="${p}/privacy/">${isEn ? 'Privacy' : '개인정보처리방침'}</a><a href="${p}/about/#support">${isEn ? 'About & Support' : '소개 · 후원'}</a><a href="/licenses.txt">${isEn ? 'Licenses' : '라이선스'}</a><a href="https://github.com/jinhwansong/dummyfile" target="_blank" rel="noopener noreferrer">★ GitHub</a></div></footer>`;
 }
 
-function buildSampleDeckPage(template, tool, lang) {
+function buildSampleDeckPage(template, tool, lang, header) {
   const isEn = lang === 'en';
   const copy = tool[lang];
   const urlPath = isEn ? `/en${tool.slug}` : tool.slug;
@@ -212,13 +250,26 @@ function buildSampleDeckPage(template, tool, lang) {
     /<script type="application\/ld\+json">[\s\S]*?<\/script>/,
     `<script type="application/ld+json">${JSON.stringify(webAppSchema).replaceAll('<', '\\u003c')}</script>\n    <script type="application/ld+json">${JSON.stringify(faqSchema).replaceAll('<', '\\u003c')}</script>`,
   );
-  html = html.replace('<!--HUB_BAR-->', renderHubBar(lang));
+  const [heading, summary] = headings[lang][tool.tab];
+  html = html.replace('<!--UNIFIED_HEADER-->', header);
+  html = html.replace('<!--WORK_HEADING-->', `<div class="work-heading">
+      <div class="work-links">
+        <a href="${isEn ? '/en' : ''}/#web-tools">${isEn ? 'All web tools' : '전체 웹 도구'}</a>
+        <span aria-hidden="true">·</span>
+        <a href="#tool-guide">${isEn ? 'Guide & limits' : '자세한 가이드·지원 한계'}</a>
+        <button id="find" type="button" aria-haspopup="dialog" aria-controls="palette"><span>${isEn ? 'Search' : '검색'}</span><kbd>Ctrl K</kbd></button>
+      </div>
+      <h1>${heading}</h1><p>${summary}</p>
+    </div>`);
+  html = html.replace('<!--SUMMARY-->', isEn ? 'Live output summary' : '실시간 출력 요약');
+  html = html.replace('<!--TOOL_MENU_13-->', renderToolMenu13(lang, tool.tab));
   const uploadLink = `<a class="upload-help" href="${isEn ? '/en' : ''}/guide/#upload-limits">${isEn ? '10 MB vs 10 MiB · Test guide' : '10 MB와 10 MiB · 업로드 테스트 가이드'}</a>`;
   html = html.replace('<!--UPLOAD_HELP-->', uploadLink);
   if (tool.tab === 'file') html = addStudyScript(html);
-  html = html.replace('<!--TOOL_GUIDE-->', renderGuideSection(copy));
+  const otherGuides = TOOL_PAGES.filter(page => page !== tool)
+    .map(page => `<template data-guide="${page.tab}">${renderGuideSection(page[lang])}</template>`);
+  html = html.replace('<!--TOOL_GUIDE-->', [renderGuideSection(copy), ...otherGuides].join('\n'));
   html = html.replace('<!--UNIFIED_FOOTER-->', renderFooter(lang));
-  html = html.replace('href="./" aria-label="SampleDeck 홈"', `href="${isEn ? '/en/' : '/'}" aria-label="${isEn ? 'SampleDeck Home' : 'SampleDeck 홈'}"`);
   return html;
 }
 
@@ -261,10 +312,12 @@ async function main() {
   await stat(path.join(nuriWebDist, 'index.html'));
   console.log('Syncing NuriTools hub into dummyfile-site/dist...');
   await copyNuriHub();
+  const headers = {};
   for (const locale of ['', 'en']) {
     const guide = path.join(distDir, locale, 'guide/index.html');
     const html = await readFile(guide, 'utf8');
     if (!html.includes('id="upload-limits"')) throw new Error('Rebuild the SampleDeck web guide with UploadGuide before syncing.');
+    headers[locale || 'ko'] = generatorHeader(html, locale || 'ko');
     await writeFile(guide, addStudyScript(html));
   }
 
@@ -274,11 +327,27 @@ async function main() {
     for (const lang of ['ko', 'en']) {
       const outDir = path.join(distDir, lang === 'en' ? 'en' : '', tool.slug);
       await mkdir(outDir, { recursive: true });
-      const html = buildSampleDeckPage(template, tool, lang);
+      const html = buildSampleDeckPage(template, tool, lang, headers[lang]);
       await writeFile(path.join(outDir, 'index.html'), html, 'utf8');
     }
   }
 
+  const css = await readFile(path.join(distDir, 'shell.css'));
+  const version = createHash('sha256').update(css).digest('hex').slice(0, 12);
+  const shell = '/shell.css?v=' + version;
+  const workerPath = path.join(distDir, 'sw.js');
+  const worker = await readFile(workerPath, 'utf8');
+  if (!worker.includes('const ASSET_URLS = [')) throw new Error('Missing offline assets list');
+  await writeFile(workerPath, worker.replace('const ASSET_URLS = [', `const ASSET_URLS = [\n  "${shell}",`)
+    .replace("const CACHE_NAME = 'nuri-static-", `const CACHE_NAME = 'nuri-static-${version}-`));
+  const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
+  const pages = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => new URL(m[1]).pathname + 'index.html');
+  for (const file of [...pages, '404.html']) {
+    const out = path.join(distDir, file);
+    const html = await readFile(out, 'utf8');
+    if (!html.includes('class="tool-header"')) throw new Error('Missing header on ' + file);
+    await writeFile(out, html.replace('</head>', `<link rel="stylesheet" href="${shell}" />\n  </head>`));
+  }
   console.log('Unified SampleDeck 13-tool hub build complete!');
 }
 

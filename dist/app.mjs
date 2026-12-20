@@ -1,8 +1,8 @@
-import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-11';
-import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-11';
-import { SAMPLES } from './samples.mjs?v=sampledeck-11';
-import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-11';
-import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-11';
+import { parseSize, makeFilename, generate, fileLayout, DOWNLOAD_LIMIT, FORMATS, OFFICE } from './core.mjs?v=sampledeck-12';
+import { buildZip, archiveSize } from './bundle.mjs?v=sampledeck-12';
+import { SAMPLES } from './samples.mjs?v=sampledeck-12';
+import { IMAGE_SIZES, renderImageSample } from './image-samples.mjs?v=sampledeck-12';
+import { categoryLabel, formatNumber, imageSizeLabel, isEnglish, onLocaleChange, sampleLabel, t, translateError } from './i18n.mjs?v=sampledeck-12';
 
 const $ = id => document.getElementById(id);
 const form = $('settings');
@@ -547,6 +547,8 @@ async function downloadBundle(){
 function linkControls(){return ['task','size','unit','image-size','filename','naming',...formats.map(f=>'count-'+f)];}
 function restoreLink(){
   const params=new URLSearchParams(location.hash.slice(1));if(params.get('v')!=='1')return;
+  const tab = new URLSearchParams(location.search).get('tab') || document.documentElement.dataset.defaultTab;
+  if (tab && tab !== 'file') return;
   for(const id of linkControls()){
     if(!params.has(id))continue;
     const el=$(id),value=params.get(id);
