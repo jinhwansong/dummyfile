@@ -30,6 +30,25 @@ test('legacy generator tabs redirect once to the localized tool and keep other p
   }
 });
 
+test('malformed share suffixes redirect once on every localized tool without changing real queries', async () => {
+  const paths = [...read('sitemap.xml').matchAll(/<loc>https:\/\/sampledeck.me(\/[^<]*\/tools\/[^<]+\/|\/tools\/[^<]+\/)<\/loc>/g)];
+  assert.equal(paths.length, 26);
+  for (const [, path] of paths) {
+    for (const suffix of ['&ss=fb&rt=CleanArchive+ZIP', '&ct=ga&cd=example']) {
+      const res = await request(path + suffix + '?utm_source=qa');
+      assert.equal(res.status, 301);
+      assert.equal(res.headers.get('location'), origin + path + '?utm_source=qa');
+    }
+    assert.equal((await request(path)).status, 200);
+  }
+  for (const path of ['/tools/unknown/&ct=ga', '/tools/clean-archive/&ct=game', '/tools/clean-archive/?ss=fb', '/tools/clean-archive/&ss=fb/subpath', '/guide/&ct=ga']) {
+    assert.equal((await request(path)).status, 200);
+  }
+  const bad = '/en/tools/clean-archive/&ct=ga&cd=x';
+  assert.equal((await request(bad, 'HEAD')).status, 301);
+  assert.equal((await request(bad, 'POST')).status, 200);
+});
+
 test('every sitemap page has one self-canonical and reciprocal Korean and English alternates', () => {
   const urls = [...read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)].map(m => m[1]);
   const titles = new Set();

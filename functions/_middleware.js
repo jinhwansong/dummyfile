@@ -5,13 +5,23 @@ const legacyTabs = new Map([
   ['list', '/tools/sample-files/'],
 ]);
 
+const toolSlugs = new Set([
+  'clean-archive', 'cleanspace-finder', 'color-access-guard', 'document-cleaner',
+  'dummy-file', 'dummy-text', 'easyread-companion', 'faceshield-local',
+  'meta-cleaner', 'safe-pdf', 'safe-qr-linkcheck', 'sample-files', 'test-data',
+]);
+
 function legacyDestination(request) {
   if (request.method !== 'GET' && request.method !== 'HEAD') return;
   const url = new URL(request.url);
+  // A copied share link can leave tracking fields in the path instead of the query.
+  const share = url.pathname.match(/^(\/(?:en\/)?tools\/([a-z-]+)\/)&(?:ss=fb|ct=ga)(?:&[^/]*)?$/);
+  const repair = share && toolSlugs.has(share[2]);
+  if (repair) url.pathname = share[1];
   const target = legacyTabs.get(url.searchParams.get('tab'));
-  if (!target) return;
+  if (!target) return repair ? url.href : undefined;
   const path = url.pathname.replace(/^\/en(?=\/|$)/, '').replace(/\/index\.html$/, '/').replace(/\/?$/, '/');
-  if (path !== '/' && ![...legacyTabs.values()].includes(path)) return;
+  if (path !== '/' && ![...legacyTabs.values()].includes(path)) return repair ? url.href : undefined;
   url.pathname = (/^\/en(?:\/|$)/.test(url.pathname) ? '/en' : '') + target;
   url.searchParams.delete('tab');
   return url.href;
