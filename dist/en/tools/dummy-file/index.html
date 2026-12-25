@@ -38,7 +38,8 @@
     <meta name="twitter:image" content="https://sampledeck.me/og-sampledeck.png" />
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Exact-Byte Dummy File Generator (1B–5GB · ±1B Boundary ZIP)","url":"https://sampledeck.me/en/tools/dummy-file/","applicationCategory":"DeveloperApplication","operatingSystem":"All","inLanguage":"en-US","description":"Generate valid JPG, PNG, PDF, MP4, TXT, XLSX, DOCX, and PPTX test files from 1 B to 5 GB plus ±1 B boundary 3-file ZIPs 100% locally in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
     <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why do 10 MB and 10 MiB differ?","acceptedAnswer":{"@type":"Answer","text":"Decimal 10 MB is 10,000,000 bytes whereas binary 10 MiB is 10,485,760 bytes — a 485,760-byte gap that frequently causes upload limit mismatches between frontend and backend checks."}},{"@type":"Question","name":"What is the ±1 B boundary 3-file ZIP?","acceptedAnswer":{"@type":"Answer","text":"Given a limit N, SampleDeck bundles N-1 B (pass), N B (exact boundary), and N+1 B (reject) valid files into one ZIP so QA teams can verify off-by-one upload checks immediately."}},{"@type":"Question","name":"Are any files uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"Never. Every file is synthesized locally inside your browser with zero network upload."}}]}</script>
-  <link rel="stylesheet" href="/shell.css?v=d1db927dac04" />
+  <link rel="stylesheet" href="/shell.css?v=f3e637a7d75a" />
+    <script type="module" src="/shell.mjs?v=f3e637a7d75a"></script>
   </head>
   <body class="dot-shell">
     <a class="skip-link" href="#content">본문으로 이동</a>

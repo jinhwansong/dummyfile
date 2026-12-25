@@ -23,6 +23,7 @@ test('each generator tab carries the localized title of its destination', () => 
 
 test('all localized pages and 404 have a shared header and every tool has the full menu', () => {
   assert.ok(existsSync(distUrl('shell.css')));
+  assert.ok(existsSync(distUrl('shell.mjs')));
   const routes = [...readDist('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g)]
     .map(m => new URL(m[1]).pathname.slice(1) + 'index.html');
   for (const route of [...routes, '404.html']) {
@@ -33,6 +34,9 @@ test('all localized pages and 404 have a shared header and every tool has the fu
       assert.ok(headers[0].includes(`class="${name}"`), route + ' ' + name);
     }
     assert.ok(html.includes('href="/shell.css?'), route);
+    const version = html.match(/href="\/shell\.css\?v=(\w+)"/)[1];
+    assert.ok(html.includes(`src="/shell.mjs?v=${version}"`), route);
+    assert.ok(readDist('sw.js').includes(`/shell.mjs?v=${version}`), route);
     assert.equal((html.match(/<h1\b/g) || []).length, 1, route);
     if (!route.includes('tools/')) continue;
     const menu = html.match(/<nav class="tool-menu(?:-13)?"[\s\S]*?<\/nav>/)?.[0];

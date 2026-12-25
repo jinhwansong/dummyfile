@@ -1,4 +1,14 @@
 /* Shared geometry for the hub and the standalone generators. */
+html { scroll-padding-top: calc(var(--header-height, 63px) + 12px); }
+body .tool-header { position: sticky; top: 0; z-index: 40; }
+body main :is(#web-tools, #upload-limits, #tool-guide, .guide-layout section[id]) {
+  scroll-margin-top: 0;
+}
+body .guide-layout nav { top: calc(var(--header-height, 63px) + 12px); }
+body .tool-header .preferences fieldset {
+  max-height: calc(100dvh - 68px);
+  overflow-y: auto;
+}
 body .tool-header .top-inner {
   box-sizing: border-box;
   width: 100%;
@@ -11,9 +21,6 @@ body .tool-header .top-inner {
   gap: 40px;
 }
 .dot-shell .tool-header {
-  position: sticky;
-  top: 0;
-  z-index: 40;
   background: var(--bg);
   border-bottom: 1px solid var(--border);
 }
@@ -64,7 +71,7 @@ body .tool-header .top-inner {
   top: 100%;
   background: var(--panel);
   padding: 16px;
-  width: 260px;
+  width: min(290px, calc(100vw - 24px));
   border: 1px solid var(--border);
   display: grid;
   gap: 12px;
@@ -117,7 +124,6 @@ body .tool-header .top-inner {
 .dot-shell .work-links #find { min-height: 32px; padding: 0 8px; }
 .dot-shell .live-summary { margin-bottom: 12px; }
 .dot-shell .live-summary summary { cursor: pointer; font-size: .875rem; color: var(--sub); padding: 6px 0; }
-.dot-shell #tool-guide { scroll-margin-top: 80px; }
 .dot-shell .tool-guide a { color: var(--ink); text-underline-offset: 4px; }
 .dot-shell .tool-guide a:hover { text-decoration-color: var(--signal); }
 .dot-shell .example-links { display: flex; flex-wrap: wrap; gap: 6px 20px; }
@@ -128,9 +134,9 @@ body .tool-header .top-inner {
   body .pixel-robot-dock { display: none; }
 }
 @media (max-width: 980px) {
+  html { --header-height: 105px; }
   body .tool-header .top-inner { flex-wrap: wrap; gap: 6px; padding: 6px 16px 10px; min-height: 104px; }
   body .tool-header .top-inner nav { order: 3; width: 100%; overflow-x: auto; }
-  .dot-shell .tool-header { position: static; }
   .dot-shell .preferences { z-index: 2; }
   .dot-shell .tool-header :is(nav a,button,summary) { min-height: 40px; font-size: .8125rem; padding: 0 8px; }
   .dot-shell .tool-menu-13 { padding: 8px; }
@@ -141,7 +147,15 @@ body .tool-header .top-inner {
   body .tool-header nav .nav-github-pill { display: none; }
 }
 @media (max-width: 480px) {
+  body .tool-header .top-inner nav > a { padding-inline: 6px; }
   .dot-shell .tool-header .wordmark { font-size: 16px; }
+  .dot-shell .preferences .language svg { display: none; }
   body .tool-header .preferences summary span { display: none; }
   .dot-shell .work-links { gap: 6px; font-size: .8125rem; }
+}
+@media (max-width: 360px) {
+  body .tool-header .top-inner { padding-inline: 10px; }
+  body .tool-header .top-inner nav > a { padding-inline: 4px; }
+  .dot-shell .preferences .nuri-toolbar__select-label { flex-wrap: wrap; }
+  body .tool-header .preferences :is(button,summary) { padding-inline: 5px; }
 }

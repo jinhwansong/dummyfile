@@ -350,12 +350,14 @@ async function main() {
   }
 
   const css = await readFile(path.join(distDir, 'shell.css'));
-  const version = createHash('sha256').update(css).digest('hex').slice(0, 12);
+  const js = await readFile(path.join(distDir, 'shell.mjs'));
+  const version = createHash('sha256').update(css).update(js).digest('hex').slice(0, 12);
   const shell = '/shell.css?v=' + version;
+  const shellScript = '/shell.mjs?v=' + version;
   const workerPath = path.join(distDir, 'sw.js');
   const worker = await readFile(workerPath, 'utf8');
   if (!worker.includes('const ASSET_URLS = [')) throw new Error('Missing offline assets list');
-  await writeFile(workerPath, worker.replace('const ASSET_URLS = [', `const ASSET_URLS = [\n  "${shell}",`)
+  await writeFile(workerPath, worker.replace('const ASSET_URLS = [', `const ASSET_URLS = [\n  "${shell}",\n  "${shellScript}",`)
     .replace("const CACHE_NAME = 'nuri-static-", `const CACHE_NAME = 'nuri-static-${version}-`));
   const sitemap = await readFile(path.join(distDir, 'sitemap.xml'), 'utf8');
   const pages = Array.from(sitemap.matchAll(/<loc>(.*?)<\/loc>/g), m => new URL(m[1]).pathname + 'index.html');
@@ -363,7 +365,7 @@ async function main() {
     const out = path.join(distDir, file);
     const html = await readFile(out, 'utf8');
     if (!html.includes('class="tool-header"')) throw new Error('Missing header on ' + file);
-    await writeFile(out, html.replace('</head>', `<link rel="stylesheet" href="${shell}" />\n  </head>`));
+    await writeFile(out, html.replace('</head>', `<link rel="stylesheet" href="${shell}" />\n    <script type="module" src="${shellScript}"></script>\n  </head>`));
   }
   console.log('Unified SampleDeck 13-tool hub build complete!');
 }
